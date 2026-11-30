@@ -22,7 +22,7 @@ import os
 import re
 import time
 import logging
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote_plus, urlparse
 
 import feedparser
@@ -104,6 +104,8 @@ def init_tables(conn):
     inc_cols = {r[1] for r in cur.execute("PRAGMA table_info(hk_incidents)")}
     if 'source_checked' not in inc_cols:
         cur.execute("ALTER TABLE hk_incidents ADD COLUMN source_checked TEXT")
+    if 'first_reported' not in inc_cols:
+        cur.execute("ALTER TABLE hk_incidents ADD COLUMN first_reported TEXT")
     cur.execute('''
         CREATE TABLE IF NOT EXISTS hk_publishers (
             domain TEXT PRIMARY KEY,
@@ -154,8 +156,11 @@ def _norm_sources(items):
         if it['url'] in seen:
             continue
         seen.add(it['url'])
-        out.append({'url': it['url'], 'name': it.get('name') or _domain(it['url']),
-                    'title': it.get('title') or ''})
+        item = {'url': it['url'], 'name': it.get('name') or _domain(it['url']),
+                'title': it.get('title') or ''}
+        if it.get('published'):
+            item['published'] = it['published']
+        out.append(item)
     return out
 
 
@@ -483,18 +488,51 @@ def incident_aliases(org):
     return out[:3] or [org]
 
 
+HKT = timezone(timedelta(hours=8))
+
+
+def _hkt(struct_time):
+    """feedparser's UTC time tuple -> 'YYYY-MM-DD HH:MM' in Hong Kong time.
+
+    Google News only keeps the date for older stories and reports them at exactly
+    07:00:00 / 08:00:00 GMT; a time exactly on the hour is treated as date-only
+    ('YYYY-MM-DD') so we never show a made-up time.
+    """
+    if not struct_time:
+        return None
+    if struct_time.tm_min == 0 and struct_time.tm_sec == 0:
+        return '%04d-%02d-%02d' % struct_time[:3]
+    return datetime(*struct_time[:6], tzinfo=timezone.utc).astimezone(HKT).strftime('%Y-%m-%d %H:%M')
+
+
+def _when_key(value):
+    # same day: a real time sorts before a date-only value
+    return (value[:10], value[11:16] or '99:99')
+
+
+def _earlier(a, b):
+    """The earlier of two 'YYYY-MM-DD[ HH:MM]' strings (either may be empty)."""
+    vals = [x for x in (a, b) if x]
+    return min(vals, key=_when_key) if vals else None
+
+
 def _search_incident_news(inc, max_results=3):
-    """Search Google News for reports of one incident around its date."""
+    """Search Google News for reports of one incident around its date.
+
+    Returns (sources, first_reported): up to max_results links (one per outlet,
+    Chinese edition first) and the earliest publication time (HKT) of any
+    headline that names the organisation.
+    """
     aliases = incident_aliases(inc['organization'])
     try:
         d = date.fromisoformat(inc['incident_date'])
     except ValueError:
-        return []
+        return [], None
     days_before, days_after = (3, 30) if inc.get('date_precision') != 'month' else (3, 45)
     names = " OR ".join(f'"{a}"' for a in aliases[:2])
     query = (f"({names}) {INCIDENT_NEWS_TERMS} "
              f"after:{d - timedelta(days=days_before)} before:{d + timedelta(days=days_after)}")
-    found = []
+    found, publishers, earliest = [], set(), None
     for lang in ("zh", "en"):
         url = f"https://news.google.com/rss/search?q={quote_plus(query)}&{GN_LANG[lang]}"
         try:
@@ -502,24 +540,24 @@ def _search_incident_news(inc, max_results=3):
         except Exception as e:
             logger.warning(f"Incident source search failed for {inc['organization']}: {e}")
             continue
-        publishers = set()
         for e in feed.entries:
             title = e.get('title', '')
-            src = e.get('source') or {}
-            name = src.get('title') or _domain(src.get('href', ''))
             # The headline must name the organisation (avoids unrelated stories)
             if not any(a.lower() in title.lower() for a in aliases):
                 continue
-            if name in publishers:          # one link per outlet
+            published = _hkt(e.get('published_parsed'))
+            # first report: from the day before the incident date (earlier hits are
+            # usually unrelated stories that happen to share a name)
+            if published and published[:10] >= str(d - timedelta(days=1)):
+                earliest = _earlier(earliest, published)
+            src = e.get('source') or {}
+            name = src.get('title') or _domain(src.get('href', ''))
+            if len(found) >= max_results or name in publishers:   # one link per outlet
                 continue
             publishers.add(name)
-            found.append({'url': e.get('link'), 'name': name,
+            found.append({'url': e.get('link'), 'name': name, 'published': published,
                           'title': re.sub(r'\s+-\s+[^-]+$', '', title)})
-            if len(found) >= max_results:
-                return found
-        if found:
-            return found
-    return found
+    return found, earliest
 
 
 def find_incident_sources(limit=40, recheck_hours=12):
@@ -532,7 +570,8 @@ def find_incident_sources(limit=40, recheck_hours=12):
     rows = conn.execute('''
         SELECT * FROM hk_incidents
         WHERE (source_checked IS NULL OR source_checked < ?)
-          AND (source_urls IS NULL OR source_urls IN ('', '[]') OR incident_date >= ?)
+          AND (source_urls IS NULL OR source_urls IN ('', '[]') OR incident_date >= ?
+               OR first_reported IS NULL)
         ORDER BY incident_date DESC LIMIT ?
     ''', (checked_before, recent, limit)).fetchall()
     conn.close()
@@ -540,14 +579,12 @@ def find_incident_sources(limit=40, recheck_hours=12):
     filled = 0
     for row in rows:
         inc = _row_to_dict(row)
-        if len(inc['source_urls']) >= 3:
-            new = []
-        else:
-            new = _search_incident_news(inc, max_results=3 - len(inc['source_urls']))
+        new, earliest = _search_incident_news(inc, max_results=max(0, 3 - len(inc['source_urls'])))
         merged = _norm_sources(inc['source_urls'] + new)[:10]
+        first = _earlier(inc.get('first_reported'), earliest)
         conn = get_db()
-        conn.execute("UPDATE hk_incidents SET source_urls = ?, source_checked = ? WHERE id = ?",
-                     (json.dumps(merged, ensure_ascii=False), now.isoformat(), inc['id']))
+        conn.execute("UPDATE hk_incidents SET source_urls = ?, source_checked = ?, first_reported = ? WHERE id = ?",
+                     (json.dumps(merged, ensure_ascii=False), now.isoformat(), first, inc['id']))
         conn.commit()
         conn.close()
         if new:
@@ -594,14 +631,17 @@ def sync_curated(force=False):
                       c.get("affected_count"), c.get("count_type") or "unknown",
                       1 if c.get("confirmed") else 0, c.get("data_types") or "")
             row = conn.execute("SELECT * FROM hk_incidents WHERE org_key = ?", (key,)).fetchone()
+            first = c.get("first_reported") or None
             if not row:
                 conn.execute('''
                     INSERT INTO hk_incidents (incident_date, date_precision, affected_text, affected_count,
-                        count_type, confirmed, data_types, organization, org_key, source_urls, origin)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'curated')
-                ''', fields + (org, key, json.dumps(sources, ensure_ascii=False)))
+                        count_type, confirmed, data_types, organization, org_key, source_urls, origin,
+                        first_reported)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'curated', ?)
+                ''', fields + (org, key, json.dumps(sources, ensure_ascii=False), first))
                 inserted += 1
                 continue
+            first = _earlier(first, row["first_reported"])
             merged = _norm_sources(_load_sources(row["source_urls"]) + sources)[:10]
             if row["origin"] == "manual":
                 new_values = (row["incident_date"], row["date_precision"], row["affected_text"],
@@ -610,13 +650,15 @@ def sync_curated(force=False):
                 new_values = fields
             old_values = (row["incident_date"], row["date_precision"], row["affected_text"],
                           row["affected_count"], row["count_type"], row["confirmed"], row["data_types"])
-            if new_values == old_values and merged == _load_sources(row["source_urls"]):
+            if (new_values == old_values and merged == _load_sources(row["source_urls"])
+                    and first == row["first_reported"]):
                 continue
             conn.execute('''
                 UPDATE hk_incidents SET incident_date=?, date_precision=?, affected_text=?, affected_count=?,
-                       count_type=?, confirmed=?, data_types=?, source_urls=?, updated_date=CURRENT_TIMESTAMP
+                       count_type=?, confirmed=?, data_types=?, source_urls=?, first_reported=?,
+                       updated_date=CURRENT_TIMESTAMP
                 WHERE id=?
-            ''', new_values + (json.dumps(merged, ensure_ascii=False), row["id"]))
+            ''', new_values + (json.dumps(merged, ensure_ascii=False), first, row["id"]))
             updated += 1
         conn.execute('''
             INSERT INTO settings (key, value, description) VALUES ('hk_curated_hash', ?, 'Last synced data/hk_incidents.json (internal)')

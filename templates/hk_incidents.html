@@ -44,6 +44,9 @@
     .hk-table td.date {
         background: #6cc3d5; color: #0b1a2a; font-weight: 700; white-space: nowrap; text-align: center;
     }
+    .hk-table td.date .first {
+        display: block; font-size: 11px; font-weight: 600; color: #123447; margin-top: 2px; white-space: nowrap;
+    }
     .hk-table td.org { font-weight: 700; font-size: 15px; }
     .hk-table td.scale { font-weight: 700; white-space: nowrap; }
     .hk-table td.scale.unknown { color: #f0b429; }
@@ -98,7 +101,7 @@
     <div class="hk-title"><span id="hkYear">{{ year }}</span>年香港主要資料外洩及相關事件一覽</div>
     <div class="hk-sub">
         <span class="live-dot"></span>即時更新 · 更新至 <span id="hkUpdated">-</span>
-        （按公布／通報日期倒序排列）
+        （按公布／通報日期倒序排列；「首報」為最早新聞發佈時間）
     </div>
 
     <div class="hk-toolbar">
@@ -169,6 +172,15 @@
         const [, m, d] = i.incident_date.split('-').map(Number);
         return i.date_precision === 'month' ? `${m}月` : `${m}月${d}日`;
     }
+    // Earliest news publication time ("首報"), Hong Kong time "YYYY-MM-DD HH:MM" or "YYYY-MM-DD"
+    function fmtFirst(i) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}:\d{2}))?/.exec(i.first_reported || '');
+        if (!m) return '';
+        const sameDay = i.date_precision !== 'month' && `${m[1]}-${m[2]}-${m[3]}` === i.incident_date;
+        if (sameDay && !m[4]) return '';
+        const text = sameDay ? m[4] : `${+m[2]}/${+m[3]}` + (m[4] ? ` ${m[4]}` : '');
+        return `<span class="first" title="最早新聞發佈時間（香港時間）">首報 ${esc(text)}</span>`;
+    }
     function ago(iso) {
         if (!iso) return '';
         const t = Date.parse(iso.endsWith('Z') || iso.includes('+') ? iso : iso + 'Z');
@@ -205,7 +217,7 @@
                            title="${esc(src.title || '')}">${esc(src.name || host(src.url))}</a>`;
             }).join('<br>') || '<span style="color:var(--text-muted)">搜尋中…</span>';
             return `<tr class="${isNew ? 'new' : ''}" title="${esc(i.summary || '')}">
-                <td class="date">${esc(fmtDate(i))}</td>
+                <td class="date">${esc(fmtDate(i))}${fmtFirst(i)}</td>
                 <td class="org">${esc(i.organization)}${i.origin === 'ai' ? '<span class="origin">AI</span>' : ''}</td>
                 <td class="scale ${scaleCls}">${esc(i.affected_text)}</td>
                 <td class="data">${esc(i.data_types)}</td>

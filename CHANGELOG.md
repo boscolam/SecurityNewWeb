@@ -2,6 +2,19 @@
 
 All notable changes to the Cybersecurity News Dashboard will be documented in this file.
 
+## [2.9.4] - 2026-12-01
+
+### Added — 「首報」(first reported) time on HK Incidents page
+- New `first_reported` field per incident: the earliest news publication time (Hong Kong time `YYYY-MM-DD HH:MM`, or `YYYY-MM-DD` when only the date is known), shown under the date as 「首報」
+- Read from `data/hk_incidents.json` on sync; the earlier of the curated value and the stored value is kept
+- Google News source search now also records the earliest headline naming the organisation (from the day before the incident date); stories Google only dates (exactly on the hour) are treated as date-only so no time is made up
+- Database column `first_reported` added automatically on start-up
+
+### Data
+- **卓健醫療** (11/30): PCPD says preliminarily about 300,000 people affected
+
+---
+
 ## [2.9.3] - 2026-11-30
 
 ### Added — Maintained HK incident list (updates without an API key)
