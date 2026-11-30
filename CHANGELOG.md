@@ -2,6 +2,27 @@
 
 All notable changes to the Cybersecurity News Dashboard will be documented in this file.
 
+## [2.9.3] - 2026-11-30
+
+### Added — Maintained HK incident list (updates without an API key)
+- **Incident data moved to `data/hk_incidents.json`** in the repo (title, `updated_at`, incidents with date, organisation, search aliases, scale, data types, sources)
+- The site **syncs the file** on start-up, every 3 hours and on "立即搜尋新事故" — only when the file has changed (SHA-256 check)
+- Curated values update seed / curated / AI rows; **incidents added by hand are never overwritten** (only new links merged)
+- Workflow: research → edit the JSON → push → `git pull` on the server (or auto-update)
+- Page header shows the list's "更新至" date (Hong Kong time)
+
+### Data — 4 new incidents (to 2026-11-30 22:00)
+- **卓健醫療** (11/30): number not published; name, date of birth, HKID, phone (no health records / payment data); eHealth connection suspended
+- **六福集團** (11/30): someone on the dark web claims to sell customer records; not yet confirmed
+- **保誠保險** (11/29): number not published; HKID, policy numbers, contact details
+- **富衛香港** (11/29): about 4,300 people (about 1,600 customers and 2,700 insurance agents)
+- Confirmed people total now about 4,079,295 (33 incidents)
+
+### Changed
+- "NEW" badge now marks incidents reported in the last 2 days (was: added to the database in the last 24 hours, which marked every row on a new install)
+
+---
+
 ## [2.9.2] - 2026-11-30
 
 ### Fixed — 來源 (Sources) column empty on HK Incidents page

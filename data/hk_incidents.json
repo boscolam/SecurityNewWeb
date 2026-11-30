@@ -1,0 +1,529 @@
+{
+  "title": "2026年香港主要資料外洩及相關事件一覽",
+  "updated_at": "2026-11-30 22:00",
+  "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title}]. News links are also found automatically.",
+  "incidents": [
+    {
+      "date": "2026-11-30",
+      "precision": "day",
+      "organization": "卓健醫療",
+      "aliases": [
+        "卓健",
+        "Quality HealthCare"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "姓名、出生日期、香港身份證號碼及電話號碼（不涉病人健康紀錄、信用卡及付款資料）；醫衞局暫停其與醫健通連接",
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879828-20261130.htm",
+          "name": "香港電台新聞網",
+          "title": "卓健有資料被未經授權查閱 稱不涉健康紀錄及信用卡資料無被查閱"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1066580",
+          "name": "am730",
+          "title": "卓健醫療資料庫被未經授權查閱 政府醫健通系統暫停連接"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "precision": "day",
+      "organization": "六福集團",
+      "aliases": [
+        "六福",
+        "Lukfook"
+      ],
+      "affected_text": "未確定（暗網聲稱兜售客戶記錄）",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "客戶記錄（集團正調查真確性，已報警及委聘網絡安全顧問）",
+      "sources": [
+        {
+          "url": "https://www.wenweipo.com/a/202611/30/AP6b0d7328e4b028ec01963e27.html",
+          "name": "香港文匯報",
+          "title": "六福集團：發現有人聲稱在「暗網」兜售客戶記錄 暫未確定有否資料外洩"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "precision": "day",
+      "organization": "保誠保險",
+      "aliases": [
+        "保誠",
+        "Prudential"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "客戶身份證號碼、保單號碼及聯絡資料（不涉完整信用卡資料）",
+      "sources": [
+        {
+          "url": "https://www.wenweipo.com/a/202611/30/AP6b0c8adae4b028ec01961e40.html",
+          "name": "香港文匯報",
+          "title": "保誠客戶資料外洩 富衛亦失守涉4300人"
+        },
+        {
+          "url": "https://www.wepro180.com/%e4%bf%9d%e9%9a%aa%e7%95%8c%e5%8f%88%e4%b8%ad%e6%8b%9b%ef%bd%9c%e4%bf%9d%e6%9f%8f%e3%80%81%e5%af%8c%e8%a1%9b%e5%8f%8a%e4%bf%9d%e8%aa%a0%e7%9b%b8%e7%b9%bc%e5%a4%b1%e5%ae%88-%e5%85%b1/",
+          "name": "wepro180",
+          "title": "保險界又中招｜保柏、富衛及保誠相繼失守"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "precision": "day",
+      "organization": "富衛香港",
+      "aliases": [
+        "富衛",
+        "FWD"
+      ],
+      "affected_text": "約4,300人（約1,600客戶及約2,700保險代理）",
+      "affected_count": 4300,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "客戶姓名及出生日期／銀行戶口號碼；保險代理姓名、香港身份證號碼及地址",
+      "sources": [
+        {
+          "url": "https://unwire.hk/2026/11/30/fwd-hong-kong-online-platform-data-breach/tech-secure/",
+          "name": "unwire",
+          "title": "富衛香港資料外洩後續 私隱公署初估約 4,300 人或受影響"
+        },
+        {
+          "url": "https://www.wenweipo.com/a/202611/30/AP6b0c8adae4b028ec01961e40.html",
+          "name": "香港文匯報",
+          "title": "保誠客戶資料外洩 富衛亦失守涉4300人"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "precision": "day",
+      "organization": "建造業議會 (CIC APP)",
+      "aliases": [
+        "建造業議會",
+        "CIC"
+      ],
+      "affected_text": "初步約500,000人",
+      "affected_count": 500000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "工人姓名等資料（不涉財務資料）",
+      "sources": []
+    },
+    {
+      "date": "2026-11-27",
+      "precision": "day",
+      "organization": "八達通",
+      "aliases": [
+        "八達通",
+        "Octopus"
+      ],
+      "affected_text": "約7,500客戶及約22,000商戶",
+      "affected_count": 29500,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "客戶：姓名、相片、部分自動增值資料；商戶：聯絡人姓名、職位、電郵、電話",
+      "sources": []
+    },
+    {
+      "date": "2026-11-27",
+      "precision": "day",
+      "organization": "AEON信貸財務",
+      "aliases": [
+        "AEON"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "系統遭未經授權查閱／入侵（暫無證據顯示資料被不當使用）",
+      "sources": []
+    },
+    {
+      "date": "2026-11-27",
+      "precision": "day",
+      "organization": "康文署 SmartPLAY 康體通",
+      "aliases": [
+        "康體通",
+        "SmartPLAY"
+      ],
+      "affected_text": "初步約90,000人",
+      "affected_count": 90000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、性別、出生日期、地址、電郵及電話號碼",
+      "sources": []
+    },
+    {
+      "date": "2026-11-27",
+      "precision": "day",
+      "organization": "保柏 Bupa 手機 App",
+      "aliases": [
+        "保柏",
+        "Bupa"
+      ],
+      "affected_text": "約7,252人",
+      "affected_count": 7252,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、身份證號碼、出生日期、地址、健康資料、保單及索償資料",
+      "sources": []
+    },
+    {
+      "date": "2026-11-26",
+      "precision": "day",
+      "organization": "康宏",
+      "aliases": [
+        "康宏"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "仍在確定中（後勤及客戶專頁受影響）",
+      "sources": []
+    },
+    {
+      "date": "2026-11-26",
+      "precision": "day",
+      "organization": "24/7 Fitness",
+      "aliases": [
+        "24/7 Fitness"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "姓名、手機、電郵、住址、出生日期、緊急聯絡人、照片、進店及消費紀錄、部分身份證及健康資料",
+      "sources": []
+    },
+    {
+      "date": "2026-11-25",
+      "precision": "day",
+      "organization": "城市售票網 (URBTIX)",
+      "aliases": [
+        "城市售票網",
+        "URBTIX"
+      ],
+      "affected_text": "約1,300,000人",
+      "affected_count": 1300000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "用戶名稱／姓名、電話、電郵",
+      "sources": []
+    },
+    {
+      "date": "2026-11-25",
+      "precision": "day",
+      "organization": "香港藝術節",
+      "aliases": [
+        "藝術節"
+      ],
+      "affected_text": "數千人（待確認）",
+      "affected_count": null,
+      "count_type": "people",
+      "confirmed": false,
+      "data_types": "姓名、電話、電郵、郵寄地址及信用卡號碼（待核實）",
+      "sources": []
+    },
+    {
+      "date": "2026-11-24",
+      "precision": "day",
+      "organization": "OneDegree",
+      "aliases": [
+        "OneDegree"
+      ],
+      "affected_text": "約110,000人",
+      "affected_count": 110000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、身份證號碼及影像、出生日期、相片、財務資料（含少數銀行戶口）",
+      "sources": []
+    },
+    {
+      "date": "2026-11-24",
+      "precision": "day",
+      "organization": "港怡醫院應用程式",
+      "aliases": [
+        "港怡"
+      ],
+      "affected_text": "約490,000人（未確認）",
+      "affected_count": 490000,
+      "count_type": "people",
+      "confirmed": false,
+      "data_types": "病人姓名、身份證明文件號碼、聯絡資料",
+      "sources": []
+    },
+    {
+      "date": "2026-11-19",
+      "precision": "day",
+      "organization": "蘇黎世保險（香港）",
+      "aliases": [
+        "蘇黎世",
+        "Zurich"
+      ],
+      "affected_text": "38,453人",
+      "affected_count": 38453,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、身份證／護照號碼、出生日期、電郵、電話、保單資料",
+      "sources": []
+    },
+    {
+      "date": "2026-11-17",
+      "precision": "day",
+      "organization": "屈臣氏集團供應商事故",
+      "aliases": [
+        "屈臣氏",
+        "Watsons"
+      ],
+      "affected_text": "0人個資外洩",
+      "affected_count": 0,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "僅部分業務搜尋／目錄數據（不涉香港及亞洲個人資料）",
+      "sources": []
+    },
+    {
+      "date": "2026-11-16",
+      "precision": "day",
+      "organization": "東瀛遊",
+      "aliases": [
+        "東瀛遊",
+        "EGL"
+      ],
+      "affected_text": "未公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "姓名、聯絡資料、出生日期、身份證／旅遊證件及出行資料",
+      "sources": []
+    },
+    {
+      "date": "2026-11-16",
+      "precision": "day",
+      "organization": "香港都會大學",
+      "aliases": [
+        "都會大學",
+        "HKMU"
+      ],
+      "affected_text": "約5,000人",
+      "affected_count": 5000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、出生日期、聯絡資料、學費繳交紀錄",
+      "sources": []
+    },
+    {
+      "date": "2026-11-14",
+      "precision": "day",
+      "organization": "實惠、萬寧等網購騙案報道",
+      "aliases": [
+        "萬寧",
+        "實惠"
+      ],
+      "affected_text": "未公布外洩人數",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "疑似姓名、電話、訂單編號及購物資料",
+      "sources": []
+    },
+    {
+      "date": "2026-11-12",
+      "precision": "day",
+      "organization": "崇光百貨 (SOGO)",
+      "aliases": [
+        "崇光",
+        "SOGO"
+      ],
+      "affected_text": "約820,000人",
+      "affected_count": 820000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "會員號碼、姓名、電話、電郵、會員積分",
+      "sources": []
+    },
+    {
+      "date": "2026-11-12",
+      "precision": "day",
+      "organization": "周生生",
+      "aliases": [
+        "周生生"
+      ],
+      "affected_text": "待確認",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "會員姓名、聯絡、訂單、信用卡末4位",
+      "sources": []
+    },
+    {
+      "date": "2026-11-10",
+      "precision": "day",
+      "organization": "香港科技園公司",
+      "aliases": [
+        "科技園",
+        "科學園"
+      ],
+      "affected_text": "200+員工及88間顧問供應商",
+      "affected_count": 200,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、電話、電郵及約2,600份招標紀錄",
+      "sources": []
+    },
+    {
+      "date": "2026-11-03",
+      "precision": "day",
+      "organization": "MoneySmart",
+      "aliases": [
+        "MoneySmart"
+      ],
+      "affected_text": "約305,000項紀錄",
+      "affected_count": 305000,
+      "count_type": "records",
+      "confirmed": true,
+      "data_types": "姓名、出生日期、地址、聯絡、財務資料及725項部分信用卡號",
+      "sources": []
+    },
+    {
+      "date": "2026-10-30",
+      "precision": "day",
+      "organization": "國泰航空",
+      "aliases": [
+        "國泰",
+        "Cathay"
+      ],
+      "affected_text": "約53,000宗預訂",
+      "affected_count": 53000,
+      "count_type": "records",
+      "confirmed": true,
+      "data_types": "預訂編號、乘客姓名、航班資料（小部分）",
+      "sources": []
+    },
+    {
+      "date": "2026-10-26",
+      "precision": "day",
+      "organization": "百老滙",
+      "aliases": [
+        "百老滙",
+        "百老匯",
+        "Broadway"
+      ],
+      "affected_text": "未公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "疑似姓名、電話、購買產品及金額",
+      "sources": []
+    },
+    {
+      "date": "2026-10-05",
+      "precision": "day",
+      "organization": "友和香港",
+      "aliases": [
+        "友和",
+        "YOHO"
+      ],
+      "affected_text": "初步790人",
+      "affected_count": 790,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "疑似姓名、電話、送貨地址及訂單資料",
+      "sources": []
+    },
+    {
+      "date": "2026-10-02",
+      "precision": "day",
+      "organization": "香港航空",
+      "aliases": [
+        "香港航空"
+      ],
+      "affected_text": "初步815人",
+      "affected_count": 815,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "疑似姓名、電話、航班日期及航線",
+      "sources": []
+    },
+    {
+      "date": "2026-09-01",
+      "precision": "day",
+      "organization": "鄰住買",
+      "aliases": [
+        "鄰住買"
+      ],
+      "affected_text": "33,054人",
+      "affected_count": 33054,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、電話、電郵、訂單及送貨／提貨地址",
+      "sources": []
+    },
+    {
+      "date": "2026-07-02",
+      "precision": "day",
+      "organization": "信興集團",
+      "aliases": [
+        "信興"
+      ],
+      "affected_text": "逾921,000人",
+      "affected_count": 921000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "顧客姓名、地址、電話、電郵；員工／供應商另涉身分證及銀行戶口",
+      "sources": []
+    },
+    {
+      "date": "2026-05-01",
+      "precision": "month",
+      "organization": "Canvas平台（四校）",
+      "aliases": [
+        "Canvas"
+      ],
+      "affected_text": "153,886人（城大146,969、演藝4,584、建造2,333、科大待核實）",
+      "affected_count": 153886,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "師生姓名、電郵、學號／職員編號及課程平台訊息",
+      "sources": []
+    },
+    {
+      "date": "2026-04-23",
+      "precision": "day",
+      "organization": "又一村花園俱樂部",
+      "aliases": [
+        "又一村"
+      ],
+      "affected_text": "9,045人",
+      "affected_count": 9045,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "會員及員工姓名、聯絡及俱樂部管理資料",
+      "sources": []
+    },
+    {
+      "date": "2026-04-04",
+      "precision": "day",
+      "organization": "醫管局九龍東聯網",
+      "aliases": [
+        "九龍東",
+        "醫管局"
+      ],
+      "affected_text": "逾56,000人",
+      "affected_count": 56000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "病人及少量員工姓名、身分證號碼、聯絡及臨床相關資料",
+      "sources": []
+    }
+  ]
+}

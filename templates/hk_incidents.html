@@ -156,7 +156,7 @@
 <script>
 (function () {
     const REFRESH_MS = 60000;
-    let data = {{ {'year': year, 'incidents': incidents, 'totals': totals, 'updated': updated,
+    let data = {{ {'year': year, 'incidents': incidents, 'totals': totals, 'updated': updated, 'list_updated': list_updated,
                    'news': news, 'publishers': publishers, 'ai': ai} | tojson }};
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g,
@@ -181,13 +181,22 @@
 
     function render() {
         document.getElementById('hkYear').textContent = data.year;
-        document.getElementById('hkUpdated').textContent = data.updated
-            ? new Date(Date.parse(data.updated.replace(' ', 'T') + 'Z')).toLocaleString('zh-HK', {hour12: false})
-            : '-';
+        // Prefer the maintained list's date (Hong Kong time, "YYYY-MM-DD HH:MM"); else last DB change (UTC)
+        let shown = '-';
+        const lu = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?/.exec(data.list_updated || '');
+        const dbTime = data.updated ? Date.parse(data.updated.replace(' ', 'T') + 'Z') : NaN;
+        const luTime = lu ? Date.parse(`${lu[1]}-${lu[2]}-${lu[3]}T${lu[4] || '00'}:${lu[5] || '00'}:00+08:00`) : NaN;
+        if (!isNaN(dbTime) && (isNaN(luTime) || dbTime > luTime)) {
+            shown = new Date(dbTime).toLocaleString('zh-HK', {hour12: false, timeZone: 'Asia/Hong_Kong'});
+        } else if (lu) {
+            shown = `${lu[1]}年${+lu[2]}月${+lu[3]}日` + (lu[4] ? ` ${lu[4]}:${lu[5]}` : '');
+        }
+        document.getElementById('hkUpdated').textContent = shown;
 
-        const dayAgo = Date.now() - 86400000;
+        // NEW = reported within the last 2 days (Hong Kong time)
+        const newSince = Date.now() - 2 * 86400000;
         document.getElementById('hkRows').innerHTML = data.incidents.map(i => {
-            const isNew = i.origin !== 'seed' && Date.parse(i.created_date.replace(' ', 'T') + 'Z') > dayAgo;
+            const isNew = Date.parse(i.incident_date + 'T23:59:59+08:00') > newSince;
             const scaleCls = i.affected_count == null ? 'unknown'
                 : (!i.confirmed && !/未確認|待確認/.test(i.affected_text || '') ? 'unconfirmed' : '');
             const srcs = (i.source_urls || []).slice(0, 3).map(s => {

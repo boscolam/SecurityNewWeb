@@ -6,13 +6,19 @@ Hong Kong hacking / data breach incident tracker.
                  how recently they posted; the most active are added as
                  news sources automatically.
 
-Incidents come from three places:
-  origin='seed'   the initial 2026 list (updated to 2026-11-28)
-  origin='ai'     extracted by Claude from news articles / web search
-  origin='manual' added by hand on the HK Incidents page
+Incidents come from these places:
+  origin='curated' data/hk_incidents.json in the repo - the maintained list.
+                   Edit it, push to GitHub, and every install syncs it
+                   (on start-up and every 3 hours, when the file changes).
+  origin='seed'    rows created by v2.9.0-2.9.2 from the initial list
+                   (kept up to date from the curated file too)
+  origin='ai'      extracted by Claude from news articles / web search
+  origin='manual'  added by hand on the HK Incidents page (never overwritten)
 """
 
+import hashlib
 import json
+import os
 import re
 import time
 import logging
@@ -38,74 +44,29 @@ GN_LANG = {"zh": "hl=zh-HK&gl=HK&ceid=HK:zh-Hant", "en": "hl=en-HK&gl=HK&ceid=HK
 # Domains that are aggregators or not real outlets
 IGNORED_PUBLISHER_DOMAINS = {"news.google.com", "google.com", "youtube.com", "facebook.com", "msn.com", "yahoo.com"}
 
-# fmt: off
-# Initial list: 2026年香港主要資料外洩及相關事件一覽 (更新至2026年11月28日)
-# (date, precision, organisation, affected_text, affected_count, count_type, confirmed, data_types)
-SEED_INCIDENTS = [
-    ("2026-11-28", "day", "建造業議會 (CIC APP)", "初步約500,000人", 500000, "people", 1, "工人姓名等資料（不涉財務資料）"),
-    ("2026-11-27", "day", "八達通", "約7,500客戶及約22,000商戶", 29500, "people", 1, "客戶：姓名、相片、部分自動增值資料；商戶：聯絡人姓名、職位、電郵、電話"),
-    ("2026-11-27", "day", "AEON信貸財務", "待公布", None, "unknown", 0, "系統遭未經授權查閱／入侵（暫無證據顯示資料被不當使用）"),
-    ("2026-11-27", "day", "康文署 SmartPLAY 康體通", "初步約90,000人", 90000, "people", 1, "姓名、性別、出生日期、地址、電郵及電話號碼"),
-    ("2026-11-27", "day", "保柏 Bupa 手機 App", "約7,252人", 7252, "people", 1, "姓名、身份證號碼、出生日期、地址、健康資料、保單及索償資料"),
-    ("2026-11-26", "day", "康宏", "待公布", None, "unknown", 0, "仍在確定中（後勤及客戶專頁受影響）"),
-    ("2026-11-26", "day", "24/7 Fitness", "待公布", None, "unknown", 0, "姓名、手機、電郵、住址、出生日期、緊急聯絡人、照片、進店及消費紀錄、部分身份證及健康資料"),
-    ("2026-11-25", "day", "城市售票網 (URBTIX)", "約1,300,000人", 1300000, "people", 1, "用戶名稱／姓名、電話、電郵"),
-    ("2026-11-25", "day", "香港藝術節", "數千人（待確認）", None, "people", 0, "姓名、電話、電郵、郵寄地址及信用卡號碼（待核實）"),
-    ("2026-11-24", "day", "OneDegree", "約110,000人", 110000, "people", 1, "姓名、身份證號碼及影像、出生日期、相片、財務資料（含少數銀行戶口）"),
-    ("2026-11-24", "day", "港怡醫院應用程式", "約490,000人（未確認）", 490000, "people", 0, "病人姓名、身份證明文件號碼、聯絡資料"),
-    ("2026-11-19", "day", "蘇黎世保險（香港）", "38,453人", 38453, "people", 1, "姓名、身份證／護照號碼、出生日期、電郵、電話、保單資料"),
-    ("2026-11-17", "day", "屈臣氏集團供應商事故", "0人個資外洩", 0, "people", 1, "僅部分業務搜尋／目錄數據（不涉香港及亞洲個人資料）"),
-    ("2026-11-16", "day", "東瀛遊", "未公布", None, "unknown", 0, "姓名、聯絡資料、出生日期、身份證／旅遊證件及出行資料"),
-    ("2026-11-16", "day", "香港都會大學", "約5,000人", 5000, "people", 1, "姓名、出生日期、聯絡資料、學費繳交紀錄"),
-    ("2026-11-14", "day", "實惠、萬寧等網購騙案報道", "未公布外洩人數", None, "unknown", 0, "疑似姓名、電話、訂單編號及購物資料"),
-    ("2026-11-12", "day", "崇光百貨 (SOGO)", "約820,000人", 820000, "people", 1, "會員號碼、姓名、電話、電郵、會員積分"),
-    ("2026-11-12", "day", "周生生", "待確認", None, "unknown", 0, "會員姓名、聯絡、訂單、信用卡末4位"),
-    ("2026-11-10", "day", "香港科技園公司", "200+員工及88間顧問供應商", 200, "people", 1, "姓名、電話、電郵及約2,600份招標紀錄"),
-    ("2026-11-03", "day", "MoneySmart", "約305,000項紀錄", 305000, "records", 1, "姓名、出生日期、地址、聯絡、財務資料及725項部分信用卡號"),
-    ("2026-10-30", "day", "國泰航空", "約53,000宗預訂", 53000, "records", 1, "預訂編號、乘客姓名、航班資料（小部分）"),
-    ("2026-10-26", "day", "百老滙", "未公布", None, "unknown", 0, "疑似姓名、電話、購買產品及金額"),
-    ("2026-10-05", "day", "友和香港", "初步790人", 790, "people", 1, "疑似姓名、電話、送貨地址及訂單資料"),
-    ("2026-10-02", "day", "香港航空", "初步815人", 815, "people", 1, "疑似姓名、電話、航班日期及航線"),
-    ("2026-09-01", "day", "鄰住買", "33,054人", 33054, "people", 1, "姓名、電話、電郵、訂單及送貨／提貨地址"),
-    ("2026-07-02", "day", "信興集團", "逾921,000人", 921000, "people", 1, "顧客姓名、地址、電話、電郵；員工／供應商另涉身分證及銀行戶口"),
-    ("2026-05-01", "month", "Canvas平台（四校）", "153,886人（城大146,969、演藝4,584、建造2,333、科大待核實）", 153886, "people", 1, "師生姓名、電郵、學號／職員編號及課程平台訊息"),
-    ("2026-04-23", "day", "又一村花園俱樂部", "9,045人", 9045, "people", 1, "會員及員工姓名、聯絡及俱樂部管理資料"),
-    ("2026-04-04", "day", "醫管局九龍東聯網", "逾56,000人", 56000, "people", 1, "病人及少量員工姓名、身分證號碼、聯絡及臨床相關資料"),
-]
+CURATED_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "hk_incidents.json")
+_curated_cache = {"mtime": None, "data": None}
 
-# Names to search for / match in headlines for each seed incident
-SEED_ALIASES = {
-    "建造業議會 (CIC APP)": ["建造業議會", "CIC"],
-    "八達通": ["八達通", "Octopus"],
-    "AEON信貸財務": ["AEON"],
-    "康文署 SmartPLAY 康體通": ["康體通", "SmartPLAY"],
-    "保柏 Bupa 手機 App": ["保柏", "Bupa"],
-    "康宏": ["康宏"],
-    "24/7 Fitness": ["24/7 Fitness"],
-    "城市售票網 (URBTIX)": ["城市售票網", "URBTIX"],
-    "香港藝術節": ["藝術節"],
-    "OneDegree": ["OneDegree"],
-    "港怡醫院應用程式": ["港怡"],
-    "蘇黎世保險（香港）": ["蘇黎世", "Zurich"],
-    "屈臣氏集團供應商事故": ["屈臣氏", "Watsons"],
-    "東瀛遊": ["東瀛遊", "EGL"],
-    "香港都會大學": ["都會大學", "HKMU"],
-    "實惠、萬寧等網購騙案報道": ["萬寧", "實惠"],
-    "崇光百貨 (SOGO)": ["崇光", "SOGO"],
-    "周生生": ["周生生"],
-    "香港科技園公司": ["科技園", "科學園"],
-    "MoneySmart": ["MoneySmart"],
-    "國泰航空": ["國泰", "Cathay"],
-    "百老滙": ["百老滙", "百老匯", "Broadway"],
-    "友和香港": ["友和", "YOHO"],
-    "香港航空": ["香港航空"],
-    "鄰住買": ["鄰住買"],
-    "信興集團": ["信興"],
-    "Canvas平台（四校）": ["Canvas"],
-    "又一村花園俱樂部": ["又一村"],
-    "醫管局九龍東聯網": ["九龍東", "醫管局"],
-}
-# fmt: on
+
+def load_curated():
+    """Read data/hk_incidents.json (cached until the file changes)."""
+    try:
+        mtime = os.path.getmtime(CURATED_FILE)
+    except OSError:
+        return {"incidents": []}
+    if _curated_cache["mtime"] != mtime:
+        try:
+            with open(CURATED_FILE, encoding="utf-8") as f:
+                _curated_cache["data"] = json.load(f)
+        except (OSError, ValueError) as e:
+            logger.error(f"Cannot read {CURATED_FILE}: {e}")
+            _curated_cache["data"] = {"incidents": []}
+        _curated_cache["mtime"] = mtime
+    return _curated_cache["data"]
+
+
+def curated_aliases():
+    return {i["organization"]: i.get("aliases") or [] for i in load_curated().get("incidents", [])}
 
 
 def org_key(name):
@@ -175,17 +136,6 @@ def init_tables(conn):
         cur.execute("INSERT OR IGNORE INTO settings (key, value, description) VALUES (?, ?, ?)",
                     (key, value, desc))
 
-    if not cur.execute("SELECT 1 FROM settings WHERE key = 'hk_incidents_seeded'").fetchone():
-        for row in SEED_INCIDENTS:
-            date, prec, org, text, count, ctype, confirmed, data = row
-            cur.execute('''
-                INSERT OR IGNORE INTO hk_incidents
-                (incident_date, date_precision, organization, org_key, affected_text,
-                 affected_count, count_type, confirmed, data_types, origin)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'seed')
-            ''', (date, prec, org, org_key(org), text, count, ctype, confirmed, data))
-        cur.execute("INSERT INTO settings (key, value, description) VALUES "
-                    "('hk_incidents_seeded', '1', 'Initial HK incident list loaded (internal)')")
     conn.commit()
 
 
@@ -515,8 +465,9 @@ INCIDENT_NEWS_TERMS = "(資料外洩 OR 資料外泄 OR 黑客 OR 入侵 OR 外�
 
 def incident_aliases(org):
     """Names to search for and to require in headlines for an incident."""
-    if org in SEED_ALIASES:
-        return SEED_ALIASES[org]
+    known = curated_aliases().get(org)
+    if known:
+        return known
     names = [org]
     names += re.findall(r'[\(（]([^\)）]+)[\)）]', org)          # text in brackets
     base = re.sub(r'[\(（][^\)）]*[\)）]', ' ', org)
@@ -604,3 +555,75 @@ def find_incident_sources(limit=40, recheck_hours=12):
         time.sleep(1)   # be polite to Google News
     logger.info(f"Incident sources: checked {len(rows)}, added links to {filled}")
     return {'checked': len(rows), 'filled': filled}
+
+
+# ============================================================
+# Sync from the curated file (data/hk_incidents.json)
+# ============================================================
+
+def curated_updated_at():
+    return load_curated().get("updated_at")
+
+
+def sync_curated(force=False):
+    """Apply data/hk_incidents.json to the database when the file has changed.
+
+    Curated values are authoritative for seed / curated / AI rows; rows added by
+    hand on the page are never overwritten (only new news links are merged).
+    """
+    try:
+        with open(CURATED_FILE, "rb") as f:
+            digest = hashlib.sha256(f.read()).hexdigest()
+    except OSError:
+        return {"skipped": "no curated file"}
+    if not force and get_setting("hk_curated_hash") == digest:
+        return {"skipped": "unchanged"}
+
+    inserted = updated = 0
+    conn = get_db()
+    try:
+        for c in load_curated().get("incidents", []):
+            org = (c.get("organization") or "").strip()
+            day = c.get("date") or ""
+            if not org or not re.match(r"^\d{4}-\d{2}-\d{2}$", day):
+                logger.warning(f"Curated incident skipped (needs organization and YYYY-MM-DD date): {c}")
+                continue
+            key = org_key(org)
+            sources = _norm_sources(c.get("sources"))
+            fields = (day, c.get("precision") or "day", c.get("affected_text") or "未公布",
+                      c.get("affected_count"), c.get("count_type") or "unknown",
+                      1 if c.get("confirmed") else 0, c.get("data_types") or "")
+            row = conn.execute("SELECT * FROM hk_incidents WHERE org_key = ?", (key,)).fetchone()
+            if not row:
+                conn.execute('''
+                    INSERT INTO hk_incidents (incident_date, date_precision, affected_text, affected_count,
+                        count_type, confirmed, data_types, organization, org_key, source_urls, origin)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'curated')
+                ''', fields + (org, key, json.dumps(sources, ensure_ascii=False)))
+                inserted += 1
+                continue
+            merged = _norm_sources(_load_sources(row["source_urls"]) + sources)[:10]
+            if row["origin"] == "manual":
+                new_values = (row["incident_date"], row["date_precision"], row["affected_text"],
+                              row["affected_count"], row["count_type"], row["confirmed"], row["data_types"])
+            else:
+                new_values = fields
+            old_values = (row["incident_date"], row["date_precision"], row["affected_text"],
+                          row["affected_count"], row["count_type"], row["confirmed"], row["data_types"])
+            if new_values == old_values and merged == _load_sources(row["source_urls"]):
+                continue
+            conn.execute('''
+                UPDATE hk_incidents SET incident_date=?, date_precision=?, affected_text=?, affected_count=?,
+                       count_type=?, confirmed=?, data_types=?, source_urls=?, updated_date=CURRENT_TIMESTAMP
+                WHERE id=?
+            ''', new_values + (json.dumps(merged, ensure_ascii=False), row["id"]))
+            updated += 1
+        conn.execute('''
+            INSERT INTO settings (key, value, description) VALUES ('hk_curated_hash', ?, 'Last synced data/hk_incidents.json (internal)')
+            ON CONFLICT(key) DO UPDATE SET value = excluded.value
+        ''', (digest,))
+        conn.commit()
+    finally:
+        conn.close()
+    logger.info(f"Curated HK incidents synced: {inserted} new, {updated} updated")
+    return {"inserted": inserted, "updated": updated}

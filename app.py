@@ -154,7 +154,8 @@ def setup_scheduler():
 
 def run_hk_discovery():
     """Non-AI HK jobs: outlet discovery + news links for incidents."""
-    for job in (hk_incidents.discover_publishers, hk_incidents.find_incident_sources):
+    for job in (hk_incidents.sync_curated, hk_incidents.discover_publishers,
+                hk_incidents.find_incident_sources):
         try:
             job()
         except Exception as e:
@@ -851,6 +852,7 @@ def hk_incidents_page():
                            incidents=incidents,
                            totals=hk_incidents.incident_totals(incidents),
                            updated=hk_incidents.last_updated(),
+                           list_updated=hk_incidents.curated_updated_at(),
                            news=hk_incidents.latest_hk_news(20),
                            publishers=hk_incidents.list_publishers(15),
                            ai=ai_engine.status())
@@ -866,6 +868,7 @@ def api_hk_incidents():
         'incidents': incidents,
         'totals': hk_incidents.incident_totals(incidents),
         'updated': hk_incidents.last_updated(),
+        'list_updated': hk_incidents.curated_updated_at(),
         'news': hk_incidents.latest_hk_news(20),
         'publishers': hk_incidents.list_publishers(15),
         'ai': ai_engine.status(),

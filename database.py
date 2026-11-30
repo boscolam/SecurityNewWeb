@@ -141,6 +141,9 @@ def init_db():
 
     conn.close()
 
+    # Load / update the maintained HK incident list (data/hk_incidents.json)
+    hk_incidents.sync_curated()
+
 
 def _seed_default_sources(conn):
     """Insert default feed sources, including feeds added to DEFAULT_FEEDS

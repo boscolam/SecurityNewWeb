@@ -2,7 +2,7 @@
 
 A comprehensive Flask-based web application that aggregates cybersecurity news from multiple sources including RSS feeds, vendor security blogs, dark web intelligence, CVE databases, and social media platforms.
 
-![Version](https://img.shields.io/badge/version-2.9.2-blue.svg)
+![Version](https://img.shields.io/badge/version-2.9.3-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
 ![Flask](https://img.shields.io/badge/Flask-3.0.0-green.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
@@ -99,6 +99,12 @@ items and the media outlets that reported HK incidents most recently.
 
 - **Outlet discovery** (every 3 h, no API key needed): finds which outlets are posting about
   HK cyber incidents and adds the most active as news sources (`... - HK 網絡安全 (auto)`).
+- **Maintained incident list** (`data/hk_incidents.json`, no API key needed): the table's
+  incidents, figures and data types live in this file in the repo. Update the file (e.g. ask
+  Claude Code to research the latest incidents), push to GitHub, then `git pull` on the server.
+  The site syncs the file on start-up and every 3 hours (or press 立即搜尋新事故); only
+  changed rows are updated and incidents added by hand on the page are never overwritten.
+- **News links** (no API key needed): each incident's 來源 links are found on Google News.
 - **AI tagging & summaries** (needs an Anthropic API key): Claude tags each new article's
   region / category / "real hacking incident", writes a short English summary, and adds
   HK incidents it finds to the table.
