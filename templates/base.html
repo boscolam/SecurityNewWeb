@@ -37,6 +37,12 @@
 
             <!-- Main navigation links - each links to a major page -->
             <ul class="nav-links" id="navLinks">
+                <!-- HK Incidents: live list of the latest Hong Kong hacking / data breach incidents -->
+                <li><a href="{{ url_for('hk_incidents_page') }}"
+                       class="{% if request.endpoint == 'hk_incidents_page' %}active{% endif %}">
+                    <i class="fas fa-user-secret"></i> 香港事故 HK Incidents
+                </a></li>
+
                 <!-- AI Insights: ML-suggested cybersecurity news and trends -->
                 <li><a href="/ai-insights"
                        class="{% if request.endpoint == 'ai_insights_page' %}active{% endif %}">

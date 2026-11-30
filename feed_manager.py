@@ -15,7 +15,8 @@ import requests
 from bs4 import BeautifulSoup
 from dateutil import parser as dateparser
 
-from config import HACKING_INCIDENT_KEYWORDS, CVE_PATTERN, CVE_VENDOR_KEYWORDS
+from config import (HACKING_INCIDENT_KEYWORDS, CVE_PATTERN, CVE_VENDOR_KEYWORDS,
+                    HONG_KONG_KEYWORDS, GENERIC_REGIONS)
 from database import (
     get_sources, insert_news, update_source_fetch_status,
     get_priority_rules, increment_rule_hit, get_setting
@@ -263,6 +264,13 @@ def _apply_classification(article):
 
     article['priority_score'] = priority_score
     article['priority_label'] = priority_label
+
+    # Content-based region detection: a global/regional feed reporting on
+    # Hong Kong should show up under the Hong Kong region filter.
+    if article.get('region', 'global') in GENERIC_REGIONS:
+        headline = f"{article['title']} {article['summary']}".lower()
+        if any(kw in headline for kw in HONG_KONG_KEYWORDS):
+            article['region'] = 'hong_kong'
 
     # Auto-detect category if source category is generic
     if article.get('category') in ('web_news', 'blog'):

@@ -184,7 +184,9 @@
                     </div>
 
                     <!-- Summary text extracted from the RSS feed entry -->
-                    {% if item.summary %}
+                    {% if item.ai_summary %}
+                    <p class="news-summary"><i class="fas fa-robot" title="AI summary"></i> {{ item.ai_summary }}</p>
+                {% elif item.summary %}
                     <p class="news-summary">{{ item.summary[:300] }}{% if item.summary|length > 300 %}...{% endif %}</p>
                     {% endif %}
 

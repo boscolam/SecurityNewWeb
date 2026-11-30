@@ -2,6 +2,48 @@
 
 All notable changes to the Cybersecurity News Dashboard will be documented in this file.
 
+## [2.9.0] - 2026-11-30
+
+### Added — Hong Kong Incident Tracker, AI Tagging & Summaries
+
+#### 香港事故 HK Incidents page (first nav tab)
+- **Live table of Hong Kong hacking / data breach incidents**: date, organisation, number affected, leaked data types, source links
+- Auto-refreshes every 60 seconds; year selector, manual add form, delete button, "search now" button
+- Total bar: confirmed people affected, plus records/bookings counted separately; unconfirmed / unpublished cases excluded
+- Seeded with 29 incidents from the 2026 list (updated to 2026-11-28)
+- Panels for latest HK hacking news and the outlets that reported HK incidents most recently
+
+#### HK outlet discovery (no API key needed)
+- Every 3 hours, finds which outlets posted about HK cyber incidents in the last 30 days (Google News, English + Chinese)
+- Most recent / active outlets are added automatically as news sources (`... - HK 網絡安全 (auto)`), up to `hk_max_auto_sources` (default 15)
+- Each outlet feed is tested in both language editions before being added
+
+#### AI features with Claude (optional, needs `ANTHROPIC_API_KEY`)
+- **Tagging & summaries**: region, category and "real hacking incident" for new articles, plus a short English summary (shown with 🤖 on News and Dashboard)
+- **HK incident extraction**: incidents found in articles are added to / merged into the tracker
+- **Web discovery**: every 6 hours Claude searches the web for newly reported HK incidents and updated figures
+- Uses `claude-opus-5-5` by default (`AI_MODEL` to change); server-side refusal fallback enabled
+- Cost controls: `ai_max_articles_per_run` (default 40), `ai_web_discovery_hours` (default 6, 0 = off), `ai_enabled`
+- App works as before without a key; AI jobs are skipped
+
+#### Configuration
+- API key read from the git-ignored `.env` file (new `python-dotenv` dependency); `.env.example` template added
+- `.gitignore` now also ignores `.env.*` (except `.env.example`) and `*.key`
+
+### Fixed — Hong Kong + Hacking Incident filter returned no news
+- **New default feeds never reached existing databases**: feeds added to `config.py` are now added on start-up (deleted default feeds are not re-added). Existing installs gain the 38 government CERT feeds and the new HK feeds
+- **GovCERT.HK and HKCERT** moved from Asia Pacific to the Hong Kong region
+- **Added Google News HK cyber incident feeds** (English and Chinese)
+- **Hacking Incident filter** now also includes articles flagged as hacking incidents from vendor, dark web, CVE and government feeds
+- **Hong Kong region detection**: articles from global feeds that mention Hong Kong / 香港 / HKCERT / PCPD are tagged Hong Kong (one-time migration for existing articles)
+- Added Chinese hacking keywords (黑客, 資料外洩, 勒索軟件, 網絡攻擊…) and "cyberattack"
+
+### Changed
+- **Requires Python 3.10+** (for the `anthropic` package)
+- Nav order: 香港事故 HK Incidents | AI Insights | Dashboard | News | CVE Monitor | Priorities | Attack Map | Settings
+
+---
+
 ## [2.8.3] - 2026-09-23
 
 ### Changed — Navigation Order

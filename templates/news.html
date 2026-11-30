@@ -218,7 +218,9 @@
                     <span><i class="fas fa-sort-amount-up"></i> Score: {{ item.priority_score }}</span>
                 </div>
 
-                {% if item.summary %}
+                {% if item.ai_summary %}
+                <p class="news-summary"><i class="fas fa-robot" title="AI summary"></i> {{ item.ai_summary }}</p>
+            {% elif item.summary %}
                 <p class="news-summary">{{ item.summary[:400] }}{% if item.summary|length > 400 %}...{% endif %}</p>
                 {% endif %}
 

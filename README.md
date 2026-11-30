@@ -2,7 +2,7 @@
 
 A comprehensive Flask-based web application that aggregates cybersecurity news from multiple sources including RSS feeds, vendor security blogs, dark web intelligence, CVE databases, and social media platforms.
 
-![Version](https://img.shields.io/badge/version-2.8.3-blue.svg)
+![Version](https://img.shields.io/badge/version-2.9.0-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
 ![Flask](https://img.shields.io/badge/Flask-3.0.0-green.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
@@ -89,6 +89,35 @@ A comprehensive Flask-based web application that aggregates cybersecurity news f
 - **Database**: SQLite with Write-Ahead Logging (WAL) for concurrent access
 - **Web Interface**: Responsive HTML/CSS/JavaScript dashboard
 - **Production Ready**: Apache mod_wsgi deployment support
+
+## Hong Kong Incidents & AI Features 🇭🇰🤖
+
+**香港事故 HK Incidents** (first tab) is a live table of Hong Kong hacking / data breach
+incidents: date, organisation, number affected, types of data leaked, and source links.
+The page refreshes itself every 60 seconds. Below it are the latest HK hacking news
+items and the media outlets that reported HK incidents most recently.
+
+- **Outlet discovery** (every 3 h, no API key needed): finds which outlets are posting about
+  HK cyber incidents and adds the most active as news sources (`... - HK 網絡安全 (auto)`).
+- **AI tagging & summaries** (needs an Anthropic API key): Claude tags each new article's
+  region / category / "real hacking incident", writes a short English summary, and adds
+  HK incidents it finds to the table.
+- **AI web discovery** (every 6 h, needs the key): Claude searches the web for newly
+  reported HK incidents and updated figures.
+
+### Enable the AI features
+
+Python **3.10+** is required for the `anthropic` package.
+
+```bash
+cp .env.example .env
+nano .env                 # set ANTHROPIC_API_KEY=sk-ant-...
+./service.sh restart      # or restart python3 app.py
+```
+
+`.env` is git-ignored: **never commit your API key**. Optional settings (Settings page):
+`ai_enabled`, `ai_max_articles_per_run`, `ai_web_discovery_hours`, `hk_auto_add_sources`,
+`hk_max_auto_sources`. The model can be changed with `AI_MODEL` in `.env`.
 
 ## Project Structure
 

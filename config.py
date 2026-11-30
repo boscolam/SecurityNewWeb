@@ -8,6 +8,14 @@ import os
 # Base directory of the application
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
+# Load secrets (e.g. ANTHROPIC_API_KEY) from the git-ignored .env file, if present.
+# Variables already set in the environment take precedence.
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(BASE_DIR, '.env'))
+except ImportError:
+    pass
+
 # Database configuration
 DATABASE_PATH = os.path.join(BASE_DIR, 'cybersec_news.db')
 
@@ -143,8 +151,12 @@ DEFAULT_FEEDS = [
     {"name": "JPCERT/CC - News", "url": "https://www.jpcert.or.jp/english/rss/jpcert-en.rdf", "category": "government", "feed_type": "rss", "region": "asia_pacific", "enabled": True},
     {"name": "JPCERT/CC - Blog", "url": "https://blogs.jpcert.or.jp/en/atom.xml", "category": "government", "feed_type": "rss", "region": "asia_pacific", "enabled": True},
     {"name": "SingCERT (Singapore)", "url": "https://www.csa.gov.sg/Content/RSS-Feed", "category": "government", "feed_type": "rss", "region": "asia_pacific", "enabled": True},
-    {"name": "GovCERT.HK", "url": "https://www.govcert.gov.hk/en/rss_security_alerts.xml", "category": "government", "feed_type": "rss", "region": "asia_pacific", "enabled": True},
-    {"name": "HKCERT", "url": "https://www.hkcert.org/getrss/security-bulletin", "category": "government", "feed_type": "rss", "region": "asia_pacific", "enabled": True},
+
+    # Hong Kong
+    {"name": "GovCERT.HK", "url": "https://www.govcert.gov.hk/en/rss_security_alerts.xml", "category": "government", "feed_type": "rss", "region": "hong_kong", "enabled": True},
+    {"name": "HKCERT", "url": "https://www.hkcert.org/getrss/security-bulletin", "category": "government", "feed_type": "rss", "region": "hong_kong", "enabled": True},
+    {"name": "Google News - HK Cyber Incidents (EN)", "url": "https://news.google.com/rss/search?q=%22Hong+Kong%22+(hacked+OR+%22data+breach%22+OR+ransomware+OR+cyberattack+OR+%22data+leak%22)&hl=en-HK&gl=HK&ceid=HK:en", "category": "web_news", "feed_type": "rss", "region": "hong_kong", "enabled": True},
+    {"name": "Google News - 香港網絡安全事故 (中文)", "url": "https://news.google.com/rss/search?q=%E9%A6%99%E6%B8%AF+(%E9%BB%91%E5%AE%A2+OR+%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9+OR+%E5%8B%92%E7%B4%A2%E8%BB%9F%E4%BB%B6+OR+%E7%B6%B2%E7%B5%A1%E6%94%BB%E6%93%8A)&hl=zh-HK&gl=HK&ceid=HK:zh-Hant", "category": "web_news", "feed_type": "rss", "region": "hong_kong", "enabled": True},
 
     # South America
     {"name": "CERT.br (Brazil)", "url": "https://www.cert.br/rss/certbr-rss.xml", "category": "government", "feed_type": "rss", "region": "south_america", "enabled": True},
@@ -250,8 +262,24 @@ HACKING_INCIDENT_KEYWORDS = [
     "defaced", "ddos attack", "phishing attack", "malware attack",
     "supply chain compromise", "unauthorized access", "cyber incident",
     "security incident", "data exposure", "leaked", "exploitation",
-    "mass exploitation", "zero-day attack", "0-day attack"
+    "mass exploitation", "zero-day attack", "0-day attack",
+    "cyberattack", "cyber attack", "cyber-attack", "data theft",
+    # Traditional / Simplified Chinese (HK and China news sources)
+    "黑客", "駭客", "入侵", "資料外洩", "資料外泄", "數據外洩", "数据泄露",
+    "資料洩露", "數據洩露", "個人資料泄露", "勒索軟件", "勒索軟體", "勒索软件", "網絡攻擊", "網路攻擊",
+    "网络攻击", "遭攻擊", "被盜"
 ]
+
+# Keywords that mark an article as being about Hong Kong. Articles from
+# generic-region sources (global / asia_pacific / china) that mention these
+# in the title or summary are re-tagged with region "hong_kong".
+HONG_KONG_KEYWORDS = [
+    "hong kong", "hksar", "hkcert", "govcert.hk", "pcpd",
+    "privacy commissioner for personal data", "香港", "港府", "私隱專員",
+]
+
+# Source regions that may be overridden by content-based region detection
+GENERIC_REGIONS = ("global", "asia_pacific", "china")
 
 # CVE pattern for detection
 CVE_PATTERN = r'CVE-\d{4}-\d{4,7}'

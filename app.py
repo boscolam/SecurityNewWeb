@@ -30,6 +30,8 @@ from feed_manager import fetch_all_feeds, fetch_single_feed
 from priority_engine import run_daily_priority_analysis
 from auto_discovery import run_feed_discovery
 from config import REGIONS, NEWS_CATEGORIES, FEED_TYPES, CVE_VENDOR_KEYWORDS
+import hk_incidents
+import ai_engine
 
 # Configure logging - route all module loggers to log files
 from logger_config import (
@@ -114,8 +116,41 @@ def setup_scheduler():
         name='Weekly old news cleanup'
     )
 
+    # AI tagging/summaries for newly fetched articles (no-op without an API key)
+    scheduler.add_job(
+        ai_engine.enrich_articles,
+        'interval',
+        minutes=refresh_minutes,
+        id='ai_enrich',
+        replace_existing=True,
+        name='AI tagging and summaries'
+    )
+
+    # Find outlets reporting HK cyber incidents and add them as sources
+    scheduler.add_job(
+        hk_incidents.discover_publishers,
+        'interval',
+        hours=3,
+        id='hk_publishers',
+        replace_existing=True,
+        name='Discover HK incident news outlets'
+    )
+
+    # AI web search for newly reported HK incidents
+    discovery_hours = int(get_setting('ai_web_discovery_hours', '6') or 0)
+    if discovery_hours > 0:
+        scheduler.add_job(
+            ai_engine.discover_hk_incidents,
+            'interval',
+            hours=discovery_hours,
+            id='ai_hk_discovery',
+            replace_existing=True,
+            name='AI web search for HK incidents'
+        )
+
     scheduler.start()
     logger.info(f"Scheduler started. Feed refresh every {refresh_minutes} minutes.")
+    logger.info(f"AI features: {'enabled (' + ai_engine.MODEL + ')' if ai_engine.is_enabled() else 'off (no ANTHROPIC_API_KEY)'}")
 
     # Setup auto-update scheduler
     setup_update_scheduler()
@@ -700,6 +735,92 @@ def api_logs_clear(log_name):
 
 
 # ============================================================
+# ROUTES - Hong Kong Hacking Incidents (live tracker)
+# ============================================================
+
+def _hk_year():
+    year = request.args.get('year', '')
+    return year if year.isdigit() and len(year) == 4 else str(datetime.now().year)
+
+
+@app.route('/hk-incidents')
+def hk_incidents_page():
+    """Live dashboard of the latest Hong Kong hacking / data breach incidents."""
+    year = _hk_year()
+    incidents = hk_incidents.list_incidents(year)
+    return render_template('hk_incidents.html',
+                           year=year,
+                           years=sorted(set(hk_incidents.incident_years() + [year]), reverse=True),
+                           incidents=incidents,
+                           totals=hk_incidents.incident_totals(incidents),
+                           updated=hk_incidents.last_updated(),
+                           news=hk_incidents.latest_hk_news(20),
+                           publishers=hk_incidents.list_publishers(15),
+                           ai=ai_engine.status())
+
+
+@app.route('/api/hk-incidents')
+def api_hk_incidents():
+    """JSON feed for the live HK incidents page (polled by the browser)."""
+    year = _hk_year()
+    incidents = hk_incidents.list_incidents(year)
+    return jsonify({
+        'year': year,
+        'incidents': incidents,
+        'totals': hk_incidents.incident_totals(incidents),
+        'updated': hk_incidents.last_updated(),
+        'news': hk_incidents.latest_hk_news(20),
+        'publishers': hk_incidents.list_publishers(15),
+        'ai': ai_engine.status(),
+    })
+
+
+@app.route('/api/hk-incidents', methods=['POST'])
+def api_hk_incident_add():
+    """Manually add (or update) an incident."""
+    data = request.get_json(silent=True) or request.form
+    count = (data.get('affected_count') or '').strip() if isinstance(data.get('affected_count'), str) else data.get('affected_count')
+    try:
+        count = int(str(count).replace(',', '')) if count not in (None, '') else None
+    except ValueError:
+        count = None
+    inc = {
+        'incident_date': (data.get('incident_date') or '').strip(),
+        'organization': (data.get('organization') or '').strip(),
+        'affected_text': (data.get('affected_text') or '').strip() or '未公布',
+        'affected_count': count,
+        'count_type': data.get('count_type') if data.get('count_type') in ('people', 'records') else ('people' if count is not None else 'unknown'),
+        'confirmed': str(data.get('confirmed', '1')) in ('1', 'true', 'on'),
+        'data_types': (data.get('data_types') or '').strip(),
+        'source_urls': [u for u in [(data.get('source_url') or '').strip()] if u],
+    }
+    result = hk_incidents.upsert_incident(inc, origin='manual')
+    if not result:
+        return jsonify({'success': False, 'error': 'Need organisation and date (YYYY-MM-DD), or nothing changed'}), 400
+    return jsonify({'success': True, 'result': result})
+
+
+@app.route('/api/hk-incidents/<int:incident_id>/delete', methods=['POST'])
+def api_hk_incident_delete(incident_id):
+    hk_incidents.delete_incident(incident_id)
+    return jsonify({'success': True})
+
+
+@app.route('/api/hk-incidents/refresh', methods=['POST'])
+def api_hk_incidents_refresh():
+    """Run outlet discovery + AI tagging + AI web search now (in the background)."""
+    def run():
+        try:
+            hk_incidents.discover_publishers()
+            ai_engine.enrich_articles()
+            ai_engine.discover_hk_incidents()
+        except Exception as e:
+            logger.error(f"HK incident refresh failed: {e}")
+    threading.Thread(target=run, daemon=True).start()
+    return jsonify({'success': True, 'ai_enabled': ai_engine.is_enabled()})
+
+
+# ============================================================
 # ROUTES - AI/ML Suggested News
 # ============================================================
 
@@ -980,6 +1101,8 @@ if __name__ == '__main__':
         try:
             fetch_all_feeds()
             logger.info("Initial feed fetch complete.")
+            hk_incidents.discover_publishers()
+            ai_engine.enrich_articles()
         except Exception as e:
             logger.error(f"Initial feed fetch failed: {e}")
 

@@ -8,7 +8,8 @@ import sqlite3
 import json
 import os
 from datetime import datetime, timedelta
-from config import DATABASE_PATH, DEFAULT_FEEDS, DEFAULT_PRIORITY_RULES, NEWS_RETENTION_DAYS
+from config import (DATABASE_PATH, DEFAULT_FEEDS, DEFAULT_PRIORITY_RULES, NEWS_RETENTION_DAYS,
+                    HONG_KONG_KEYWORDS, GENERIC_REGIONS)
 
 
 def get_db():
@@ -132,22 +133,87 @@ def init_db():
     _seed_default_sources(conn)
     _seed_default_settings(conn)
     _seed_default_priority_rules(conn)
+    _migrate_hong_kong_region(conn)
+
+    # Hong Kong incident tracker tables + AI columns on news
+    import hk_incidents
+    hk_incidents.init_tables(conn)
 
     conn.close()
 
 
 def _seed_default_sources(conn):
-    """Insert default feed sources if the sources table is empty."""
+    """Insert default feed sources, including feeds added to DEFAULT_FEEDS
+    after the database was first created.
+
+    The URLs of default feeds already offered are stored in the
+    'seeded_default_feed_urls' setting, so a default feed the user deletes
+    is not re-added on the next start.
+    """
     cursor = conn.cursor()
-    cursor.execute("SELECT COUNT(*) FROM sources")
-    if cursor.fetchone()[0] == 0:
-        for feed in DEFAULT_FEEDS:
-            cursor.execute('''
-                INSERT OR IGNORE INTO sources (name, url, category, feed_type, region, enabled)
-                VALUES (?, ?, ?, ?, ?, ?)
-            ''', (feed['name'], feed['url'], feed['category'], feed['feed_type'],
-                  feed['region'], 1 if feed['enabled'] else 0))
-        conn.commit()
+    row = cursor.execute(
+        "SELECT value FROM settings WHERE key = 'seeded_default_feed_urls'"
+    ).fetchone()
+    try:
+        seeded = set(json.loads(row['value'])) if row else set()
+    except (ValueError, TypeError):
+        seeded = set()
+
+    added = 0
+    for feed in DEFAULT_FEEDS:
+        if feed['url'] in seeded:
+            continue
+        cursor.execute('''
+            INSERT OR IGNORE INTO sources (name, url, category, feed_type, region, enabled)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ''', (feed['name'], feed['url'], feed['category'], feed['feed_type'],
+              feed['region'], 1 if feed['enabled'] else 0))
+        added += cursor.rowcount
+        seeded.add(feed['url'])
+
+    cursor.execute('''
+        INSERT INTO settings (key, value, description)
+        VALUES ('seeded_default_feed_urls', ?, 'Default feed URLs already added (internal)')
+        ON CONFLICT(key) DO UPDATE SET value = excluded.value
+    ''', (json.dumps(sorted(seeded)),))
+    conn.commit()
+    if added:
+        print(f"[DB] Added {added} new default feed source(s)")
+
+
+def _migrate_hong_kong_region(conn):
+    """One-time migration: tag Hong Kong sources and articles with the
+    'hong_kong' region (previously filed under asia_pacific/global)."""
+    cursor = conn.cursor()
+    done = cursor.execute(
+        "SELECT value FROM settings WHERE key = 'migration_hk_region_v1'"
+    ).fetchone()
+    if done:
+        return
+
+    hk_urls = [f['url'] for f in DEFAULT_FEEDS if f['region'] == 'hong_kong']
+    if hk_urls:
+        marks = ','.join('?' * len(hk_urls))
+        cursor.execute(f"UPDATE sources SET region = 'hong_kong' WHERE url IN ({marks})", hk_urls)
+        cursor.execute(f'''
+            UPDATE news SET region = 'hong_kong'
+            WHERE source_id IN (SELECT id FROM sources WHERE url IN ({marks}))
+        ''', hk_urls)
+
+    # Articles from generic-region feeds that are about Hong Kong
+    region_marks = ','.join('?' * len(GENERIC_REGIONS))
+    kw_clause = ' OR '.join(['LOWER(title) LIKE ? OR LOWER(summary) LIKE ?'] * len(HONG_KONG_KEYWORDS))
+    kw_params = [p for kw in HONG_KONG_KEYWORDS for p in (f'%{kw}%', f'%{kw}%')]
+    cursor.execute(
+        f"UPDATE news SET region = 'hong_kong' WHERE region IN ({region_marks}) AND ({kw_clause})",
+        list(GENERIC_REGIONS) + kw_params,
+    )
+
+    cursor.execute('''
+        INSERT INTO settings (key, value, description)
+        VALUES ('migration_hk_region_v1', '1', 'Hong Kong region migration applied (internal)')
+    ''')
+    conn.commit()
 
 
 def _seed_default_settings(conn):
@@ -249,7 +315,11 @@ def get_news(filters=None, page=1, per_page=25, sort='priority'):
     params = []
 
     if filters:
-        if filters.get('category'):
+        if filters.get('category') == 'hacking_incident':
+            # Articles from vendor/darkweb/CVE/government feeds keep their
+            # source category but may still be flagged as hacking incidents.
+            query += " AND (n.category = 'hacking_incident' OR n.is_hacking_incident = 1)"
+        elif filters.get('category'):
             query += " AND n.category = ?"
             params.append(filters['category'])
         if filters.get('region'):
