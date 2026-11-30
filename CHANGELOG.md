@@ -2,6 +2,23 @@
 
 All notable changes to the Cybersecurity News Dashboard will be documented in this file.
 
+## [2.9.2] - 2026-11-30
+
+### Fixed — 來源 (Sources) column empty on HK Incidents page
+- **Cause:** the initial 29 incidents came from an image with no links, and links were only added by the AI (which is off without an API key)
+- **Fix:** news links are now found **without AI** — each incident is searched on Google News by organisation name around its date (Chinese, then English edition); only headlines that name the organisation are kept, one link per outlet, up to 3
+- Runs every 3 hours, at start-up, after "立即搜尋新事故", and right after an incident is added by hand; recent incidents are re-checked for more coverage
+- Sources now show the **outlet name** (e.g. 香港01, 香港電台新聞網) with the headline as tooltip, instead of `news.google.com`
+- Search names per incident (e.g. 崇光 / SOGO, 百老滙 / 百老匯) for reliable matching
+- Tested: all 29 initial incidents get news links
+
+### Added — Restart Server button (Settings → Server)
+- Restarts the server in place (same process ID, so systemd treats it as running); page reloads automatically when the server is back (about 2–3 seconds)
+- Under Apache mod_wsgi it reloads the app by touching `wsgi.py`
+- Fixed in-place restart failing with "Address already in use" (Werkzeug's inherited listening socket is now closed first)
+
+---
+
 ## [2.9.1] - 2026-11-30
 
 ### Added — AI On/Off Switch in Settings

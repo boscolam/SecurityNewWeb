@@ -12,6 +12,8 @@ Or deploy behind Apache with mod_wsgi (see INSTALL.md)
 
 import logging
 import os
+import sys
+import time
 import threading
 from datetime import datetime
 
@@ -126,9 +128,10 @@ def setup_scheduler():
         name='AI tagging and summaries'
     )
 
-    # Find outlets reporting HK cyber incidents and add them as sources
+    # Find outlets reporting HK cyber incidents (add them as sources) and
+    # news links for each incident (the 來源 column)
     scheduler.add_job(
-        hk_incidents.discover_publishers,
+        run_hk_discovery,
         'interval',
         hours=3,
         id='hk_publishers',
@@ -147,6 +150,15 @@ def setup_scheduler():
 
     # Setup auto-update scheduler
     setup_update_scheduler()
+
+
+def run_hk_discovery():
+    """Non-AI HK jobs: outlet discovery + news links for incidents."""
+    for job in (hk_incidents.discover_publishers, hk_incidents.find_incident_sources):
+        try:
+            job()
+        except Exception as e:
+            logger.error(f"{job.__name__} failed: {e}")
 
 
 def schedule_ai_discovery():
@@ -414,6 +426,40 @@ def settings_update():
             logger.error(f"Failed to reschedule feed fetching: {e}")
 
     return redirect(url_for('settings_page'))
+
+
+@app.route('/api/server/restart', methods=['POST'])
+def api_server_restart():
+    """Restart the web server (button on the Settings page).
+
+    - Started with `python3 app.py` (also how the systemd service runs it):
+      the process replaces itself with a fresh copy (same PID, so systemd is happy).
+    - Running under Apache mod_wsgi: touch wsgi.py so the daemon reloads the app.
+    """
+    standalone = app.config.get('STANDALONE', False)
+
+    def do_restart():
+        time.sleep(1.5)  # let the HTTP response reach the browser first
+        logger.warning("Server restart requested from Settings page")
+        if standalone:
+            try:
+                scheduler.shutdown(wait=False)
+            except Exception:
+                pass
+            # Werkzeug marks its listening socket inheritable, so it would survive
+            # exec and block the port ("Address already in use"). Close it first.
+            server_fd = os.environ.pop('WERKZEUG_SERVER_FD', None)
+            if server_fd:
+                try:
+                    os.close(int(server_fd))
+                except (OSError, ValueError):
+                    pass
+            os.execv(sys.executable, [sys.executable] + sys.argv)
+        else:
+            os.utime(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wsgi.py'), None)
+
+    threading.Thread(target=do_restart, daemon=True).start()
+    return jsonify({'success': True, 'mode': 'process' if standalone else 'wsgi-reload'})
 
 
 # ============================================================
@@ -848,6 +894,8 @@ def api_hk_incident_add():
     result = hk_incidents.upsert_incident(inc, origin='manual')
     if not result:
         return jsonify({'success': False, 'error': 'Need organisation and date (YYYY-MM-DD), or nothing changed'}), 400
+    # look up news links for the new incident in the background
+    threading.Thread(target=hk_incidents.find_incident_sources, daemon=True).start()
     return jsonify({'success': True, 'result': result})
 
 
@@ -862,9 +910,10 @@ def api_hk_incidents_refresh():
     """Run outlet discovery + AI tagging + AI web search now (in the background)."""
     def run():
         try:
-            hk_incidents.discover_publishers()
+            run_hk_discovery()
             ai_engine.enrich_articles()
             ai_engine.discover_hk_incidents()
+            hk_incidents.find_incident_sources()   # links for incidents AI just added
         except Exception as e:
             logger.error(f"HK incident refresh failed: {e}")
     threading.Thread(target=run, daemon=True).start()
@@ -1140,6 +1189,9 @@ def region_label_filter(key):
 # ============================================================
 
 if __name__ == '__main__':
+    # Running as a standalone server (python3 app.py / systemd) - restart button re-execs
+    app.config['STANDALONE'] = True
+
     # Initialize the database (create tables, seed defaults)
     init_db()
 
@@ -1152,7 +1204,7 @@ if __name__ == '__main__':
         try:
             fetch_all_feeds()
             logger.info("Initial feed fetch complete.")
-            hk_incidents.discover_publishers()
+            run_hk_discovery()
             ai_engine.enrich_articles()
         except Exception as e:
             logger.error(f"Initial feed fetch failed: {e}")

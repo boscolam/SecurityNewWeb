@@ -284,7 +284,7 @@ def _apply_enrichment(result, articles_by_id):
             done += 1
             if a.get("hk_incident"):
                 inc = dict(a["hk_incident"])
-                inc["source_urls"] = [art["url"]]
+                inc["source_urls"] = [{"url": art["url"], "name": art["source_name"], "title": art["title"]}]
                 incidents.append(inc)
         conn.commit()
     finally:
@@ -380,7 +380,7 @@ def discover_hk_incidents(days=14):
     new_incidents = new_articles = 0
     for inc in result.get("incidents", []):
         articles = inc.pop("articles", [])
-        inc["source_urls"] = [a["url"] for a in articles]
+        inc["source_urls"] = [{"url": a["url"], "name": a["publisher"], "title": a["title"]} for a in articles]
         if hk_incidents.upsert_incident(inc, origin='ai') == 'inserted':
             new_incidents += 1
         for a in articles:

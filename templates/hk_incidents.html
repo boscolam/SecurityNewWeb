@@ -190,8 +190,11 @@
             const isNew = i.origin !== 'seed' && Date.parse(i.created_date.replace(' ', 'T') + 'Z') > dayAgo;
             const scaleCls = i.affected_count == null ? 'unknown'
                 : (!i.confirmed && !/未確認|待確認/.test(i.affected_text || '') ? 'unconfirmed' : '');
-            const srcs = (i.source_urls || []).slice(0, 3).map(u =>
-                `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(host(u))}</a>`).join('');
+            const srcs = (i.source_urls || []).slice(0, 3).map(s => {
+                const src = typeof s === 'string' ? {url: s, name: host(s), title: ''} : s;
+                return `<a href="${esc(safeUrl(src.url))}" target="_blank" rel="noopener noreferrer"
+                           title="${esc(src.title || '')}">${esc(src.name || host(src.url))}</a>`;
+            }).join('<br>') || '<span style="color:var(--text-muted)">搜尋中…</span>';
             return `<tr class="${isNew ? 'new' : ''}" title="${esc(i.summary || '')}">
                 <td class="date">${esc(fmtDate(i))}</td>
                 <td class="org">${esc(i.organization)}${i.origin === 'ai' ? '<span class="origin">AI</span>' : ''}</td>

@@ -14,8 +14,9 @@ Incidents come from three places:
 
 import json
 import re
+import time
 import logging
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from urllib.parse import quote_plus, urlparse
 
 import feedparser
@@ -71,6 +72,39 @@ SEED_INCIDENTS = [
     ("2026-04-23", "day", "又一村花園俱樂部", "9,045人", 9045, "people", 1, "會員及員工姓名、聯絡及俱樂部管理資料"),
     ("2026-04-04", "day", "醫管局九龍東聯網", "逾56,000人", 56000, "people", 1, "病人及少量員工姓名、身分證號碼、聯絡及臨床相關資料"),
 ]
+
+# Names to search for / match in headlines for each seed incident
+SEED_ALIASES = {
+    "建造業議會 (CIC APP)": ["建造業議會", "CIC"],
+    "八達通": ["八達通", "Octopus"],
+    "AEON信貸財務": ["AEON"],
+    "康文署 SmartPLAY 康體通": ["康體通", "SmartPLAY"],
+    "保柏 Bupa 手機 App": ["保柏", "Bupa"],
+    "康宏": ["康宏"],
+    "24/7 Fitness": ["24/7 Fitness"],
+    "城市售票網 (URBTIX)": ["城市售票網", "URBTIX"],
+    "香港藝術節": ["藝術節"],
+    "OneDegree": ["OneDegree"],
+    "港怡醫院應用程式": ["港怡"],
+    "蘇黎世保險（香港）": ["蘇黎世", "Zurich"],
+    "屈臣氏集團供應商事故": ["屈臣氏", "Watsons"],
+    "東瀛遊": ["東瀛遊", "EGL"],
+    "香港都會大學": ["都會大學", "HKMU"],
+    "實惠、萬寧等網購騙案報道": ["萬寧", "實惠"],
+    "崇光百貨 (SOGO)": ["崇光", "SOGO"],
+    "周生生": ["周生生"],
+    "香港科技園公司": ["科技園", "科學園"],
+    "MoneySmart": ["MoneySmart"],
+    "國泰航空": ["國泰", "Cathay"],
+    "百老滙": ["百老滙", "百老匯", "Broadway"],
+    "友和香港": ["友和", "YOHO"],
+    "香港航空": ["香港航空"],
+    "鄰住買": ["鄰住買"],
+    "信興集團": ["信興"],
+    "Canvas平台（四校）": ["Canvas"],
+    "又一村花園俱樂部": ["又一村"],
+    "醫管局九龍東聯網": ["九龍東", "醫管局"],
+}
 # fmt: on
 
 
@@ -106,6 +140,9 @@ def init_tables(conn):
         )
     ''')
     cur.execute('CREATE INDEX IF NOT EXISTS idx_hk_incident_date ON hk_incidents(incident_date DESC)')
+    inc_cols = {r[1] for r in cur.execute("PRAGMA table_info(hk_incidents)")}
+    if 'source_checked' not in inc_cols:
+        cur.execute("ALTER TABLE hk_incidents ADD COLUMN source_checked TEXT")
     cur.execute('''
         CREATE TABLE IF NOT EXISTS hk_publishers (
             domain TEXT PRIMARY KEY,
@@ -156,12 +193,32 @@ def init_tables(conn):
 # Incidents CRUD
 # ============================================================
 
+def _norm_sources(items):
+    """Sources are stored as [{url, name, title}]; older rows may hold plain URL strings."""
+    out, seen = [], set()
+    for it in items or []:
+        if isinstance(it, str):
+            it = {'url': it, 'name': _domain(it), 'title': ''}
+        if not isinstance(it, dict) or not str(it.get('url', '')).startswith('http'):
+            continue
+        if it['url'] in seen:
+            continue
+        seen.add(it['url'])
+        out.append({'url': it['url'], 'name': it.get('name') or _domain(it['url']),
+                    'title': it.get('title') or ''})
+    return out
+
+
+def _load_sources(raw):
+    try:
+        return _norm_sources(json.loads(raw or '[]'))
+    except ValueError:
+        return []
+
+
 def _row_to_dict(row):
     d = dict(row)
-    try:
-        d['source_urls'] = json.loads(d.get('source_urls') or '[]')
-    except ValueError:
-        d['source_urls'] = []
+    d['source_urls'] = _load_sources(d.get('source_urls'))
     return d
 
 
@@ -222,13 +279,14 @@ def upsert_incident(inc, origin='ai'):
     if not re.match(r'^\d{4}-\d{2}-\d{2}$', inc['incident_date']):
         return None
     key = org_key(org)
-    urls = [u for u in (inc.get('source_urls') or []) if isinstance(u, str) and u.startswith('http')]
+    urls = _norm_sources(inc.get('source_urls'))
 
     conn = get_db()
     try:
         existing = conn.execute("SELECT * FROM hk_incidents WHERE org_key = ?", (key,)).fetchone()
         if existing:
-            merged_urls = list(dict.fromkeys(json.loads(existing['source_urls'] or '[]') + urls))[:10]
+            old_sources = _load_sources(existing['source_urls'])
+            merged_urls = _norm_sources(old_sources + urls)[:10]
             # Never overwrite hand-entered rows except to add sources
             if existing['origin'] == 'manual':
                 conn.execute("UPDATE hk_incidents SET source_urls = ? WHERE id = ?",
@@ -248,7 +306,7 @@ def upsert_incident(inc, origin='ai'):
                 data_types = inc['data_types']
             changed = (count, text, ctype, confirmed, data_types, merged_urls) != (
                 existing['affected_count'], existing['affected_text'], existing['count_type'],
-                existing['confirmed'], existing['data_types'], json.loads(existing['source_urls'] or '[]'))
+                existing['confirmed'], existing['data_types'], old_sources)
             if not changed:
                 return None
             conn.execute('''
@@ -444,3 +502,105 @@ def list_publishers(limit=20):
     ''', (limit,)).fetchall()
     conn.close()
     return [dict(r) for r in rows]
+
+
+# ============================================================
+# Finding news links (來源) for incidents - no AI needed
+# ============================================================
+
+_ALIAS_STOPWORDS = {"app", "apps", "手機", "應用程式", "集團", "公司", "香港", "hong", "kong", "hk",
+                    "limited", "ltd", "group", "平台", "事故", "報道", "供應商事故", "四校"}
+INCIDENT_NEWS_TERMS = "(資料外洩 OR 資料外泄 OR 黑客 OR 入侵 OR 外洩 OR 外泄 OR 勒索 OR 網絡攻擊 OR breach OR hacked OR cyberattack)"
+
+
+def incident_aliases(org):
+    """Names to search for and to require in headlines for an incident."""
+    if org in SEED_ALIASES:
+        return SEED_ALIASES[org]
+    names = [org]
+    names += re.findall(r'[\(（]([^\)）]+)[\)）]', org)          # text in brackets
+    base = re.sub(r'[\(（][^\)）]*[\)）]', ' ', org)
+    names += re.split(r'[\s、,，/／]+', base)
+    out = []
+    for n in names:
+        n = n.strip()
+        cjk = any('一' <= ch <= '鿿' for ch in n)
+        if not n or n.lower() in _ALIAS_STOPWORDS or len(n) < (2 if cjk else 3):
+            continue
+        if n not in out:
+            out.append(n)
+    return out[:3] or [org]
+
+
+def _search_incident_news(inc, max_results=3):
+    """Search Google News for reports of one incident around its date."""
+    aliases = incident_aliases(inc['organization'])
+    try:
+        d = date.fromisoformat(inc['incident_date'])
+    except ValueError:
+        return []
+    days_before, days_after = (3, 30) if inc.get('date_precision') != 'month' else (3, 45)
+    names = " OR ".join(f'"{a}"' for a in aliases[:2])
+    query = (f"({names}) {INCIDENT_NEWS_TERMS} "
+             f"after:{d - timedelta(days=days_before)} before:{d + timedelta(days=days_after)}")
+    found = []
+    for lang in ("zh", "en"):
+        url = f"https://news.google.com/rss/search?q={quote_plus(query)}&{GN_LANG[lang]}"
+        try:
+            feed = feedparser.parse(url, agent='Mozilla/5.0 (CyberSecNews)')
+        except Exception as e:
+            logger.warning(f"Incident source search failed for {inc['organization']}: {e}")
+            continue
+        publishers = set()
+        for e in feed.entries:
+            title = e.get('title', '')
+            src = e.get('source') or {}
+            name = src.get('title') or _domain(src.get('href', ''))
+            # The headline must name the organisation (avoids unrelated stories)
+            if not any(a.lower() in title.lower() for a in aliases):
+                continue
+            if name in publishers:          # one link per outlet
+                continue
+            publishers.add(name)
+            found.append({'url': e.get('link'), 'name': name,
+                          'title': re.sub(r'\s+-\s+[^-]+$', '', title)})
+            if len(found) >= max_results:
+                return found
+        if found:
+            return found
+    return found
+
+
+def find_incident_sources(limit=40, recheck_hours=12):
+    """Fill the 來源 column: find news links for incidents that have none (or few,
+    for recent incidents). Runs without AI."""
+    now = datetime.utcnow()
+    recent = (now - timedelta(days=14)).strftime('%Y-%m-%d')
+    checked_before = (now - timedelta(hours=recheck_hours)).isoformat()
+    conn = get_db()
+    rows = conn.execute('''
+        SELECT * FROM hk_incidents
+        WHERE (source_checked IS NULL OR source_checked < ?)
+          AND (source_urls IS NULL OR source_urls IN ('', '[]') OR incident_date >= ?)
+        ORDER BY incident_date DESC LIMIT ?
+    ''', (checked_before, recent, limit)).fetchall()
+    conn.close()
+
+    filled = 0
+    for row in rows:
+        inc = _row_to_dict(row)
+        if len(inc['source_urls']) >= 3:
+            new = []
+        else:
+            new = _search_incident_news(inc, max_results=3 - len(inc['source_urls']))
+        merged = _norm_sources(inc['source_urls'] + new)[:10]
+        conn = get_db()
+        conn.execute("UPDATE hk_incidents SET source_urls = ?, source_checked = ? WHERE id = ?",
+                     (json.dumps(merged, ensure_ascii=False), now.isoformat(), inc['id']))
+        conn.commit()
+        conn.close()
+        if new:
+            filled += 1
+        time.sleep(1)   # be polite to Google News
+    logger.info(f"Incident sources: checked {len(rows)}, added links to {filled}")
+    return {'checked': len(rows), 'filled': filled}

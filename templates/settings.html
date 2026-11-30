@@ -303,6 +303,70 @@
     </div>
 
     <!-- ============================================================
+         SERVER CONTROL
+         Restart the web server (e.g. after editing .env or config files).
+         ============================================================ -->
+    <div class="section" id="server">
+        <h2><i class="fas fa-server"></i> Server</h2>
+        <div class="setting-row">
+            <div class="setting-info">
+                <label><i class="fas fa-power-off"></i> Restart Server</label>
+                <p class="setting-description">
+                    Restarts the CyberSec News server. Use this after changing <code>.env</code>,
+                    configuration files, or pulling an update. The page will reload automatically
+                    when the server is back (usually 5&ndash;15 seconds). Background jobs restart too.
+                </p>
+                <p class="setting-description" id="restartStatus" style="font-weight: 600;"></p>
+            </div>
+            <div class="setting-control">
+                <button type="button" class="btn btn-danger btn-lg" id="restartBtn">
+                    <i class="fas fa-rotate-right"></i> Restart Server
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById('restartBtn').addEventListener('click', async () => {
+        if (!confirm('確定重新啟動伺服器？ Restart the server now?')) return;
+        const btn = document.getElementById('restartBtn');
+        const status = document.getElementById('restartStatus');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Restarting…';
+        try {
+            const r = await fetch('/api/server/restart', {method: 'POST'});
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+        } catch (e) {
+            status.style.color = 'var(--danger)';
+            status.textContent = 'Restart request failed: ' + e.message;
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-rotate-right"></i> Restart Server';
+            return;
+        }
+        status.style.color = 'var(--warning)';
+        status.textContent = '伺服器重新啟動中… Server is restarting, please wait.';
+        const started = Date.now();
+        await new Promise(res => setTimeout(res, 3000));
+        const poll = async () => {
+            try {
+                const r = await fetch('/api/stats', {cache: 'no-store'});
+                if (r.ok) { status.style.color = 'var(--success)'; status.textContent = 'Server is back. Reloading…';
+                            setTimeout(() => location.reload(), 800); return; }
+            } catch (e) { /* still down */ }
+            if (Date.now() - started > 90000) {
+                status.style.color = 'var(--danger)';
+                status.textContent = 'Server did not come back within 90 s. Check the server logs (./service.sh logs).';
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-rotate-right"></i> Restart Server';
+                return;
+            }
+            setTimeout(poll, 1500);
+        };
+        poll();
+    });
+    </script>
+
+    <!-- ============================================================
          RECENT ANALYSIS LOGS
          Quick view of the most recent priority analysis runs.
          Full history available on the Priorities page.
