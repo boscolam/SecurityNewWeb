@@ -2,7 +2,7 @@
 
 A comprehensive Flask-based web application that aggregates cybersecurity news from multiple sources including RSS feeds, vendor security blogs, dark web intelligence, CVE databases, and social media platforms.
 
-![Version](https://img.shields.io/badge/version-2.9.0-blue.svg)
+![Version](https://img.shields.io/badge/version-2.9.1-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
 ![Flask](https://img.shields.io/badge/Flask-3.0.0-green.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
@@ -109,15 +109,20 @@ items and the media outlets that reported HK incidents most recently.
 
 Python **3.10+** is required for the `anthropic` package.
 
+AI is **off by default**. To turn it on:
+
 ```bash
 cp .env.example .env
 nano .env                 # set ANTHROPIC_API_KEY=sk-ant-...
-./service.sh restart      # or restart python3 app.py
 ```
 
-`.env` is git-ignored: **never commit your API key**. Optional settings (Settings page):
-`ai_enabled`, `ai_max_articles_per_run`, `ai_web_discovery_hours`, `hk_auto_add_sources`,
-`hk_max_auto_sources`. The model can be changed with `AI_MODEL` in `.env`.
+Then go to **Settings → AI Features** and set it to **Enabled**. No restart is needed:
+the key is picked up from `.env` automatically.
+
+`.env` is git-ignored: **never commit your API key**. The key is never stored in the
+database or shown in the web page. Settings → AI Features also has the cost controls
+(max articles per run, web search interval) and the HK outlet auto-add switch.
+The model can be changed with `AI_MODEL` in `.env`.
 
 ## Project Structure
 

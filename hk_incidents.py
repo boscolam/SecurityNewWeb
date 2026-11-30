@@ -128,7 +128,7 @@ def init_tables(conn):
     cur.execute('CREATE INDEX IF NOT EXISTS idx_news_ai_processed ON news(ai_processed)')
 
     defaults = {
-        'ai_enabled': ('1', 'Use Claude AI for tagging, summaries and HK incident discovery (needs ANTHROPIC_API_KEY)'),
+        'ai_enabled': ('0', 'Use Claude AI for tagging, summaries and HK incident discovery (needs ANTHROPIC_API_KEY)'),
         'ai_max_articles_per_run': ('40', 'Max articles the AI tags/summarises per run (cost control)'),
         'ai_web_discovery_hours': ('6', 'Hours between AI web searches for new HK incidents (0=off)'),
         'hk_auto_add_sources': ('1', 'Automatically add outlets reporting HK incidents as news sources'),

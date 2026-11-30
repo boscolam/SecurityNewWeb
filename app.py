@@ -137,23 +137,38 @@ def setup_scheduler():
     )
 
     # AI web search for newly reported HK incidents
-    discovery_hours = int(get_setting('ai_web_discovery_hours', '6') or 0)
-    if discovery_hours > 0:
+    schedule_ai_discovery()
+
+    scheduler.start()
+    logger.info(f"Scheduler started. Feed refresh every {refresh_minutes} minutes.")
+    ai = ai_engine.status()
+    logger.info("AI features: " + ("enabled (" + ai['model'] + ")" if ai['enabled']
+                else "switched off in Settings" if not ai['switched_on'] else "on, but no ANTHROPIC_API_KEY"))
+
+    # Setup auto-update scheduler
+    setup_update_scheduler()
+
+
+def schedule_ai_discovery():
+    """(Re)schedule the AI web search job from the ai_web_discovery_hours setting."""
+    try:
+        hours = int(get_setting('ai_web_discovery_hours', '6') or 0)
+    except ValueError:
+        hours = 6
+    if hours > 0:
         scheduler.add_job(
             ai_engine.discover_hk_incidents,
             'interval',
-            hours=discovery_hours,
+            hours=hours,
             id='ai_hk_discovery',
             replace_existing=True,
             name='AI web search for HK incidents'
         )
-
-    scheduler.start()
-    logger.info(f"Scheduler started. Feed refresh every {refresh_minutes} minutes.")
-    logger.info(f"AI features: {'enabled (' + ai_engine.MODEL + ')' if ai_engine.is_enabled() else 'off (no ANTHROPIC_API_KEY)'}")
-
-    # Setup auto-update scheduler
-    setup_update_scheduler()
+    else:
+        try:
+            scheduler.remove_job('ai_hk_discovery')
+        except Exception:
+            pass
 
 
 def setup_update_scheduler():
@@ -339,16 +354,52 @@ def settings_page():
     analysis_logs = get_analysis_logs(limit=5)
     return render_template('settings.html',
                            settings=settings,
-                           analysis_logs=analysis_logs)
+                           analysis_logs=analysis_logs,
+                           ai=ai_engine.status())
+
+
+# Allowed values for AI settings: (min, max) for numbers, or a set of choices
+AI_SETTING_RULES = {
+    'ai_enabled': {'0', '1'},
+    'hk_auto_add_sources': {'0', '1'},
+    'ai_max_articles_per_run': (1, 500),
+    'ai_web_discovery_hours': (0, 168),
+    'hk_max_auto_sources': (0, 100),
+}
+
+
+def _valid_ai_setting(key, value):
+    rule = AI_SETTING_RULES.get(key)
+    if rule is None:
+        return True
+    if isinstance(rule, set):
+        return value in rule
+    try:
+        return rule[0] <= int(value) <= rule[1]
+    except ValueError:
+        return False
 
 
 @app.route('/settings/update', methods=['POST'])
 def settings_update():
     """Handle settings form submission."""
+    was_on = ai_engine.is_switched_on()
+    old_hours = get_setting('ai_web_discovery_hours', '6')
     for key in request.form:
         if key.startswith('setting_'):
             setting_key = key[8:]
-            update_setting(setting_key, request.form[key])
+            value = request.form[key].strip()
+            if not _valid_ai_setting(setting_key, value):
+                logger.warning(f"Ignored invalid value for {setting_key}: {value!r}")
+                continue
+            update_setting(setting_key, value)
+
+    # AI: reschedule web search if the interval changed; run once when switched on
+    if get_setting('ai_web_discovery_hours', '6') != old_hours:
+        schedule_ai_discovery()
+    if not was_on and ai_engine.is_enabled():
+        logger.info("AI switched on - running first tagging pass")
+        threading.Thread(target=ai_engine.enrich_articles, daemon=True).start()
 
     # Reschedule feed fetching if interval changed
     new_interval = request.form.get('setting_refresh_interval')

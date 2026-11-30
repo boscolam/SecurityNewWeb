@@ -232,7 +232,9 @@
                 (ai.last_error ? ` · <span style="color:var(--critical)">${esc(ai.last_error)}</span>` : '');
         } else {
             el.className = 'hk-ai off';
-            el.innerHTML = '<i class="fas fa-robot"></i> AI 未啟用：在 .env 設定 ANTHROPIC_API_KEY 後重啟';
+            el.innerHTML = !ai.switched_on
+                ? '<i class="fas fa-robot"></i> AI 已關閉（可於 <a href="/settings#ai" style="color:inherit;text-decoration:underline">設定</a> 開啟）'
+                : '<i class="fas fa-robot"></i> AI 已開啟，但未設定 ANTHROPIC_API_KEY（.env）';
         }
     }
 

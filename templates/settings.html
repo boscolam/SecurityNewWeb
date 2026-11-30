@@ -190,6 +190,119 @@
     </div>
 
     <!-- ============================================================
+         AI FEATURES (Claude)
+         On/off switch and cost controls for AI tagging, summaries and
+         Hong Kong incident discovery. The API key itself is never stored
+         here: it lives in the git-ignored .env file.
+         ============================================================ -->
+    {% macro sv(k, d) %}{{ (settings.get(k) or {}).get('value', d) }}{% endmacro %}
+    <div class="section" id="ai">
+        <h2><i class="fas fa-robot"></i> AI Features (Claude)</h2>
+
+        <div class="setting-row">
+            <div class="setting-info">
+                <label><i class="fas fa-circle-info"></i> Status</label>
+                <p class="setting-description">
+                    {% if ai.enabled %}
+                        <span style="color: var(--success); font-weight: 600;">
+                            <i class="fas fa-circle-check"></i> AI is running</span>
+                        using <code>{{ ai.model }}</code>.
+                        {% if ai.last_enrich %}Last tagging run: {{ ai.last_enrich[:16].replace('T', ' ') }} UTC.{% endif %}
+                    {% elif not ai.configured %}
+                        <span style="color: var(--warning); font-weight: 600;">
+                            <i class="fas fa-key"></i> No API key yet</span>
+                        &mdash; AI features stay off even if switched on. When you have a key, put
+                        <code>ANTHROPIC_API_KEY=sk-ant-...</code> in the <code>.env</code> file in the
+                        app folder (copy <code>.env.example</code>). No restart needed. The key is never
+                        shown here or uploaded to GitHub.
+                    {% else %}
+                        <span style="color: var(--text-secondary); font-weight: 600;">
+                            <i class="fas fa-circle-pause"></i> API key found, AI switched off</span>
+                        &mdash; switch it on below to start.
+                    {% endif %}
+                    {% if ai.last_error %}<br><span style="color: var(--danger);">Last error: {{ ai.last_error }}</span>{% endif %}
+                </p>
+            </div>
+        </div>
+
+        <form method="POST" action="{{ url_for('settings_update') }}#ai" class="settings-form">
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="setting_ai_enabled"><i class="fas fa-power-off"></i> AI Features</label>
+                    <p class="setting-description">
+                        Claude tags each new article (region, category, real hacking incident or not),
+                        writes a short English summary, adds Hong Kong incidents to the HK Incidents page,
+                        and searches the web for new HK incidents. Uses your Anthropic API credit.
+                        When off, everything else keeps working with keyword matching.
+                    </p>
+                </div>
+                <div class="setting-control">
+                    <select name="setting_ai_enabled" id="setting_ai_enabled">
+                        <option value="0" {% if sv('ai_enabled', '0') != '1' %}selected{% endif %}>Disabled</option>
+                        <option value="1" {% if sv('ai_enabled', '0') == '1' %}selected{% endif %}>Enabled</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="setting_ai_max_articles_per_run"><i class="fas fa-gauge"></i> Max Articles per Run</label>
+                    <p class="setting-description">
+                        Upper limit on articles Claude processes each feed refresh (cost control).
+                        Articles over the limit are handled in the next run.
+                    </p>
+                </div>
+                <div class="setting-control">
+                    <input type="number" name="setting_ai_max_articles_per_run" id="setting_ai_max_articles_per_run"
+                           value="{{ sv('ai_max_articles_per_run', '40') }}" min="1" max="500">
+                    <span class="setting-unit">articles</span>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="setting_ai_web_discovery_hours"><i class="fas fa-magnifying-glass"></i> AI Web Search for HK Incidents</label>
+                    <p class="setting-description">
+                        How often Claude searches the web for newly reported Hong Kong incidents.
+                        Set 0 to turn web search off.
+                    </p>
+                </div>
+                <div class="setting-control">
+                    <input type="number" name="setting_ai_web_discovery_hours" id="setting_ai_web_discovery_hours"
+                           value="{{ sv('ai_web_discovery_hours', '6') }}" min="0" max="168">
+                    <span class="setting-unit">hours</span>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="setting_hk_auto_add_sources"><i class="fas fa-bullhorn"></i> Auto-add HK News Outlets</label>
+                    <p class="setting-description">
+                        Add media outlets that recently reported Hong Kong cyber incidents as news sources.
+                        Does not need AI or an API key.
+                    </p>
+                </div>
+                <div class="setting-control">
+                    <select name="setting_hk_auto_add_sources" id="setting_hk_auto_add_sources">
+                        <option value="1" {% if sv('hk_auto_add_sources', '1') == '1' %}selected{% endif %}>Enabled</option>
+                        <option value="0" {% if sv('hk_auto_add_sources', '1') != '1' %}selected{% endif %}>Disabled</option>
+                    </select>
+                    <input type="number" name="setting_hk_max_auto_sources" id="setting_hk_max_auto_sources"
+                           value="{{ sv('hk_max_auto_sources', '15') }}" min="0" max="100"
+                           title="Maximum number of auto-added outlets" style="width: 70px;">
+                    <span class="setting-unit">max</span>
+                </div>
+            </div>
+
+            <div class="setting-actions">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-save"></i> Save AI Settings
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ============================================================
          RECENT ANALYSIS LOGS
          Quick view of the most recent priority analysis runs.
          Full history available on the Priorities page.

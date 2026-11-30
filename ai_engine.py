@@ -43,19 +43,51 @@ _client = None
 # Client
 # ============================================================
 
+_ENV_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+_client_key = None
+
+
+def _reload_env():
+    """Pick up a key added to .env without restarting the app."""
+    try:
+        from dotenv import dotenv_values
+        for k in ("ANTHROPIC_API_KEY", "AI_MODEL"):
+            v = (dotenv_values(_ENV_FILE).get(k) or "").strip()
+            if v:
+                os.environ[k] = v
+    except Exception:
+        pass
+
+
+def _api_key():
+    _reload_env()
+    return (os.environ.get("ANTHROPIC_API_KEY") or "").strip()
+
+
 def is_configured():
-    return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+    return bool(_api_key() or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+
+
+def is_switched_on():
+    """The on/off switch on the Settings page."""
+    return get_setting("ai_enabled", "0") == "1"
 
 
 def is_enabled():
-    return is_configured() and get_setting("ai_enabled", "1") == "1"
+    return is_switched_on() and is_configured()
+
+
+def _model():
+    return os.environ.get("AI_MODEL") or MODEL
 
 
 def _get_client():
-    global _client
-    if _client is None:
+    global _client, _client_key
+    key = _api_key()
+    if _client is None or key != _client_key:
         import anthropic  # imported lazily so the app runs without the package
-        _client = anthropic.Anthropic(max_retries=3)
+        _client = anthropic.Anthropic(api_key=key or None, max_retries=3)
+        _client_key = key
     return _client
 
 
@@ -65,7 +97,7 @@ def _structured_call(system, user, schema, effort="low", tools=None, max_tokens=
     client = _get_client()
     messages = [{"role": "user", "content": user}]
     params = dict(
-        model=MODEL,
+        model=_model(),
         max_tokens=max_tokens,
         betas=[FALLBACK_BETA],
         fallbacks="default",
@@ -381,4 +413,5 @@ def discover_hk_incidents(days=14):
 
 
 def status():
-    return {**STATUS, "configured": is_configured(), "enabled": is_enabled(), "model": MODEL}
+    return {**STATUS, "configured": is_configured(), "switched_on": is_switched_on(),
+            "enabled": is_enabled(), "model": _model()}

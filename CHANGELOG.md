@@ -2,6 +2,23 @@
 
 All notable changes to the Cybersecurity News Dashboard will be documented in this file.
 
+## [2.9.1] - 2026-11-30
+
+### Added — AI On/Off Switch in Settings
+
+- **New "AI Features (Claude)" section** on the Settings page:
+  - Enable / Disable switch for all AI features
+  - Status: running / no API key yet / key found but switched off, plus last error
+  - Cost controls: max articles per run (1–500), AI web search interval in hours (0 = off)
+  - HK outlet auto-add switch and maximum number of auto-added outlets
+- **AI is now off by default** for new installs (installs that ran 2.9.0 keep their current value; switch it off in Settings if needed)
+- **API key picked up from `.env` without a restart**; the key is never stored in the database or shown on any page
+- Switching AI on starts a first tagging run immediately; changing the web search interval reschedules it immediately
+- Invalid AI setting values are rejected and logged
+- HK Incidents page shows whether AI is switched off in Settings or missing an API key
+
+---
+
 ## [2.9.0] - 2026-11-30
 
 ### Added — Hong Kong Incident Tracker, AI Tagging & Summaries
