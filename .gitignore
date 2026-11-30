@@ -46,3 +46,8 @@ Thumbs.db
 dist/
 build/
 *.egg-info/
+
+# Claude Code local files
+.claude/settings.local.json
+.claude/scheduled_tasks.json
+.claude/scheduled_tasks.lock
