@@ -1,22 +1,28 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-11-30 22:00",
-  "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title}]. News links are also found automatically.",
+  "updated_at": "2026-12-01 01:30",
+  "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title}]. News links are also found automatically.",
   "incidents": [
     {
       "date": "2026-11-30",
       "precision": "day",
+      "first_reported": "2026-11-30 18:48",
       "organization": "卓健醫療",
       "aliases": [
         "卓健",
         "Quality HealthCare"
       ],
-      "affected_text": "待公布",
-      "affected_count": null,
-      "count_type": "unknown",
-      "confirmed": false,
+      "affected_text": "初步約300,000人（私隱公署）",
+      "affected_count": 300000,
+      "count_type": "people",
+      "confirmed": true,
       "data_types": "姓名、出生日期、香港身份證號碼及電話號碼（不涉病人健康紀錄、信用卡及付款資料）；醫衞局暫停其與醫健通連接",
       "sources": [
+        {
+          "url": "https://news.now.com/home/local/player?newsId=671544",
+          "name": "Now 新聞",
+          "title": "卓健醫療資料庫部分個人資料遭未經授權查閱 私隱署：初步影響約30萬人 不包含健康資料"
+        },
         {
           "url": "https://news.rthk.hk/rthk/ch/component/k2/1879828-20261130.htm",
           "name": "香港電台新聞網",
@@ -32,6 +38,7 @@
     {
       "date": "2026-11-30",
       "precision": "day",
+      "first_reported": "2026-11-30 18:25",
       "organization": "六福集團",
       "aliases": [
         "六福",
@@ -53,6 +60,7 @@
     {
       "date": "2026-11-29",
       "precision": "day",
+      "first_reported": "2026-11-29 12:00",
       "organization": "保誠保險",
       "aliases": [
         "保誠",
@@ -79,6 +87,7 @@
     {
       "date": "2026-11-29",
       "precision": "day",
+      "first_reported": "2026-11-29 12:00",
       "organization": "富衛香港",
       "aliases": [
         "富衛",
@@ -105,6 +114,7 @@
     {
       "date": "2026-11-28",
       "precision": "day",
+      "first_reported": "2026-11-28 16:35",
       "organization": "建造業議會 (CIC APP)",
       "aliases": [
         "建造業議會",
@@ -120,6 +130,7 @@
     {
       "date": "2026-11-27",
       "precision": "day",
+      "first_reported": "2026-11-27 18:13",
       "organization": "八達通",
       "aliases": [
         "八達通",
@@ -135,6 +146,7 @@
     {
       "date": "2026-11-27",
       "precision": "day",
+      "first_reported": "2026-11-27 15:18",
       "organization": "AEON信貸財務",
       "aliases": [
         "AEON"
@@ -149,6 +161,7 @@
     {
       "date": "2026-11-27",
       "precision": "day",
+      "first_reported": "2026-11-27 18:07",
       "organization": "康文署 SmartPLAY 康體通",
       "aliases": [
         "康體通",
@@ -164,6 +177,7 @@
     {
       "date": "2026-11-27",
       "precision": "day",
+      "first_reported": "2026-11-27 20:37",
       "organization": "保柏 Bupa 手機 App",
       "aliases": [
         "保柏",
@@ -179,6 +193,7 @@
     {
       "date": "2026-11-26",
       "precision": "day",
+      "first_reported": "2026-11-26 14:53",
       "organization": "康宏",
       "aliases": [
         "康宏"
@@ -193,6 +208,7 @@
     {
       "date": "2026-11-26",
       "precision": "day",
+      "first_reported": "2026-11-26 13:55",
       "organization": "24/7 Fitness",
       "aliases": [
         "24/7 Fitness"
@@ -207,6 +223,7 @@
     {
       "date": "2026-11-25",
       "precision": "day",
+      "first_reported": "2026-11-25 19:39",
       "organization": "城市售票網 (URBTIX)",
       "aliases": [
         "城市售票網",
@@ -222,6 +239,7 @@
     {
       "date": "2026-11-25",
       "precision": "day",
+      "first_reported": "2026-11-25 23:04",
       "organization": "香港藝術節",
       "aliases": [
         "藝術節"
@@ -236,6 +254,7 @@
     {
       "date": "2026-11-24",
       "precision": "day",
+      "first_reported": "2026-11-23 23:22",
       "organization": "OneDegree",
       "aliases": [
         "OneDegree"
@@ -250,6 +269,7 @@
     {
       "date": "2026-11-24",
       "precision": "day",
+      "first_reported": "2026-11-24 16:24",
       "organization": "港怡醫院應用程式",
       "aliases": [
         "港怡"
@@ -264,6 +284,7 @@
     {
       "date": "2026-11-19",
       "precision": "day",
+      "first_reported": "2026-11-19",
       "organization": "蘇黎世保險（香港）",
       "aliases": [
         "蘇黎世",
@@ -279,6 +300,7 @@
     {
       "date": "2026-11-17",
       "precision": "day",
+      "first_reported": "2026-11-17",
       "organization": "屈臣氏集團供應商事故",
       "aliases": [
         "屈臣氏",
@@ -294,6 +316,7 @@
     {
       "date": "2026-11-16",
       "precision": "day",
+      "first_reported": "2026-11-16 18:18",
       "organization": "東瀛遊",
       "aliases": [
         "東瀛遊",
@@ -309,6 +332,7 @@
     {
       "date": "2026-11-16",
       "precision": "day",
+      "first_reported": "2026-11-15",
       "organization": "香港都會大學",
       "aliases": [
         "都會大學",
@@ -324,6 +348,7 @@
     {
       "date": "2026-11-14",
       "precision": "day",
+      "first_reported": "2026-11-14",
       "organization": "實惠、萬寧等網購騙案報道",
       "aliases": [
         "萬寧",
@@ -339,6 +364,7 @@
     {
       "date": "2026-11-12",
       "precision": "day",
+      "first_reported": "2026-11-12 22:37",
       "organization": "崇光百貨 (SOGO)",
       "aliases": [
         "崇光",
@@ -354,6 +380,7 @@
     {
       "date": "2026-11-12",
       "precision": "day",
+      "first_reported": "2026-11-12",
       "organization": "周生生",
       "aliases": [
         "周生生"
@@ -368,6 +395,7 @@
     {
       "date": "2026-11-10",
       "precision": "day",
+      "first_reported": "2026-11-11",
       "organization": "香港科技園公司",
       "aliases": [
         "科技園",
@@ -383,6 +411,7 @@
     {
       "date": "2026-11-03",
       "precision": "day",
+      "first_reported": "2026-11-02",
       "organization": "MoneySmart",
       "aliases": [
         "MoneySmart"
@@ -397,6 +426,7 @@
     {
       "date": "2026-10-30",
       "precision": "day",
+      "first_reported": "2026-10-29",
       "organization": "國泰航空",
       "aliases": [
         "國泰",
@@ -412,6 +442,7 @@
     {
       "date": "2026-10-26",
       "precision": "day",
+      "first_reported": "2026-10-26",
       "organization": "百老滙",
       "aliases": [
         "百老滙",
@@ -428,6 +459,7 @@
     {
       "date": "2026-10-05",
       "precision": "day",
+      "first_reported": "2026-10-26",
       "organization": "友和香港",
       "aliases": [
         "友和",
@@ -443,6 +475,7 @@
     {
       "date": "2026-10-02",
       "precision": "day",
+      "first_reported": "2026-10-04",
       "organization": "香港航空",
       "aliases": [
         "香港航空"
@@ -457,6 +490,7 @@
     {
       "date": "2026-09-01",
       "precision": "day",
+      "first_reported": "2026-09-01",
       "organization": "鄰住買",
       "aliases": [
         "鄰住買"
@@ -471,6 +505,7 @@
     {
       "date": "2026-07-02",
       "precision": "day",
+      "first_reported": "2026-07-02",
       "organization": "信興集團",
       "aliases": [
         "信興"
@@ -485,6 +520,7 @@
     {
       "date": "2026-05-01",
       "precision": "month",
+      "first_reported": "2026-05-06",
       "organization": "Canvas平台（四校）",
       "aliases": [
         "Canvas"
@@ -499,6 +535,7 @@
     {
       "date": "2026-04-23",
       "precision": "day",
+      "first_reported": "2026-04-23",
       "organization": "又一村花園俱樂部",
       "aliases": [
         "又一村"
@@ -513,6 +550,7 @@
     {
       "date": "2026-04-04",
       "precision": "day",
+      "first_reported": "2026-04-04",
       "organization": "醫管局九龍東聯網",
       "aliases": [
         "九龍東",
