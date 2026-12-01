@@ -1,6 +1,6 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-01 01:30",
+  "updated_at": "2026-12-01 09:02",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title}]. News links are also found automatically.",
   "incidents": [
     {
@@ -125,7 +125,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "工人姓名等資料（不涉財務資料）",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879600-20261128.htm",
+          "name": "香港電台新聞網",
+          "title": "建造業議會程式被未經授權存取 或涉50萬工人姓名及電話等資料"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60415948/%E8%B3%87%E6%96%99%E5%A4%96%E6%B3%84-%E5%BB%BA%E9%80%A0%E6%A5%AD%E8%AD%B0%E6%9C%83app%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96-%E6%B6%8950%E8%90%AC%E5%B7%A5%E4%BA%BA%E5%A7%93%E5%90%8D%E7%AD%89%E8%B3%87%E6%96%99",
+          "name": "香港01",
+          "title": "資料外泄｜建造業議會APP遭未經授權存取 涉50萬工人姓名等資料"
+        },
+        {
+          "url": "https://www.wenweipo.com/a/202611/28/AP6b0a9ab1e4b028ec0195f0bd.html",
+          "name": "香港文匯報",
+          "title": "建造業議會伺服器有未經授權存取個人資料 初步涉及50萬工人"
+        }
+      ]
     },
     {
       "date": "2026-11-27",
@@ -141,7 +157,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "客戶：姓名、相片、部分自動增值資料；商戶：聯絡人姓名、職位、電郵、電話",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www.i-cable.com/%e6%96%b0%e8%81%9e%e8%b3%87%e8%a8%8a/528857/%E5%85%AB%E9%81%94%E9%80%9A%E7%B3%BB%E7%B5%B1%E9%81%AD%E7%B6%B2%E7%B5%A1%E6%94%BB%E6%93%8A-%E6%B6%897500%E7%94%A8%E6%88%B6-2-2%E8%90%AC%E5%95%86%E6%88%B6%E8%B3%87%E6%96%99%E5%A4%96",
+          "name": "i-CABLE",
+          "title": "八達通系統遭網絡攻擊 涉7,500用戶、2.2萬商戶資料外洩"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60415794/%E5%85%AB%E9%81%94%E9%80%9A%E7%B3%BB%E7%B5%B1%E9%81%AD%E7%B6%B2%E7%B5%A1%E6%94%BB%E6%93%8A-%E6%B6%897500%E5%AE%A2%E6%88%B6-2-2%E8%90%AC%E5%95%86%E6%88%B6%E5%A7%93%E5%90%8D%E7%AD%89%E8%B3%87%E6%96%99%E5%8F%97%E5%BD%B1%E9%9F%BF",
+          "name": "香港01",
+          "title": "八達通系統遭網絡攻擊 涉7500客戶、2.2萬商戶姓名等資料受影響"
+        },
+        {
+          "url": "https://www.wenweipo.com/a/202611/28/AP6b09ed5ce4b028ec0195df7f.html",
+          "name": "香港文匯報",
+          "title": "八達通系統遭攻擊 共涉約3萬客戶商戶資料"
+        }
+      ]
     },
     {
       "date": "2026-11-27",
@@ -156,7 +188,23 @@
       "count_type": "unknown",
       "confirmed": false,
       "data_types": "系統遭未經授權查閱／入侵（暫無證據顯示資料被不當使用）",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www.am730.com.hk/article/1066136",
+          "name": "am730",
+          "title": "AEON信貸財務系統遭入侵 客戶「無卡支付」限額將變0元及獲補發新卡"
+        },
+        {
+          "url": "https://www.i-cable.com/%e6%96%b0%e8%81%9e%e8%b3%87%e8%a8%8a/528881/%E4%B8%80%E6%97%A53%E6%A9%9F%E6%A7%8B%E7%96%91%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9-%E5%85%AB%E9%81%94%E9%80%9A-%E5%BA%B7%E9%AB%94%E9%80%9A%E5%8F%8Aaeon%E4%BF%A1%E8%B2%B8%E8%B2%A1",
+          "name": "i-CABLE",
+          "title": "一日3機構疑資料外洩 八達通、康體通及AEON信貸財務(亞洲)中招 涉近十萬用戶"
+        },
+        {
+          "url": "https://www.stheadline.com/loadnext/0/3639687",
+          "name": "星島頭條",
+          "title": "AEON信用卡網上平台及應用程式暫停服務逾兩日 方保僑：屬於標準緊急隔離措施"
+        }
+      ]
     },
     {
       "date": "2026-11-27",
@@ -172,7 +220,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "姓名、性別、出生日期、地址、電郵及電話號碼",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879520-20261127.htm",
+          "name": "香港電台新聞網",
+          "title": "SmartPLAY康體通資料外洩 約9萬人個人資料或受影響"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60415821/%E5%BA%B7%E6%96%87%E7%BD%B2-%E5%BA%B7%E9%AB%94%E9%80%9Asmartplay%E9%81%AD%E9%BB%91%E5%AE%A2%E5%85%A5%E4%BE%B5-%E6%B6%899%E8%90%AC%E7%94%A8%E6%88%B6%E8%B3%87%E6%96%99-%E5%81%9C%E7%94%A8%E5%85%A9%E5%8A%9F%E8%83%BD",
+          "name": "香港01",
+          "title": "康文署：康體通SmartPLAY遭黑客入侵 涉9萬用戶資料 停用兩功能"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1066172",
+          "name": "am730",
+          "title": "康文署SmartPLAY康體通資料外洩 涉及9萬名用戶個人資料"
+        }
+      ]
     },
     {
       "date": "2026-11-27",
@@ -188,7 +252,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "姓名、身份證號碼、出生日期、地址、健康資料、保單及索償資料",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www.i-cable.com/%e6%96%b0%e8%81%9e%e8%b3%87%e8%a8%8a/529043/%E7%A7%81%E9%9A%B1%E5%85%AC%E7%BD%B2%E6%8E%A5%E4%BF%9D%E6%9F%8F%E9%A6%99%E6%B8%AF%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9%E9%80%9A%E5%A0%B1-%E6%B6%89%E9%80%BE7200%E4%BA%BA%E8%BA%AB%E4%BB%BD",
+          "name": "i-CABLE",
+          "title": "私隱公署接保柏香港資料外洩通報 涉逾7200人身份證、保單號碼、索償資料等"
+        },
+        {
+          "url": "https://www.dotdotnews.com/a/202611/27/AP6b099f65e4b091a65a30e2ae.html",
+          "name": "點新聞",
+          "title": "保柏香港逾7200客戶保單號碼等資料外洩 私隱公署展開調查"
+        },
+        {
+          "url": "https://www.bastillepost.com/hongkong/article/17277944-%e4%bf%9d%e6%9f%8f%e9%a6%99%e6%b8%af%e8%b3%87%e6%96%99%e5%a4%96%e6%b4%a9%e6%b6%89%e9%80%be7200%e5%90%8d%e5%ae%a2%e6%88%b6-%e7%a7%81%e9%9a%b1%e5%b0%88%e5%93%a1%e5%85%ac%e7%bd%b2%e5%b1%95%e9%96%8b",
+          "name": "巴士的報",
+          "title": "保柏香港資料外洩涉逾7,200名客戶 私隱專員公署展開調查"
+        }
+      ]
     },
     {
       "date": "2026-11-26",
@@ -203,7 +283,13 @@
       "count_type": "unknown",
       "confirmed": false,
       "data_types": "仍在確定中（後勤及客戶專頁受影響）",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www.wepro180.com/%e8%b3%87%e6%96%99%e5%a4%96%e6%b4%a9%ef%bd%9c%e6%9c%ac%e6%b8%af%e4%bc%81%e6%a5%ad%e9%80%a3%e7%92%b0%e7%88%86%e3%80%8024-7-fitness%e3%80%81%e5%ba%b7%e5%ae%8f%e5%90%8c%e5%91%8a%e9%81%ad%e5%85%a5/",
+          "name": "wepro180",
+          "title": "資料外洩｜本港企業連環爆 24/7 FITNESS、康宏同告遭入侵"
+        }
+      ]
     },
     {
       "date": "2026-11-26",
@@ -218,7 +304,23 @@
       "count_type": "unknown",
       "confirmed": false,
       "data_types": "姓名、手機、電郵、住址、出生日期、緊急聯絡人、照片、進店及消費紀錄、部分身份證及健康資料",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879375-20261126.htm",
+          "name": "香港電台新聞網",
+          "title": "24/7 FITNESS系統被未經授權存取部分會員資料受影響"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60415229/24-7-fitness%E7%B3%BB%E7%B5%B1%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96-%E6%B6%89%E5%8F%8A%E9%83%A8%E4%BB%BD%E7%8F%BE%E6%9C%89%E5%8F%8A%E5%89%8D%E6%9C%83%E5%93%A1%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99",
+          "name": "香港01",
+          "title": "24/7 FITNESS系統遭未經授權存取 涉及部份現有及前會員個人資料"
+        },
+        {
+          "url": "https://www2.am730.com.hk/article/1065875",
+          "name": "am730",
+          "title": "24/7 FITNESS系統被未經授權存取 涉及部份現有及前會員個人資料"
+        }
+      ]
     },
     {
       "date": "2026-11-25",
@@ -234,7 +336,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "用戶名稱／姓名、電話、電郵",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60415012/%E5%9F%8E%E5%B8%82%E5%94%AE%E7%A5%A8%E7%B6%B2%E8%A2%AB%E9%BB%91%E5%AE%A2%E5%85%A5%E4%BE%B5-%E6%B6%89%E7%B4%84130%E8%90%AC%E4%BD%BF%E7%94%A8%E8%80%85%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99-%E5%BA%B7%E6%96%87%E7%BD%B2%E5%B7%B2%E5%A0%B1%E8%AD%A6",
+          "name": "香港01",
+          "title": "城市售票網被黑客入侵 涉約130萬使用者個人資料 康文署已報警"
+        },
+        {
+          "url": "https://www.stheadline.com/loadnext/0/3641139",
+          "name": "星島頭條",
+          "title": "城市售票網被黑客非法入侵 涉約130萬使用者個人資料 康文署已報警"
+        },
+        {
+          "url": "https://metrohk.com.hk/%E6%B8%AF%E8%81%9E/%E5%BA%B7%E6%96%87%E7%BD%B2%E5%9F%8E%E5%B8%82%E5%94%AE%E7%A5%A8%E7%B6%B2%E6%B4%A9%E9%9C%B2130%E8%90%AC%E7%94%A8%E6%88%B6%E8%B3%87%E6%96%99-5583b6",
+          "name": "都市日報",
+          "title": "康文署城市售票網洩露130萬用戶資料"
+        }
+      ]
     },
     {
       "date": "2026-11-25",
@@ -249,7 +367,23 @@
       "count_type": "people",
       "confirmed": false,
       "data_types": "姓名、電話、電郵、郵寄地址及信用卡號碼（待核實）",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www.am730.com.hk/article/1065825",
+          "name": "am730",
+          "title": "香港藝術節網站遭入侵 初步懷疑數千名觀眾資料外洩"
+        },
+        {
+          "url": "https://www.i-cable.com/%e6%96%b0%e8%81%9e%e8%b3%87%e8%a8%8a/528018/%E9%A6%99%E6%B8%AF%E8%97%9D%E8%A1%93%E7%AF%80%E7%B6%B2%E7%AB%99%E9%81%AD%E5%85%A5%E4%BE%B5-%E6%95%B8%E5%8D%83%E8%A7%80%E7%9C%BE%E8%B3%87%E6%96%99%E6%88%96%E5%A4%96%E6%B4%A9-%E5%8D%94",
+          "name": "i-CABLE",
+          "title": "香港藝術節網站遭入侵 數千觀眾資料或外洩 協會關閉網站維護、報警及通報私隱公署"
+        },
+        {
+          "url": "https://metrohk.com.hk/%E6%B8%AF%E8%81%9E/%E9%A6%99%E6%B8%AF%E8%97%9D%E8%A1%93%E7%AF%80%E7%B6%B2%E7%AB%99%E9%81%AD%E5%85%A5%E4%BE%B5-%E6%95%B8%E5%8D%83%E8%A7%80%E7%9C%BE%E8%B3%87%E6%96%99%E7%96%91%E5%A4%96%E6%B4%A9-e68cc6",
+          "name": "都市日報",
+          "title": "香港藝術節網站遭入侵 數千觀眾資料疑外洩"
+        }
+      ]
     },
     {
       "date": "2026-11-24",
@@ -264,7 +398,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "姓名、身份證號碼及影像、出生日期、相片、財務資料（含少數銀行戶口）",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879113-20261125.htm",
+          "name": "香港電台新聞網",
+          "title": "私隱專員公署接OneDegree資料外洩通報 或影響11萬人"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1065525",
+          "name": "am730",
+          "title": "OneDegree遭黑客入侵 私隱公署：約11萬人資料外洩 已展開調查"
+        },
+        {
+          "url": "https://www.wenweipo.com/a/202611/24/AP6b05b054e4b028ec019574e1.html",
+          "name": "香港文匯報",
+          "title": "虛擬保險公司OneDegree系統遭入侵 私隱公署料約11萬人受影響"
+        }
+      ]
     },
     {
       "date": "2026-11-24",
@@ -279,7 +429,23 @@
       "count_type": "people",
       "confirmed": false,
       "data_types": "病人姓名、身份證明文件號碼、聯絡資料",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1879111-20261124.htm",
+          "name": "香港電台新聞網",
+          "title": "醫務衞生局暫時吊銷港怡醫院醫健通登記"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60414420/%E6%B8%AF%E6%80%A1%E9%86%AB%E9%99%A2%E6%89%8B%E6%A9%9F%E7%A8%8B%E5%BC%8F%E7%97%85%E4%BA%BA%E5%A7%93%E5%90%8D%E7%AD%89%E8%B3%87%E6%96%99%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96-%E6%B6%88%E6%81%AF%E6%8C%87%E6%B6%8949%E8%90%AC%E4%BA%BA",
+          "name": "香港01",
+          "title": "港怡醫院手機程式病人姓名等資料遭未經授權存取 消息指涉49萬人"
+        },
+        {
+          "url": "https://www.wenweipo.com/a/202611/24/AP6b058b39e4b028ec01957166.html",
+          "name": "香港文匯報",
+          "title": "港怡醫院資料外洩│醫務衞生局暫時吊銷港怡醫院醫健通登記"
+        }
+      ]
     },
     {
       "date": "2026-11-19",
@@ -295,7 +461,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "姓名、身份證／護照號碼、出生日期、電郵、電話、保單資料",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60413006/%E8%98%87%E9%BB%8E%E4%B8%96%E4%BF%9D%E9%9A%AA%E7%B6%B2%E4%B8%8A%E5%B9%B3%E5%8F%B0%E9%81%AD%E5%85%A5%E4%BE%B5-3-8%E8%90%AC%E5%AE%A2%E6%88%B6%E8%B3%87%E6%96%99%E7%96%91%E5%A4%96%E6%B4%A9-%E7%B6%B2%E4%B8%8A%E5%B9%B3%E5%8F%B0%E5%81%9C%E7%94%A8",
+          "name": "香港01",
+          "title": "蘇黎世保險網上平台遭入侵 3.8萬客戶資料疑外洩 網上平台停用"
+        },
+        {
+          "url": "https://www.dotdotnews.com/a/202611/20/AP6affd16be4b091a65a302425.html",
+          "name": "點新聞",
+          "title": "蘇黎世保險網上平台遭入侵 3.8萬客戶資料疑外洩"
+        },
+        {
+          "url": "https://hk.epochtimes.com/news/2026-11-19/23585286",
+          "name": "大紀元時報香港",
+          "title": "蘇黎世保險網絡平台遭未經授權存取 暫時停用"
+        }
+      ]
     },
     {
       "date": "2026-11-17",
@@ -311,7 +493,18 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "僅部分業務搜尋／目錄數據（不涉香港及亞洲個人資料）",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261117/bkn-20261117164914078-1117_00822_001.html",
+          "name": "東網",
+          "title": "屈臣氏疑遭勒索公開系統資料 涉第三方供應商無個資外洩"
+        },
+        {
+          "url": "https://www.stheadline.com/zh-hans/loadnext/0/3638238",
+          "name": "星島頭條",
+          "title": "屈臣氏集團疑遭黑客入侵 洩24萬項查詢紀錄 不涉個人資料"
+        }
+      ]
     },
     {
       "date": "2026-11-16",
@@ -327,7 +520,23 @@
       "count_type": "unknown",
       "confirmed": false,
       "data_types": "姓名、聯絡資料、出生日期、身份證／旅遊證件及出行資料",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1878034-20261116.htm",
+          "name": "香港電台新聞網",
+          "title": "東瀛遊接供應商通知系統遭未經授權網絡存取 涉部分客戶證件資料"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60411480/%E6%9D%B1%E7%80%9B%E9%81%8A%E7%B3%BB%E7%B5%B1%E9%81%AD%E5%85%A5%E4%BE%B5-%E5%B7%B2%E5%A0%B1%E8%AD%A6%E8%99%95%E7%90%86-%E6%B6%89%E5%AE%A2%E6%88%B6%E8%BA%AB%E4%BB%BD%E8%AD%89%E8%99%9F%E7%A2%BC-%E6%97%85%E9%81%8A%E8%AD%89%E4%BB%B6%E8%B3%87%E6%96%99",
+          "name": "香港01",
+          "title": "東瀛遊系統遭入侵 已報警處理 涉客戶身份證號碼、旅遊證件資料"
+        },
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/finance/20261116/bkn-20261116174600524-1116_00842_001.html",
+          "name": "東網",
+          "title": "東瀛遊第三方系統被入侵 客戶個人資料疑外洩"
+        }
+      ]
     },
     {
       "date": "2026-11-16",
@@ -343,7 +552,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "姓名、出生日期、聯絡資料、學費繳交紀錄",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1877999-20261116.htm",
+          "name": "香港電台新聞網",
+          "title": "都會大學系統疑遭非法入侵正調查是否涉資料外洩 5千人或受影響"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60411198/%E9%83%BD%E6%9C%83%E5%A4%A7%E5%AD%B8%E8%B3%87%E6%96%99%E5%A4%96%E6%B3%84%E6%88%96%E6%B6%895000%E4%BA%BA-%E6%9C%89%E6%8C%87%E5%AD%B8%E7%94%9F%E8%B3%87%E6%96%99%E7%8F%BE%E6%9A%97%E7%B6%B2-%E6%A0%A1%E6%96%B9-%E5%B7%B2%E5%82%99%E6%A1%88",
+          "name": "香港01",
+          "title": "都會大學資料外泄或涉5000人 有指學生資料現暗網 校方：已備案"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1064022",
+          "name": "am730",
+          "title": "都會大學約5000人資料外洩 包括GPA成績等"
+        }
+      ]
     },
     {
       "date": "2026-11-14",
@@ -359,7 +584,23 @@
       "count_type": "unknown",
       "confirmed": false,
       "data_types": "疑似姓名、電話、訂單編號及購物資料",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www.hk01.com/%E7%AA%81%E7%99%BC/60411678/%E8%90%AC%E5%AF%A7%E9%A8%99%E6%A1%88-%E8%90%BD%E5%96%AE%E4%B8%8D%E8%B6%B31%E6%97%A5-%E5%AE%A2%E6%9C%8D-%E4%BE%86%E9%9B%BB-%E5%BB%A3%E6%9D%B1%E8%A9%B1%E4%B8%8D%E6%AD%A3-%E8%AC%9B%E4%B8%AD%E8%A8%82%E5%96%AE%E8%B3%87%E6%96%99",
+          "name": "香港01",
+          "title": "萬寧騙案｜落單不足1日「客服」來電 廣東話不正 講中訂單資料"
+        },
+        {
+          "url": "https://www.wenweipo.com/epaper/view/newsDetail/2122758354089676800.html",
+          "name": "香港文匯報",
+          "title": "新聞追蹤/網購不足24小時 來電準確說出金額及訂單編號 假萬寧客服套取顧客資料"
+        },
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261117/bkn-20261117204108293-1117_00822_001.html",
+          "name": "東網",
+          "title": "個資頻失守 東瀛遊系統遭入侵 網購萬寧後疑遭假客服致電"
+        }
+      ]
     },
     {
       "date": "2026-11-12",
@@ -375,7 +616,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "會員號碼、姓名、電話、電郵、會員積分",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www2.am730.com.hk/article/1063506",
+          "name": "am730",
+          "title": "SOGO 82萬會員資料或外洩 涉姓名電郵地址電話等"
+        },
+        {
+          "url": "https://www.wenweipo.com/a/202611/12/AP6af5d5b9e4b028ec0193ae50.html",
+          "name": "香港文匯報",
+          "title": "崇光百貨會員系統遭未經授權取得部分資料 料影響約82萬名會員"
+        },
+        {
+          "url": "https://www.dotdotnews.com/a/202611/12/AP6af57d2ae4b091a65a2f69bb.html",
+          "name": "點新聞",
+          "title": "崇光百貨會員資料外洩 已展開全面調查通報"
+        }
+      ]
     },
     {
       "date": "2026-11-12",
@@ -390,7 +647,18 @@
       "count_type": "unknown",
       "confirmed": false,
       "data_types": "會員姓名、聯絡、訂單、信用卡末4位",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60410233/%E5%91%A8%E7%94%9F%E7%94%9F-%E7%B3%BB%E7%B5%B1%E9%81%AD%E5%8F%97%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96-%E6%B6%89%E5%93%A1%E5%B7%A5%E5%8F%8A%E6%9C%83%E5%93%A1%E5%A7%93%E5%90%8D%E9%9B%BB%E8%A9%B1%E7%AD%89%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99",
+          "name": "香港01",
+          "title": "周生生：系統遭受未經授權存取 涉員工及會員姓名電話等個人資料"
+        },
+        {
+          "url": "https://www.etnet.com.hk/www/tc/news/news-article.php?section=categorized&category=%E5%8B%9D%E7%AE%97%E5%9C%A8%E6%8F%A1&newsid=20261113965",
+          "name": "經濟通",
+          "title": "周生生客戶及員工資料或遭未經授權存取，已報警及通報私隱公署"
+        }
+      ]
     },
     {
       "date": "2026-11-10",
@@ -406,7 +674,18 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "姓名、電話、電郵及約2,600份招標紀錄",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www.am730.com.hk/article/1063144",
+          "name": "am730",
+          "title": "科技園招標系統遭入侵 員工及供應商個人資料外洩"
+        },
+        {
+          "url": "https://www.etnet.com.hk/www/tc/news/news-article.php?section=special&newsid=20261111493",
+          "name": "經濟通",
+          "title": "科技園電子招標系統被入侵，員工及供應商等個人資料外洩"
+        }
+      ]
     },
     {
       "date": "2026-11-03",
@@ -421,7 +700,23 @@
       "count_type": "records",
       "confirmed": true,
       "data_types": "姓名、出生日期、地址、聯絡、財務資料及725項部分信用卡號",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60406606/moneysmart%E7%B3%BB%E7%B5%B1%E9%81%AD%E5%85%A5%E4%BE%B5-%E9%80%BE30%E8%90%AC%E9%A0%85%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99-%E9%83%A8%E4%BB%BD%E4%BF%A1%E7%94%A8%E5%8D%A1%E8%99%9F%E7%A2%BC%E8%A2%AB%E8%A4%87%E8%A3%BD",
+          "name": "香港01",
+          "title": "MoneySmart系統遭入侵 逾30萬項個人資料、部份信用卡號碼被複製"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1061731",
+          "name": "am730",
+          "title": "MoneySmart系統遭入侵，部分香港及新加坡客戶個人資料外洩"
+        },
+        {
+          "url": "https://www.881903.com/news/local/2657782",
+          "name": "商業電台",
+          "title": "MoneySmart系統被入侵 部分香港和新加坡客戶資料外洩"
+        }
+      ]
     },
     {
       "date": "2026-10-30",
@@ -437,7 +732,23 @@
       "count_type": "records",
       "confirmed": true,
       "data_types": "預訂編號、乘客姓名、航班資料（小部分）",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1875960-20261030.htm",
+          "name": "香港電台新聞網",
+          "title": "第三方供應商系統疑被入侵涉逾5萬宗預訂 國泰稱涉電郵證件資料"
+        },
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261031/bkn-20261031083104356-1031_00822_001.html",
+          "name": "東網",
+          "title": "私隱署接獲國泰通報資料外洩事故 暫未確定涉及多少香港客戶"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1061220",
+          "name": "am730",
+          "title": "國泰：第三方供應商發生資料外洩 涉及5.3萬宗預訂資料"
+        }
+      ]
     },
     {
       "date": "2026-10-26",
@@ -454,7 +765,23 @@
       "count_type": "unknown",
       "confirmed": false,
       "data_types": "疑似姓名、電話、購買產品及金額",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1875456-20261027.htm",
+          "name": "香港電台新聞網",
+          "title": "香港航空、友和香港及百老滙資料外洩 涉逾1600名市民資料"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1060465",
+          "name": "am730",
+          "title": "香港航空、友和香港及百老滙資料外洩 方保僑：或源於第三方客服平台漏洞(更新)"
+        },
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261026/bkn-20261026211948776-1026_00822_001.html",
+          "name": "東網",
+          "title": "港航友和及百老滙資料外洩 逾1600名客戶接詐騙來電"
+        }
+      ]
     },
     {
       "date": "2026-10-05",
@@ -470,7 +797,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "疑似姓名、電話、送貨地址及訂單資料",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1875456-20261027.htm",
+          "name": "香港電台新聞網",
+          "title": "香港航空、友和香港及百老滙資料外洩 涉逾1600名市民資料"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60403927/%E5%8F%8B%E5%92%8C%E9%96%80%E5%B8%82%E8%B2%B7%E9%A2%A8%E7%AD%92%E5%BE%8C%E6%94%B6%E9%9B%BB%E9%A8%99-%E5%8F%A6%E6%9C%89-%E5%AE%A2%E6%9C%8D-%E5%A0%B1%E7%A8%B1%E5%9B%9E%E6%94%B6%E7%94%A2%E5%93%81%E8%AA%98%E9%96%8B%E5%8F%AF%E7%96%91%E9%80%A3%E7%B5%90",
+          "name": "香港01",
+          "title": "友和門市買風筒後收電騙 另有「客服」報稱回收產品誘開可疑連結"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1060465",
+          "name": "am730",
+          "title": "香港航空、友和香港及百老滙資料外洩 方保僑：或源於第三方客服平台漏洞(更新)"
+        }
+      ]
     },
     {
       "date": "2026-10-02",
@@ -485,7 +828,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "疑似姓名、電話、航班日期及航線",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1875456-20261027.htm",
+          "name": "香港電台新聞網",
+          "title": "香港航空、友和香港及百老滙資料外洩 涉逾1600名市民資料"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1060465",
+          "name": "am730",
+          "title": "香港航空、友和香港及百老滙資料外洩 方保僑：或源於第三方客服平台漏洞(更新)"
+        },
+        {
+          "url": "https://orientaldaily.on.cc/content/%E8%A6%81%E8%81%9E%E6%B8%AF%E8%81%9E/odn-20261027-1027_00176_203/%E9%A6%99%E6%B8%AF%E8%88%AA%E7%A9%BA%E5%8F%8B%E5%92%8C%E9%A6%99%E6%B8%AF%E7%99%BE%E8%80%81%E6%BB%99--%E8%B3%87%E6%96%99%E7%96%91%E5%A4%96%E6%B4%A9",
+          "name": "東網",
+          "title": "香港航空友和香港百老滙 資料疑外洩"
+        }
+      ]
     },
     {
       "date": "2026-09-01",
@@ -500,7 +859,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "姓名、電話、電郵、訂單及送貨／提貨地址",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1868423-20260901.htm",
+          "name": "香港電台新聞網",
+          "title": "「鄰住買」客戶資料外洩或影響逾3萬人 6宗假客服案涉款30萬"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1050741",
+          "name": "am730",
+          "title": "「鄰住買」資料外洩 逾3萬人或受影響"
+        },
+        {
+          "url": "https://www.881903.com/news/local/2647900",
+          "name": "商業電台",
+          "title": "「鄰住買」疑受攻擊致客戶資料外洩 6宗騙案涉款逾30萬"
+        }
+      ]
     },
     {
       "date": "2026-07-02",
@@ -515,7 +890,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "顧客姓名、地址、電話、電郵；員工／供應商另涉身分證及銀行戶口",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1860796-20260702.htm",
+          "name": "香港電台新聞網",
+          "title": "信興集團或約92萬顧客個人資料外洩 私隱公署籲受影響者改密碼"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1039423",
+          "name": "am730",
+          "title": "信興集團逾92萬顧客資料外洩 逾百萬人資料遭惡意加密"
+        },
+        {
+          "url": "https://www.aastocks.com/tc/stocks/news/aafn-con/IC4939788/latest-news/INFOCAST",
+          "name": "AASTOCKS",
+          "title": "信興或約92萬顧客個人資料外洩 私隱公署籲受影響者改密碼"
+        }
+      ]
     },
     {
       "date": "2026-05-01",
@@ -530,7 +921,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "師生姓名、電郵、學號／職員編號及課程平台訊息",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1854314-20260511.htm",
+          "name": "香港電台新聞網",
+          "title": "Canvas遭黑客入侵 城大及藝術學院向私隱公署通報資料外洩"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1029808",
+          "name": "am730",
+          "title": "Canvas遭黑客入侵致2.75億用戶資料外洩 城大約2.8萬學生受影響"
+        },
+        {
+          "url": "https://www.881903.com/news/local/2631687",
+          "name": "商業電台",
+          "title": "私隱專員：至今7間使用Canvas機構通報有資料外洩"
+        }
+      ]
     },
     {
       "date": "2026-04-23",
@@ -545,7 +952,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "會員及員工姓名、聯絡及俱樂部管理資料",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1852147-20260423.htm",
+          "name": "香港電台新聞網",
+          "title": "又一村花園俱樂部洩個人資料影響逾9千人 私隱公署指違反規定"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1026555",
+          "name": "am730",
+          "title": "又一村花園俱樂部外洩9045會員資料 防毒軟件過時未能偵測黑客"
+        },
+        {
+          "url": "https://www.881903.com/news/local/2628481",
+          "name": "商業電台",
+          "title": "私隱公署：又一村花園俱樂部外洩9000會員個人資料"
+        }
+      ]
     },
     {
       "date": "2026-04-04",
@@ -561,7 +984,23 @@
       "count_type": "people",
       "confirmed": true,
       "data_types": "病人及少量員工姓名、身分證號碼、聯絡及臨床相關資料",
-      "sources": []
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1850348-20260408.htm",
+          "name": "香港電台新聞網",
+          "title": "醫管局資料外洩事件 一名外判系統承辦商人員被捕涉非法下載資料"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1023898",
+          "name": "am730",
+          "title": "醫管局九龍東聯網5.6萬名病人資料外洩 外判商系統開發員涉非法下載資料被捕"
+        },
+        {
+          "url": "https://www.news.gov.hk/chi/2026/04/20260404/20260404_152124_997.html",
+          "name": "香港政府新聞網",
+          "title": "醫管局跟進懷疑病人資料泄漏事故"
+        }
+      ]
     }
   ]
 }
