@@ -1,6 +1,6 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-01 11:17",
+  "updated_at": "2026-12-01 18:13",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title}]. News links are also found automatically.",
   "incidents": [
     {
@@ -636,6 +636,38 @@
       ]
     },
     {
+      "date": "2026-11-13",
+      "precision": "day",
+      "first_reported": "2026-11-14 18:00",
+      "organization": "香港迪士尼樂園",
+      "aliases": [
+        "迪士尼",
+        "Disneyland"
+      ],
+      "affected_text": "約17,000個電子門票二維碼被盜（消息稱；未確認是否涉個人資料）",
+      "affected_count": 17000,
+      "count_type": "records",
+      "confirmed": false,
+      "data_types": "電子門票二維碼（是否涉個人資料仍待確認）",
+      "sources": [
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261114/bkn-20261114180012041-1114_00822_001.html",
+          "name": "東網",
+          "title": "迪士尼樂園1.7萬電子門票二維碼被盜 列不誠實意圖取用電腦跟進"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60410846/%E9%A6%99%E6%B8%AF%E8%BF%AA%E5%A3%AB%E5%B0%BC%E5%AE%98%E7%B6%B2%E5%81%9C%E8%B3%BC%E7%A5%A8%E5%8F%8A%E8%A8%82%E9%85%92%E5%BA%97-%E6%93%9A%E6%82%89%E5%85%A7%E9%83%A8%E7%B3%BB%E7%B5%B11-7%E8%90%AC%E5%80%8B%E4%BA%8C%E7%B6%AD%E7%A2%BC%E8%A2%AB%E7%9B%9C",
+          "name": "香港01",
+          "title": "香港迪士尼官網停購票及訂酒店 據悉內部系統1.7萬個二維碼被盜"
+        },
+        {
+          "url": "https://www.wenweipo.com/a/202611/15/AP6af8c8c4e4b028ec0193f58b.html",
+          "name": "香港文匯報",
+          "title": "迪士尼1.7萬個門票二維碼疑被盜"
+        }
+      ]
+    },
+    {
       "date": "2026-11-12",
       "precision": "day",
       "first_reported": "2026-11-12 22:37",
@@ -780,6 +812,38 @@
           "url": "https://www.am730.com.hk/article/1061220",
           "name": "am730",
           "title": "國泰：第三方供應商發生資料外洩 涉及5.3萬宗預訂資料"
+        }
+      ]
+    },
+    {
+      "date": "2026-10-30",
+      "precision": "day",
+      "first_reported": "2026-10-30 23:27",
+      "organization": "香港考試及評核局（國際考試系統）",
+      "aliases": [
+        "考評局",
+        "HKEAA"
+      ],
+      "affected_text": "約16,900人（申請兩項國際考試的內地居住人士）",
+      "affected_count": 16900,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、出生日期、電郵地址",
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1876013-20261030.htm",
+          "name": "香港電台新聞網",
+          "title": "考評局：16900名申請兩項國際考試內地居住人士資料外洩"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60405504/%E9%BB%91%E8%89%B2%E5%8D%81%E6%9C%88-%E8%80%83%E8%A9%95%E5%B1%80%E5%9C%8B%E9%9A%9B%E8%80%83%E8%A9%A6%E7%B3%BB%E7%B5%B1%E9%81%AD%E6%94%BB%E6%93%8A-%E8%BF%911-7%E8%90%AC%E8%80%83%E7%94%9F%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99%E5%A4%96%E6%B3%84",
+          "name": "香港01",
+          "title": "黑色十月｜考評局國際考試系統遭攻擊 近1.7萬考生個人資料外泄"
+        },
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261030/bkn-20261030233544010-1030_00822_001.html",
+          "name": "東網",
+          "title": "考評局現網絡安全事故 兩國際試資訊系統洩逾1.6萬人個資"
         }
       ]
     },
