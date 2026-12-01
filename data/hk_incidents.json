@@ -1,8 +1,41 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-01 09:02",
+  "updated_at": "2026-12-01 11:17",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title}]. News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-01",
+      "precision": "day",
+      "first_reported": "2026-12-01 10:10",
+      "organization": "香港樹仁大學",
+      "aliases": [
+        "樹仁大學",
+        "樹仁",
+        "HKSYU"
+      ],
+      "affected_text": "717人（學生資訊系統227人、研究院課程入學申請系統490人）",
+      "affected_count": 717,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "學生姓名、身份證部分號碼、聯絡地址、學生及緊急聯絡人電話、就讀學系；申請人姓名及聯絡方法（不涉信用卡等財務資料）",
+      "sources": [
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261201/bkn-20261201102554002-1201_00822_001.html",
+          "name": "東網",
+          "title": "樹仁兩系統遭入侵 717用戶資料外洩"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60416759/%E6%A8%B9%E4%BB%81%E8%B3%87%E8%A8%8A%E5%85%A9%E7%B3%BB%E7%B5%B1%E9%81%AD%E9%BB%91%E5%AE%A2%E5%85%A5%E4%BE%B5-%E7%95%B6%E4%B8%AD227%E7%94%A8%E6%88%B6%E5%AD%B8%E7%94%9F%E5%A7%93%E5%90%8D-%E8%BA%AB%E4%BB%BD%E8%AD%89%E7%AD%89%E5%A4%96%E6%B3%84",
+          "name": "香港01",
+          "title": "樹仁資訊兩系統遭黑客入侵 當中227用戶學生姓名、身份證等外泄"
+        },
+        {
+          "url": "https://www.dotdotnews.com/a/202612/01/AP6b0e39e2e4b091a65a31317c.html",
+          "name": "點新聞",
+          "title": "樹仁大學兩系統遭黑客入侵 涉717名用戶資料外洩"
+        }
+      ]
+    },
     {
       "date": "2026-11-30",
       "precision": "day",
