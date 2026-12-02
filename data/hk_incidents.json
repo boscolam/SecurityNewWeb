@@ -1,8 +1,36 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-01 22:17",
+  "updated_at": "2026-12-03 01:26",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title}]. News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-02",
+      "precision": "day",
+      "first_reported": "2026-12-02 16:58",
+      "organization": "香港永明金融",
+      "aliases": [
+        "永明金融",
+        "永明",
+        "Sun Life"
+      ],
+      "affected_text": "約110,000名客戶（私隱公署初步資料）",
+      "affected_count": 110000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "客戶姓名、部分保單及保險經紀資料（約8.2萬）；客戶及保險顧問姓名、電郵、電話（約2.7萬）；約800名客戶健康資料（診斷、日期、索償金額）；少部分客戶住址及銀行賬戶號碼",
+      "sources": [
+        {
+          "url": "https://www.aastocks.com/tc/stocks/news/aafn-con/IC5051370/latest-news/INFOCAST",
+          "name": "AASTOCKS",
+          "title": "私隱公署接獲永明金融資料外洩通報 約11萬名客戶資料或受影響"
+        },
+        {
+          "url": "https://www.dotdotnews.com/a/202612/02/AP6b0fea8fe4b091a65a315b43.html",
+          "name": "點新聞",
+          "title": "資料外洩｜永明金融系統遭未經授權查閱　涉人壽及康健業務"
+        }
+      ]
+    },
     {
       "date": "2026-12-01",
       "precision": "day",
@@ -249,11 +277,11 @@
         "八達通",
         "Octopus"
       ],
-      "affected_text": "約7,500客戶及約22,000商戶",
+      "affected_text": "約7,500客戶及約22,000商戶；另約600,000項轉數快收款人資料、約700份個人八達通申請人身分證明文件副本（12月2日公布）",
       "affected_count": 29500,
       "count_type": "people",
       "confirmed": true,
-      "data_types": "客戶：姓名、相片、部分自動增值資料；商戶：聯絡人姓名、職位、電郵、電話",
+      "data_types": "客戶：姓名、相片、部分自動增值資料；商戶：聯絡人姓名、職位、電郵、電話；轉數快收款人姓名、所用銀行／儲值支付工具名稱、手機號碼；身分證明文件副本",
       "sources": [
         {
           "url": "https://www.i-cable.com/%e6%96%b0%e8%81%9e%e8%b3%87%e8%a8%8a/528857/%E5%85%AB%E9%81%94%E9%80%9A%E7%B3%BB%E7%B5%B1%E9%81%AD%E7%B6%B2%E7%B5%A1%E6%94%BB%E6%93%8A-%E6%B6%897500%E7%94%A8%E6%88%B6-2-2%E8%90%AC%E5%95%86%E6%88%B6%E8%B3%87%E6%96%99%E5%A4%96",
@@ -269,6 +297,11 @@
           "url": "https://www.wenweipo.com/a/202611/28/AP6b09ed5ce4b028ec0195df7f.html",
           "name": "香港文匯報",
           "title": "八達通系統遭攻擊 共涉約3萬客戶商戶資料"
+        },
+        {
+          "url": "https://www.wenweipo.com/a/202612/02/AP6b103849e4b028ec019687e9.html",
+          "name": "香港文匯報",
+          "title": "資料外洩 │八達通：約60萬項轉數快收款人資料外洩 700份身份證副本被存取"
         }
       ]
     },
