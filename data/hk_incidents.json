@@ -1,6 +1,6 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-03 01:26",
+  "updated_at": "2026-12-04 15:16",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title}]. News links are also found automatically.",
   "incidents": [
     {
@@ -677,11 +677,11 @@
         "都會大學",
         "HKMU"
       ],
-      "affected_text": "約5,000人",
-      "affected_count": 5000,
+      "affected_text": "確認受影響逾5,000人；潛在受影響約670,000人（校方12月2日公布最新調查）",
+      "affected_count": 670000,
       "count_type": "people",
       "confirmed": true,
-      "data_types": "姓名、出生日期、聯絡資料、學費繳交紀錄",
+      "data_types": "姓名、身份證號碼／護照號碼、出生日期、電話、地址、電郵、學術紀錄、繳交學費紀錄",
       "sources": [
         {
           "url": "https://news.rthk.hk/rthk/ch/component/k2/1877999-20261116.htm",
@@ -697,6 +697,11 @@
           "url": "https://www.am730.com.hk/article/1064022",
           "name": "am730",
           "title": "都會大學約5000人資料外洩 包括GPA成績等"
+        },
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261204/bkn-20261204142322935-1204_00822_001.html",
+          "name": "on.cc東網",
+          "title": "都大資料外洩確認涉5000人　最新67萬人潛在受影響"
         }
       ]
     },
