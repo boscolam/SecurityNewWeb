@@ -1,8 +1,35 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-05 18:58",
+  "updated_at": "2026-12-05 21:16",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title}]. News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-05",
+      "precision": "day",
+      "first_reported": "2026-12-05 21:02",
+      "organization": "水務署（電子申請系統）",
+      "aliases": [
+        "水務署",
+        "WSD"
+      ],
+      "affected_text": "約1,400個公司或團體用戶（不涉個人用戶）",
+      "affected_count": 1400,
+      "count_type": "records",
+      "confirmed": true,
+      "data_types": "公司名稱、聯絡人姓名、聯絡電話、通訊地址、傳真號碼、電郵地址（不涉身份證明文件）",
+      "sources": [
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261205/bkn-20261205210215060-1205_00822_001.html",
+          "name": "on.cc東網",
+          "title": "水務署電子申請系統遭入侵　涉1400公司或團體用戶資料"
+        },
+        {
+          "url": "https://www.i-cable.com/%e6%96%b0%e8%81%9e%e8%b3%87%e8%a8%8a/531756/%E6%B0%B4%E5%8B%99%E7%BD%B2%E9%81%AD%E9%BB%91%E5%AE%A2%E5%85%A5%E4%BE%B5%E9%9B%BB%E5%AD%90%E7%94%B3%E8%AB%8B%E7%B3%BB%E7%B5%B1-%E5%8F%97%E5%BD%B1%E9%9F%BF%E5%85%A8%E5%B1%AC%E5%85%AC%E5%8F%B8",
+          "name": "i-CABLE",
+          "title": "水務署遭黑客入侵電子申請系統　受影響全屬公司及團體用戶　不涉個人用戶"
+        }
+      ]
+    },
     {
       "date": "2026-12-05",
       "precision": "day",
