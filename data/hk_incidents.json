@@ -1,12 +1,12 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-06 15:16",
+  "updated_at": "2026-12-06 21:02",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title}]. News links are also found automatically.",
   "incidents": [
     {
       "date": "2026-12-05",
       "precision": "day",
-      "first_reported": "2026-12-05",
+      "first_reported": "2026-12-05 23:38",
       "organization": "宏利（香港）",
       "aliases": [
         "宏利",
