@@ -1,8 +1,42 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-06 21:18",
+  "updated_at": "2026-12-06 22:18",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-06",
+      "precision": "day",
+      "first_reported": "2026-12-06 21:45",
+      "organization": "香港浸信會醫院（網站）",
+      "aliases": [
+        "浸會醫院",
+        "浸信會醫院",
+        "Baptist Hospital"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "姓名、性別、出生日期、電話、通訊地址、電郵地址（11月遭未經授權存取；院方12月4日通報衞生署）",
+      "sources": [
+        {
+          "url": "https://metrohk.com.hk/%E6%B8%AF%E8%81%9E/%E6%B5%B8%E6%9C%83%E9%86%AB%E9%99%A2%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9-%E8%A1%9E%E7%94%9F%E7%BD%B2%E8%B7%9F%E9%80%B2%E8%AA%BF%E6%9F%A5-254007",
+          "name": "METROHK",
+          "title": "浸會醫院資料外洩 衞生署跟進調查",
+          "first": true
+        },
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880511-20261206.htm",
+          "name": "香港電台",
+          "title": "衞生署接獲通報 浸會醫院網站部分個人資料曾遭未經授權存取"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60418827/%E6%B5%B8%E6%9C%83%E9%86%AB%E9%99%A2%E7%B6%B2%E7%AB%99%E4%B8%8A%E6%9C%88%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96%E6%B6%89%E9%9B%BB%E8%A9%B1%E5%9C%B0%E5%9D%80-%E8%A1%9E%E7%94%9F%E7%BD%B2%E9%99%90%E5%9B%9B%E5%91%A8%E4%BA%A4%E5%A0%B1%E5%91%8A",
+          "name": "香港01",
+          "title": "浸會醫院網站上月遭未經授權存取涉電話地址 衞生署限四周交報告"
+        }
+      ]
+    },
     {
       "date": "2026-12-05",
       "precision": "day",
