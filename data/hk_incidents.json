@@ -1,6 +1,6 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-06 21:02",
+  "updated_at": "2026-12-06 21:05",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title}]. News links are also found automatically.",
   "incidents": [
     {
@@ -19,6 +19,11 @@
       "data_types": "客戶及經紀個人資料（主要供醫生提交表格及醫療資料的應用程式；不涉密碼；資料類別待確認）",
       "sources": [
         {
+          "url": "https://unwire.hk/2026/12/05/manulife-hong-kong-app-unauthorized-access/tech-secure/",
+          "name": "unwire（首報 12/5 23:38）",
+          "title": "宏利應用程式遭未經授權存取 涉部分客戶及代理人資料"
+        },
+        {
           "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60418714/%E5%AE%8F%E5%88%A9%E9%86%AB%E7%94%9F%E6%87%89%E7%94%A8%E7%A8%8B%E5%BC%8F%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96-%E7%A7%81%E9%9A%B1%E7%BD%B2-%E6%B6%897-5%E8%90%AC%E5%AE%A2%E5%8F%8A%E7%B6%93%E7%B4%80%E8%B3%87%E6%96%99",
           "name": "香港01",
           "title": "宏利醫生應用程式遭未經授權存取　私隱署：涉7.5萬客及經紀資料"
@@ -27,11 +32,6 @@
           "url": "https://www.stheadline.com/society/3644728/%E5%AE%8F%E5%88%A9%E6%87%89%E7%94%A8%E7%A8%8B%E5%BC%8F%E9%81%AD%E6%9C%AA%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96-%E6%B6%89%E9%83%A8%E5%88%86%E5%AE%A2%E6%88%B6%E5%8F%8A%E4%BB%A3%E7%90%86%E4%BA%BA%E8%B3%87%E6%96%99-%E5%B7%B2%E9%80%9A%E5%A0%B1%E5%9F%B7%E6%B3%95%E9%83%A8%E9%96%80",
           "name": "星島頭條",
           "title": "宏利應用程式遭未授權存取 涉部分客戶及代理人資料 已通報執法部門"
-        },
-        {
-          "url": "https://unwire.hk/2026/12/05/manulife-hong-kong-app-unauthorized-access/tech-secure/",
-          "name": "unwire",
-          "title": "宏利應用程式遭未經授權存取 涉部分客戶及代理人資料"
         }
       ]
     },
