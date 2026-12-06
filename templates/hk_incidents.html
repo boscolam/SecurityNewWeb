@@ -54,6 +54,11 @@
     .hk-table td.data { color: #cfd8e3; }
     .hk-table td.src { white-space: nowrap; font-size: 12px; }
     .hk-table td.src a { color: #5fd3d0; margin-right: 6px; }
+    /* Badge on the outlet that published first (source with first: true) */
+    .hk-table td.src .first-src {
+        background: #f0b429; color: #0f1419; font-size: 10px; font-weight: 700;
+        padding: 0 4px; border-radius: 3px; margin-left: 3px; vertical-align: middle;
+    }
     .hk-table tr.new td.org::before {
         content: "NEW"; background: var(--critical); color: #fff; font-size: 10px;
         padding: 1px 5px; border-radius: 3px; margin-right: 6px; vertical-align: middle;
@@ -211,10 +216,14 @@
             const isNew = Date.parse(i.incident_date + 'T23:59:59+08:00') > newSince;
             const scaleCls = i.affected_count == null ? 'unknown'
                 : (!i.confirmed && !/未確認|待確認/.test(i.affected_text || '') ? 'unconfirmed' : '');
-            const srcs = (i.source_urls || []).slice(0, 3).map(s => {
-                const src = typeof s === 'string' ? {url: s, name: host(s), title: ''} : s;
+            // The source marked first: true (earliest outlet) is listed first with a 首報 badge.
+            const srcList = (i.source_urls || []).map(s => typeof s === 'string' ? {url: s, name: host(s), title: ''} : s);
+            srcList.sort((a, b) => (b.first === true) - (a.first === true));
+            const srcs = srcList.slice(0, 3).map(src => {
+                const badge = src.first === true
+                    ? `<span class="first-src" title="最早報道此事件的媒體">首報</span>` : '';
                 return `<a href="${esc(safeUrl(src.url))}" target="_blank" rel="noopener noreferrer"
-                           title="${esc(src.title || '')}">${esc(src.name || host(src.url))}</a>`;
+                           title="${esc(src.title || '')}">${esc(src.name || host(src.url))}</a>${badge}`;
             }).join('<br>') || '<span style="color:var(--text-muted)">搜尋中…</span>';
             return `<tr class="${isNew ? 'new' : ''}" title="${esc(i.summary || '')}">
                 <td class="date">${esc(fmtDate(i))}${fmtFirst(i)}</td>

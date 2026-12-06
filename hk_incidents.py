@@ -146,7 +146,8 @@ def init_tables(conn):
 # ============================================================
 
 def _norm_sources(items):
-    """Sources are stored as [{url, name, title}]; older rows may hold plain URL strings."""
+    """Sources are stored as [{url, name, title, published?, first?}]; older rows may hold
+    plain URL strings. first=True marks the outlet that reported the incident first."""
     out, seen = [], set()
     for it in items or []:
         if isinstance(it, str):
@@ -160,7 +161,25 @@ def _norm_sources(items):
                 'title': it.get('title') or ''}
         if it.get('published'):
             item['published'] = it['published']
+        if it.get('first') is True:
+            item['first'] = True
         out.append(item)
+    return out
+
+
+def _apply_first_source(merged, curated):
+    """The curated file decides which outlet reported first: when it flags a source,
+    move the flag to that URL (adding the source if the 10-link cap dropped it)."""
+    flagged = next((s for s in curated if s.get('first') is True), None)
+    if not flagged:
+        return merged
+    out = [{k: v for k, v in s.items() if k != 'first'} for s in merged]
+    for s in out:
+        if s['url'] == flagged['url']:
+            s['first'] = True
+            break
+    else:
+        out = [dict(flagged)] + out[:9]
     return out
 
 
@@ -642,7 +661,8 @@ def sync_curated(force=False):
                 inserted += 1
                 continue
             first = _earlier(first, row["first_reported"])
-            merged = _norm_sources(_load_sources(row["source_urls"]) + sources)[:10]
+            merged = _apply_first_source(
+                _norm_sources(_load_sources(row["source_urls"]) + sources)[:10], sources)
             if row["origin"] == "manual":
                 new_values = (row["incident_date"], row["date_precision"], row["affected_text"],
                               row["affected_count"], row["count_type"], row["confirmed"], row["data_types"])

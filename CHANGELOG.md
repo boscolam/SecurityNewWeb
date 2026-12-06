@@ -2,6 +2,20 @@
 
 All notable changes to the Cybersecurity News Dashboard will be documented in this file.
 
+## [2.9.5] - 2026-12-06
+
+### Added — 「首報」badge on the outlet that reported first (HK Incidents page)
+- New optional `first: true` flag on a source in `data/hk_incidents.json`; the HK Incidents page lists that outlet first in the 來源 column with a yellow 「首報」 badge (same as the public page boscolam.github.io/hk-incidents)
+- The flag is kept in the database (`_norm_sources`); on sync the curated file decides which source carries it, even when the link was already stored or the 10-link cap would drop it
+- `notes` in the data file documents the new field
+
+### Data — first-reporting outlet for 18 incidents
+- Earliest article found from each article's own publish time (`article:published_time` / JSON-LD `datePublished`), not search-engine times
+- 「首報」 moved earlier where an earlier article was found: 水務署 (20:55, 巴士的報), 社職 (18:03, am730), 樹仁大學 (09:02, Yahoo新聞), 康體通 (17:28, 香港01), 城市售票網 (19:35, 都市日報), 東瀛遊 (17:46, 東網); a time added to date-only values for 蘇黎世保險, 屈臣氏, 都會大學, 周生生, 百老滙, 又一村花園俱樂部
+- Incidents whose earliest verifiable article is later than the recorded 首報 are left unflagged (no outlet is guessed)
+
+---
+
 ## [2.9.4] - 2026-12-01
 
 ### Added — 「首報」(first reported) time on HK Incidents page
