@@ -1,8 +1,68 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-07 00:16",
+  "updated_at": "2026-12-08 20:59",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-08",
+      "precision": "day",
+      "first_reported": "2026-12-08 10:06",
+      "organization": "安利（香港）Amway",
+      "aliases": [
+        "安利",
+        "Amway"
+      ],
+      "affected_text": "約7,000名直銷商及顧客（私隱公署初步資料）",
+      "affected_count": 7000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、地址、電話號碼及訂單詳情（部分送貨單資料懷疑遭未經授權存取；已通知私隱公署及警方）",
+      "sources": [
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60419265/amway%E5%AE%89%E5%88%A9%E9%A6%99%E6%B8%AF%E8%B3%87%E6%96%99%E5%A4%96%E6%B3%84-%E7%96%91%E9%80%81%E8%B2%A8%E5%96%AE%E8%B3%87%E6%96%99%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96-%E5%B7%B2%E5%A0%B1%E7%A7%81%E9%9A%B1%E7%BD%B2",
+          "name": "香港01",
+          "title": "Amway安利香港資料外泄 疑送貨單資料未經授權存取 涉7000客戶",
+          "first": true
+        },
+        {
+          "url": "https://www.dotdotnews.com/a/202612/08/AP6b176e4be4b076e7d5724238.html",
+          "name": "點新聞",
+          "title": "Amway安利香港送貨單資料疑遭未經授權存取 已報警及報私隱署"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "precision": "day",
+      "first_reported": "2026-12-07 21:14",
+      "organization": "百老匯院線",
+      "aliases": [
+        "百老匯院線",
+        "Broadway Circuit"
+      ],
+      "affected_text": "約30,000名會員",
+      "affected_count": 30000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "會員名稱、電話號碼、電郵、生日日期，部分涉會員編號、積分結餘及購票紀錄（不涉信用卡資料；12月5日偵測到會員系統受網絡攻擊）",
+      "sources": [
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261207/bkn-20261207211922145-1207_00822_001.html",
+          "name": "on.cc東網",
+          "title": "百老匯院線系統遭網絡攻擊 涉三萬會員資料包括購票紀錄"
+        },
+        {
+          "url": "https://hk.news.yahoo.com/%E7%99%BE%E8%80%81%E5%8C%AF%E9%99%A2%E7%B7%9A%E6%9C%83%E5%93%A1%E7%B3%BB%E7%B5%B1%E9%81%AD%E7%B6%B2%E7%B5%A1%E6%94%BB%E6%93%8A-%E7%B4%84-3-%E8%90%AC%E5%90%8D%E6%9C%83%E5%93%A1%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9-132323551.html",
+          "name": "Yahoo新聞",
+          "title": "百老匯院線會員系統遭網絡攻擊 約 3 萬名會員資料外洩"
+        },
+        {
+          "url": "https://www.wenweipo.com/a/202612/07/AP6b16b49ce4b028ec01972af9.html",
+          "name": "香港文匯報",
+          "title": "百老匯院線遭網絡攻擊涉3萬會員個資 不涉信用卡資料"
+        }
+      ]
+    },
     {
       "date": "2026-12-06",
       "precision": "day",
