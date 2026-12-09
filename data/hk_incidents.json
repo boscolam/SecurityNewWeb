@@ -1,6 +1,6 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-08 21:50",
+  "updated_at": "2026-12-09 23:06",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
     {
@@ -73,7 +73,7 @@
     {
       "date": "2026-12-07",
       "precision": "day",
-      "first_reported": "2026-12-07 21:14",
+      "first_reported": "2026-12-07 21:05",
       "organization": "百老匯院線",
       "aliases": [
         "百老匯院線",
@@ -86,10 +86,15 @@
       "data_types": "會員名稱、電話號碼、電郵、生日日期，部分涉會員編號、積分結餘及購票紀錄（不涉信用卡資料；12月5日偵測到會員系統受網絡攻擊）",
       "sources": [
         {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880641-20261207.htm",
+          "name": "香港電台",
+          "title": "百老匯院線受網絡攻擊涉三萬會員電話電郵等 不涉信用卡資料",
+          "first": true
+        },
+        {
           "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60419204/%E7%99%BE%E8%80%81%E5%8C%AF%E9%99%A2%E7%B7%9A%E7%B3%BB%E7%B5%B1%E9%81%AD%E5%85%A5%E4%BE%B5-%E6%B6%893%E8%90%AC%E6%9C%83%E5%93%A1%E9%9B%BB%E8%A9%B1-%E9%9B%BB%E9%83%B5%E7%AD%89-%E4%B8%8D%E6%B6%89%E4%BF%A1%E7%94%A8%E5%8D%A1%E8%B3%87%E6%96%99",
           "name": "香港01",
-          "title": "百老匯院線系統遭入侵 涉3萬會員電話、電郵等 不涉信用卡資料",
-          "first": true
+          "title": "百老匯院線系統遭入侵 涉3萬會員電話、電郵等 不涉信用卡資料"
         },
         {
           "url": "https://hk.on.cc/hk/bkn/cnt/news/20261207/bkn-20261207211922145-1207_00822_001.html",
