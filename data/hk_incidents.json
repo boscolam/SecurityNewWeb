@@ -1,8 +1,76 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-09 23:06",
+  "updated_at": "2026-12-09 23:17",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-09",
+      "precision": "day",
+      "first_reported": "2026-12-09 19:33",
+      "organization": "Turnitin（本地五間院校）",
+      "aliases": [
+        "Turnitin",
+        "iThenticate"
+      ],
+      "affected_text": "至少15,869人（城大12,602、THEi 3,267；科大、浸大、教大待確認；私隱公署資料）",
+      "affected_count": 15869,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、電郵地址（抄襲檢測平台Turnitin/iThenticate遭入侵；涉THEi、科大、城大、浸大、教大）",
+      "sources": [
+        {
+          "url": "https://unwire.hk/2026/12/09/turnitin-data-breach-hong-kong-universities/tech-secure/",
+          "name": "unwire",
+          "title": "Turnitin 遭入侵 本地至少 4 院校逾 1.6 萬用戶資料外洩",
+          "first": true
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60420124/turnitin%E8%B3%87%E6%96%99%E5%A4%96%E6%B3%84-%E6%B6%89%E4%B8%AD%E5%A4%A7-%E5%9F%8E%E5%A4%A7%E7%AD%895%E6%89%80%E6%95%99%E8%82%B2%E6%A9%9F%E6%A7%8B-%E8%87%B3%E5%B0%91%E5%BD%B1%E9%9F%BF1-5%E8%90%AC%E4%BA%BA",
+          "name": "香港01",
+          "title": "Turnitin資料外泄 涉中大、城大等5所教育機構 至少影響1.5萬人"
+        },
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880941-20261209.htm",
+          "name": "香港電台",
+          "title": "抄襲檢測網上平台疑遭非法入侵 本港五間院校通報用戶資料外洩"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "precision": "day",
+      "first_reported": "2026-12-09 19:00",
+      "organization": "海馬牌（Sea Horse）",
+      "aliases": [
+        "海馬牌",
+        "海馬",
+        "Sea Horse",
+        "SEAHORSE"
+      ],
+      "affected_text": "約18,000張訂單資料（私隱公署）；公司稱約1萬至2萬名客戶",
+      "affected_count": 18000,
+      "count_type": "records",
+      "confirmed": true,
+      "data_types": "客戶姓名、地址、電郵地址、電話號碼（網站系統疑遭入侵；騙徒冒充職員發釣魚連結）",
+      "sources": [
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261209/bkn-20261209190034887-1209_00822_001.html",
+          "name": "on.cc東網",
+          "title": "海馬牌疑遭網絡入侵 約萬名客戶資料或外洩",
+          "first": true
+        },
+        {
+          "url": "https://www.stheadline.com/breaking-news/3646141/%E6%B5%B7%E9%A6%AC%E7%89%8C%E5%AE%A2%E6%88%B6%E8%B3%87%E6%96%99%E7%96%91%E5%A4%96%E6%B4%A9-%E9%A8%99%E5%BE%92%E6%89%AE%E8%81%B7%E5%93%A1%E7%99%BC%E9%87%A3%E9%AD%9A%E9%80%A3%E7%B5%90%E7%9F%AD%E8%A8%8A-%E5%85%AC%E5%8F%B8%E5%A0%B1%E8%AD%A6%E7%B1%B2%E6%85%8E%E9%98%B2",
+          "name": "星島頭條",
+          "title": "海馬牌客戶資料疑外洩 騙徒扮職員發釣魚連結短訊 公司報警籲慎防"
+        },
+        {
+          "url": "https://www.hk01.com/%E5%8D%B3%E6%99%82%E5%A8%9B%E6%A8%82/60420050/%E6%B5%B7%E9%A6%AC%E7%89%8C%E8%A2%AB%E9%A7%AD%E5%AE%A2%E5%85%A5%E4%BE%B52%E8%90%AC%E5%AE%A2%E6%88%B6%E5%8F%97%E5%BD%B1%E9%9F%BF-%E7%BF%81%E5%98%89%E7%A9%97-%E5%B7%B2%E5%A0%B1%E8%AD%A6%E5%8F%8A%E5%8A%A0%E5%BC%B7%E7%B6%B2%E7%B5%A1%E5%AE%89%E5%85%A8",
+          "name": "香港01",
+          "title": "海馬牌被駭客入侵2萬客戶受影響 翁嘉穗：已報警及加強網絡安全"
+        }
+      ]
+    },
     {
       "date": "2026-12-08",
       "precision": "day",
