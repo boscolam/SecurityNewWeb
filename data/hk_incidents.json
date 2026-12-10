@@ -1,8 +1,37 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-10 17:15",
+  "updated_at": "2026-12-10 20:15",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-10",
+      "precision": "day",
+      "first_reported": "2026-12-10 19:28",
+      "organization": "賽馬會眾心行善平台（社職營運）",
+      "aliases": [
+        "眾心行善",
+        "賽馬會眾心行善計劃",
+        "馬會眾心行善平台"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "姓名、出生年份、電話號碼、電郵地址、居住地區（12月7日下午偵測到伺服器異常網絡活動，平台已停運；已通報私隱公署；與社職11月30日事故分開）",
+      "sources": [
+        {
+          "url": "https://metroradio.com.hk/news/details.aspx?NewsId=20261210192800",
+          "name": "新城廣播",
+          "title": "賽馬會眾心行善平台出現異常網絡活動 部份資料或被查閱",
+          "first": true
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60420551/%E9%A6%AC%E6%9C%83%E7%9C%BE%E5%BF%83%E8%A1%8C%E5%96%84%E5%B9%B3%E5%8F%B0%E4%BC%BA%E6%9C%8D%E5%99%A8%E6%9C%89%E7%95%B0%E5%B8%B8%E6%B4%BB%E5%8B%95-%E5%A7%93%E5%90%8D-%E9%9B%BB%E8%A9%B1%E7%AD%89%E6%88%96%E9%81%AD%E6%9C%AA%E6%8E%88%E6%AC%8A%E6%9F%A5%E9%96%B1",
+          "name": "香港01",
+          "title": "馬會眾心行善平台伺服器有異常活動 姓名、電話等或遭未授權查閱"
+        }
+      ]
+    },
     {
       "date": "2026-12-09",
       "precision": "day",
