@@ -1,6 +1,6 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-09 23:17",
+  "updated_at": "2026-12-10 09:17",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
     {
@@ -147,11 +147,11 @@
         "百老匯院線",
         "Broadway Circuit"
       ],
-      "affected_text": "約30,000名會員",
-      "affected_count": 30000,
+      "affected_text": "約33,105名會員（私隱公署初步估計；院線公布約3萬）",
+      "affected_count": 33105,
       "count_type": "people",
       "confirmed": true,
-      "data_types": "會員名稱、電話號碼、電郵、生日日期，部分涉會員編號、積分結餘及購票紀錄（不涉信用卡資料；12月5日偵測到會員系統受網絡攻擊）",
+      "data_types": "會員名稱、電話號碼、電郵、生日日期，部分涉會員編號、積分結餘及購票紀錄（不涉信用卡資料；12月5日偵測到會員系統受網絡攻擊，同日通報私隱公署）",
       "sources": [
         {
           "url": "https://news.rthk.hk/rthk/ch/component/k2/1880641-20261207.htm",
