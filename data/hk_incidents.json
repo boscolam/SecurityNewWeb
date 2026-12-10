@@ -1,6 +1,6 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-10 20:15",
+  "updated_at": "2026-12-10 21:16",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
     {
@@ -391,11 +391,11 @@
         "盈立",
         "uSmart"
       ],
-      "affected_text": "待公布",
+      "affected_text": "待公布（公司向信報確認部分客戶資料外洩，未透露人數）",
       "affected_count": null,
       "count_type": "unknown",
       "confirmed": false,
-      "data_types": "部分客戶姓名、電話號碼及電郵地址（12月3日事故；公司稱不涉銀行及財務資料或交易密碼）",
+      "data_types": "部分客戶姓名、聯絡電話及電郵地址（12月3日事故；公司稱銀行資料、交易賬戶密碼及交易記錄未外洩）",
       "sources": [
         {
           "url": "https://unwire.hk/2026/12/04/usmart-hong-kong-customer-data-security-incident/tech-secure/",
@@ -407,6 +407,11 @@
           "url": "https://www.hk01.com/18%E5%8D%80%E6%96%B0%E8%81%9E/60419374/%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9%E5%90%8D%E5%96%AE-%E9%BB%91%E5%AE%A2%E5%85%A5%E4%BE%B536%E6%A9%9F%E6%A7%8B-%E7%9B%9C%E6%95%B8%E7%99%BE%E8%90%AC%E4%BA%BA%E8%B3%87%E6%96%99-%E5%8D%B3%E7%9D%87%E4%BD%A0%E6%9C%89%E7%84%A1%E4%B8%AD%E6%8B%9B",
           "name": "香港01",
           "title": "資料外洩名單｜黑客入侵36機構 盜數百萬人資料 即睇你有無中招"
+        },
+        {
+          "url": "https://finance.now.com/news/post.php?id=996847&type=news",
+          "name": "信報（Now財經轉載）",
+          "title": "盈立證券部分客戶姓名及聯絡資料等遭洩漏"
         }
       ]
     },
