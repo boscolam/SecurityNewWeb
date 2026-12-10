@@ -1,6 +1,6 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-10 09:17",
+  "updated_at": "2026-12-10 09:29",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
     {
@@ -12,11 +12,11 @@
         "Turnitin",
         "iThenticate"
       ],
-      "affected_text": "至少15,869人（城大12,602、THEi 3,267；科大、浸大、教大待確認；私隱公署資料）",
+      "affected_text": "至少15,869人（城大12,602、THEi 3,267；科大、浸大、教大待確認；私隱公署資料）；SCMP報道涉六間院校、至少16,000人",
       "affected_count": 15869,
       "count_type": "people",
       "confirmed": true,
-      "data_types": "姓名、電郵地址（抄襲檢測平台Turnitin/iThenticate遭入侵；涉THEi、科大、城大、浸大、教大）",
+      "data_types": "姓名、電郵地址（抄襲檢測平台Turnitin/iThenticate遭入侵；私隱公署列出THEi、科大、城大、浸大、教大，SCMP報道共六間，第六間未公布）",
       "sources": [
         {
           "url": "https://unwire.hk/2026/12/09/turnitin-data-breach-hong-kong-universities/tech-secure/",
@@ -33,6 +33,11 @@
           "url": "https://news.rthk.hk/rthk/ch/component/k2/1880941-20261209.htm",
           "name": "香港電台",
           "title": "抄襲檢測網上平台疑遭非法入侵 本港五間院校通報用戶資料外洩"
+        },
+        {
+          "url": "https://www.scmp.com/news/hong-kong/article/3377425/16000-affected-plagiarism-checker-turnitin-breach-across-4-hong-kong-schools",
+          "name": "SCMP",
+          "title": "16,000 affected by plagiarism checker Turnitin breach across 4 Hong Kong schools"
         }
       ]
     },
@@ -68,6 +73,34 @@
           "url": "https://www.hk01.com/%E5%8D%B3%E6%99%82%E5%A8%9B%E6%A8%82/60420050/%E6%B5%B7%E9%A6%AC%E7%89%8C%E8%A2%AB%E9%A7%AD%E5%AE%A2%E5%85%A5%E4%BE%B52%E8%90%AC%E5%AE%A2%E6%88%B6%E5%8F%97%E5%BD%B1%E9%9F%BF-%E7%BF%81%E5%98%89%E7%A9%97-%E5%B7%B2%E5%A0%B1%E8%AD%A6%E5%8F%8A%E5%8A%A0%E5%BC%B7%E7%B6%B2%E7%B5%A1%E5%AE%89%E5%85%A8",
           "name": "香港01",
           "title": "海馬牌被駭客入侵2萬客戶受影響 翁嘉穗：已報警及加強網絡安全"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "precision": "day",
+      "first_reported": "2026-12-09",
+      "organization": "香港中文大學圖書館（網頁伺服器）",
+      "aliases": [
+        "中大圖書館",
+        "中文大學",
+        "CUHK"
+      ],
+      "affected_text": "約107,000名圖書證申請人（私隱公署，據SCMP）；校方稱暫未發現個人資料外洩",
+      "affected_count": 107000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "網上圖書證申請系統資料（11月24日發現圖書館一台網頁伺服器遭網絡攻擊；系統暫停，將重建）",
+      "sources": [
+        {
+          "url": "https://www.scmp.com/news/hong-kong/article/3377425/16000-affected-plagiarism-checker-turnitin-breach-across-4-hong-kong-schools",
+          "name": "SCMP",
+          "title": "16,000 affected by plagiarism checker Turnitin breach across 4 Hong Kong schools"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60420172/%E4%B8%AD%E5%A4%A7%E5%9C%96%E6%9B%B8%E9%A4%A8%E7%B6%B2%E9%A0%81%E4%BC%BA%E6%9C%8D%E5%99%A8%E9%81%AD%E6%94%BB%E6%93%8A-%E7%A8%B1%E6%9A%AB%E6%9C%AA%E6%B3%84%E8%B3%87%E6%96%99-%E5%B0%87%E9%87%8D%E5%BB%BA%E5%8F%97%E5%BD%B1%E9%9F%BF%E7%B3%BB%E7%B5%B1",
+          "name": "香港01",
+          "title": "中大圖書館網頁伺服器遭攻擊 稱暫未泄資料 將重建受影響系統"
         }
       ]
     },
