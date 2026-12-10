@@ -1,6 +1,6 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-10 09:29",
+  "updated_at": "2026-12-10 17:15",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
     {
@@ -86,11 +86,11 @@
         "中文大學",
         "CUHK"
       ],
-      "affected_text": "約107,000名圖書證申請人（私隱公署，據SCMP）；校方稱暫未發現個人資料外洩",
+      "affected_text": "約107,000名圖書證申請人（私隱公署）；伺服器存約125,000張用戶照片，校方稱照片不附身份資料、暫未發現外洩",
       "affected_count": 107000,
       "count_type": "people",
       "confirmed": true,
-      "data_types": "網上圖書證申請系統資料（11月24日發現圖書館一台網頁伺服器遭網絡攻擊；系統暫停，將重建）",
+      "data_types": "用戶照片（網上圖書證申請系統；11月24日發現圖書館一台網頁伺服器遭入侵並被植入惡意程式碼，12月1日通報私隱公署；系統暫停，將重建）",
       "sources": [
         {
           "url": "https://www.scmp.com/news/hong-kong/article/3377425/16000-affected-plagiarism-checker-turnitin-breach-across-4-hong-kong-schools",
@@ -98,9 +98,9 @@
           "title": "16,000 affected by plagiarism checker Turnitin breach across 4 Hong Kong schools"
         },
         {
-          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60420172/%E4%B8%AD%E5%A4%A7%E5%9C%96%E6%9B%B8%E9%A4%A8%E7%B6%B2%E9%A0%81%E4%BC%BA%E6%9C%8D%E5%99%A8%E9%81%AD%E6%94%BB%E6%93%8A-%E7%A8%B1%E6%9A%AB%E6%9C%AA%E6%B3%84%E8%B3%87%E6%96%99-%E5%B0%87%E9%87%8D%E5%BB%BA%E5%8F%97%E5%BD%B1%E9%9F%BF%E7%B3%BB%E7%B5%B1",
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60420172/%E4%B8%AD%E5%A4%A7%E5%9C%96%E6%9B%B8%E9%A4%A8%E7%B6%B2%E9%A0%81%E4%BC%BA%E6%9C%8D%E5%99%A8%E9%81%AD%E6%94%BB%E6%93%8A-%E6%B6%8912-5%E8%90%AC%E5%BC%B5%E7%94%A8%E6%88%B6%E7%9B%B8-%E6%A0%A1%E6%96%B9%E7%A8%B1%E6%9A%AB%E6%9C%AA%E5%A4%96%E6%B3%84",
           "name": "香港01",
-          "title": "中大圖書館網頁伺服器遭攻擊 稱暫未泄資料 將重建受影響系統"
+          "title": "中大圖書館網頁伺服器遭攻擊 涉12.5萬張用戶相 校方稱暫未外泄"
         }
       ]
     },
