@@ -1,8 +1,47 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-11 03:15",
+  "updated_at": "2026-12-12 01:16",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-11",
+      "precision": "day",
+      "first_reported": "2026-12-11 19:24",
+      "organization": "位元堂（會員資料庫）",
+      "aliases": [
+        "位元堂",
+        "位元堂藥業",
+        "Wai Yuen Tong"
+      ],
+      "affected_text": "約427,000人（私隱公署初步資料）",
+      "affected_count": 427000,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "會員姓名、性別、年齡／出生日期、電話號碼、電郵地址及地址（不涉病人醫療紀錄、信用卡或付款資料；12月7日發現可疑SQL異常獲取資料，或涉中介軟體漏洞；已報警及通報私隱公署）",
+      "sources": [
+        {
+          "url": "https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60420986/",
+          "name": "香港01",
+          "title": "位元堂︰部分會員資料遭未經授權存取 涉姓名、電話號碼及地址等",
+          "first": true
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1068759",
+          "name": "am730",
+          "title": "位元堂會員資料遭未經授權存取 私隱公署：或影響逾42萬人"
+        },
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881218-20261211.htm",
+          "name": "香港電台新聞網",
+          "title": "位元堂會員資料遭未經授權存取 涉電話電郵及地址等"
+        },
+        {
+          "url": "https://www.bastillepost.com/hongkong/article/17377358",
+          "name": "巴士的報",
+          "title": "位元堂會員資料遭未經授權存取 已通報警方及私隱公署"
+        }
+      ]
+    },
     {
       "date": "2026-12-10",
       "precision": "day",
