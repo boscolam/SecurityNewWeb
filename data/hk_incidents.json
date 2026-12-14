@@ -1,8 +1,51 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-13 06:40",
+  "updated_at": "2026-12-14 07:52",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-13",
+      "precision": "day",
+      "first_reported": "2026-12-13 21:50",
+      "organization": "衛訊（網上商店）",
+      "aliases": [
+        "衛訊"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "網購客戶姓氏、電話號碼及商品名稱（網民指購物後即接騙徒來電；衛訊12月10日向私隱公署通報，正聯絡網上商店供應商調查；公署展開循規審查）",
+      "sources": [
+        {
+          "url": "https://www.singtao.ca/7711131/",
+          "name": "星島日報（加拿大版，轉載星島頭條）",
+          "title": "豐澤衛訊疑資料外洩 騙徒準確說出訂單資料 私隱公署接10宗涉豐澤投訴 衛訊已通報"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "precision": "day",
+      "first_reported": "2026-12-13 21:50",
+      "organization": "豐澤（網購客戶資料疑外洩）",
+      "aliases": [
+        "豐澤",
+        "Fortress"
+      ],
+      "affected_text": "未確定（疑似外洩；私隱公署截至12月11日接10宗投訴及5宗查詢，豐澤未作通報）",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "疑似訂單編號、訂購貨品、日期、買家姓名（騙徒冒充豐澤職員致電網購客戶；私隱公署已主動聯絡並展開循規審查）",
+      "sources": [
+        {
+          "url": "https://www.singtao.ca/7711131/",
+          "name": "星島日報（加拿大版，轉載星島頭條）",
+          "title": "豐澤衛訊疑資料外洩 騙徒準確說出訂單資料 私隱公署接10宗涉豐澤投訴 衛訊已通報"
+        }
+      ]
+    },
     {
       "date": "2026-12-12",
       "precision": "day",
