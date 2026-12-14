@@ -1,6 +1,6 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-14 07:52",
+  "updated_at": "2026-12-14 22:17",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
     {
@@ -1219,11 +1219,11 @@
         "蘇黎世",
         "Zurich"
       ],
-      "affected_text": "38,453人",
+      "affected_text": "38,453人；12月13日報道指暗網有人以600美元兜售聲稱屬蘇黎世保險的約500萬項客戶資料（暗網聲稱，未經證實）",
       "affected_count": 38453,
       "count_type": "people",
       "confirmed": true,
-      "data_types": "姓名、身份證／護照號碼、出生日期、電郵、電話、保單資料",
+      "data_types": "姓名、身份證／護照號碼、出生日期、電郵、電話、保單資料；暗網兜售資料聲稱包括姓名、電話、住址、保單及車輛資料",
       "sources": [
         {
           "url": "https://news.tvb.com/tc/1207278-%E8%98%87%E9%BB%8E%E4%B8%96%E4%BF%9D%E9%9A%AA%E9%A6%99%E6%B8%AF%E7%96%91%E7%99%BC%E7%94%9F%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9%E6%B6%89%E8%BF%914%E8%90%AC%E4%BA%BA%E5%A7%93%E5%90%8D%E8%BA%AB%E4%BB%BD%E8%AD%89%E8%99%9F%E7%A2%BC%E7%AD%89%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99",
@@ -1245,6 +1245,11 @@
           "url": "https://hk.epochtimes.com/news/2026-11-19/23585286",
           "name": "大紀元時報香港",
           "title": "蘇黎世保險網絡平台遭未經授權存取 暫時停用"
+        },
+        {
+          "url": "https://www.wenweipo.com/a/202612/13/AP6b1ebf87e4b028ec0197f824.html",
+          "name": "香港文匯報",
+          "title": "資料外洩｜蘇黎世保險500萬項客戶資料疑遭「暗網」兜售 專家指兜售個資情況趨普遍"
         }
       ]
     },
