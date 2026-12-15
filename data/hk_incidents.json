@@ -1,8 +1,48 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-15 10:17",
+  "updated_at": "2026-12-15 11:17",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-15",
+      "precision": "day",
+      "first_reported": "2026-12-15 10:29",
+      "organization": "環保署 WEEE·PARK（承辦商電器捐贈申請系統）",
+      "aliases": [
+        "WEEE·PARK",
+        "WEEE PARK",
+        "環保署",
+        "環境保護署"
+      ],
+      "affected_text": "約6,700人（約5,400名申請人＋約1,300名協助申請的社工或非政府機構人員，環保署初步調查）",
+      "affected_count": 6700,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "申請人姓名、電話號碼、地址及部分身份證明文件號碼；社工／NGO人員聯絡資料（12月14日承辦商通報系統被黑客非法進入；系統由承辦商自資開發，仍在內部測試；已報警及通知私隱公署，環保署要求7天內提交報告）",
+      "sources": [
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261215/bkn-20261215102928014-1215_00822_001.html",
+          "name": "東網",
+          "title": "WEEE·PARK電器捐贈系統被非法進入　涉6700人個資",
+          "first": true
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60421906/%E7%92%B0%E4%BF%9D%E7%BD%B2%E5%9B%9E%E6%94%B6%E8%A8%AD%E6%96%BDweee-park%E9%9B%BB%E5%99%A8%E6%8D%90%E8%B4%88%E7%94%B3%E8%AB%8B%E7%B3%BB%E7%B5%B1%E8%A2%AB%E5%85%A5%E4%BE%B5-%E6%B6%896700%E4%BA%BA%E8%B3%87%E6%96%99",
+          "name": "香港01",
+          "title": "環保署回收設施WEEE·PARK電器捐贈申請系統被入侵　涉6700人資料"
+        },
+        {
+          "url": "https://www.i-cable.com/%e6%96%b0%e8%81%9e%e8%b3%87%e8%a8%8a/535049/%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9-%E7%92%B0%E4%BF%9D%E7%BD%B2-%E5%9B%9E%E6%94%B6%E8%A8%AD%E6%96%BDweee%EF%BC%8Epark%E9%9B%BB%E5%99%A8%E6%8D%90%E8%B4%88%E7%94%B3%E8%AB%8B%E7%B3%BB",
+          "name": "i-CABLE",
+          "title": "資料外洩｜環保署：回收設施WEEE．PARK電器捐贈申請系統遭入侵　涉約5,400名申請人、1,300名社工或非政府機構人員"
+        },
+        {
+          "url": "https://www.dotdotnews.com/a/202612/15/AP6b20ad8de4b076e7d572f2a5.html",
+          "name": "點新聞",
+          "title": "環保署承辦商電器捐贈申請系統遭黑客入侵　涉5400人個資"
+        }
+      ]
+    },
     {
       "date": "2026-12-15",
       "precision": "day",
