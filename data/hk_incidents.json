@@ -1,8 +1,35 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-15 16:17",
+  "updated_at": "2026-12-15 18:17",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-15",
+      "precision": "day",
+      "first_reported": "2026-12-15 17:24",
+      "organization": "朗廷酒店集團（供應商石基 ReviewPro 系統）",
+      "aliases": [
+        "朗廷",
+        "朗廷酒店",
+        "Langham",
+        "Shiji",
+        "石基",
+        "ReviewPro"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "訂房信息、入住日期及預訂狀態、房客姓名、電郵地址、電話號碼、國籍及語言（12月11日接供應商石基新加坡通知，其酒店輿評管理系統 ReviewPro Reputation 的預訂資料被未經授權存取，涉多家酒店；資料或被用於發送欺詐 WhatsApp 訊息）",
+      "sources": [
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60422169/",
+          "name": "香港01",
+          "title": "朗廷酒店集團技術服務供應商涉有訂房資料外泄　籲提防可疑訊息",
+          "first": true
+        }
+      ]
+    },
     {
       "date": "2026-12-15",
       "precision": "day",
