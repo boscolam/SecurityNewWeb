@@ -1,8 +1,42 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-15 21:17",
+  "updated_at": "2026-12-15 22:17",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-15",
+      "precision": "day",
+      "first_reported": "2026-12-15 20:56",
+      "organization": "香港作曲家及作詞家協會（CASH，前會員網站數據庫）",
+      "aliases": [
+        "CASH",
+        "作曲家及作詞家協會",
+        "香港作曲家及作詞家協會"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "會員姓名、會員編號、聯絡資料（2024年3月前會員網站數據庫，由前外聘IT供應商託管；12月10日接身份不明人士電郵聲稱持有數據庫並要求付款；協會稱暫無跡象涉銀行帳戶、版權費紀錄或身份證號碼；已報警及通知私隱公署）",
+      "sources": [
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60422253/",
+          "name": "香港01",
+          "title": "CASH香港作曲家及作詞家協會遭黑客勒索　涉2024年3月會員數據庫",
+          "first": true
+        },
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261215/bkn-20261215210007487-1215_00822_001.html",
+          "name": "東網",
+          "title": "已停用會員數據庫疑外洩　作曲家及作詞家協會遭勒索"
+        },
+        {
+          "url": "https://unwire.hk/2026/12/15/cash-former-member-site-data-security-incident/tech-secure/",
+          "name": "unwire",
+          "title": "CASH 舊會員網站疑涉資料保安事故 籲會員慎防可疑來電"
+        }
+      ]
+    },
     {
       "date": "2026-12-15",
       "precision": "day",
@@ -80,11 +114,11 @@
         "eClass Parent",
         "博文"
       ],
-      "affected_text": "受影響人數有待確認（私隱公署已展開調查）；據報系統有約1,100所學校使用，TVB報道指資料外洩涉約50間學校",
+      "affected_text": "約50所學校資料遭未經授權存取（eClass公布）；受影響人數有待確認（私隱公署）；據報系統有約1,100所學校使用",
       "affected_count": null,
       "count_type": "unknown",
       "confirmed": false,
-      "data_types": "私隱公署指受影響資料可能包括姓名、出生日期、地址、電郵及電話號碼（12月14日中午數據庫遭黑客攻擊，系統存在保安漏洞；12月15日雲端服務全日暫停，並強烈建議使用校本伺服器的學校暫時將系統下線；eClass已報警，警方列作「有犯罪或不誠實意圖取用電腦」；教育局已敦促供應商徹底排查保安漏洞）",
+      "data_types": "私隱公署指受影響資料可能包括姓名、出生日期、地址、電郵及電話號碼（12月14日中午數據庫遭黑客攻擊，系統存在保安漏洞；12月15日雲端服務全日暫停，並強烈建議使用校本伺服器的學校暫時將系統下線；eClass已報警，警方列作「有犯罪或不誠實意圖取用電腦」；教育局已敦促供應商徹底排查保安漏洞；eClass暫定12月18日恢復服務，稱暫未收到勒索；私隱公署已接獲通報並展開調查）",
       "sources": [
         {
           "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60421858/eclass%E8%AD%89%E5%AF%A6%E9%81%AD%E6%83%A1%E6%84%8F%E6%94%BB%E6%93%8A%E9%9B%B2%E7%AB%AF%E4%BB%8A%E5%85%A8%E6%97%A5%E6%9A%AB%E5%81%9C-%E5%BC%B7%E7%83%88%E5%BB%BA%E8%AD%B0%E5%AD%B8%E6%A0%A1%E6%9A%AB%E5%B0%87%E7%B3%BB%E7%B5%B1%E4%B8%8B%E7%B7%9A",
@@ -126,6 +160,16 @@
           "url": "https://news.tvb.com/tc/1212014",
           "name": "TVB新聞",
           "title": "eClass資料外洩涉約50間學校 當局提醒做好離線數據備份"
+        },
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1881665-20261215.htm",
+          "name": "香港電台新聞網",
+          "title": "eClass暫定本周五恢復服務　事故涉及約50間學校"
+        },
+        {
+          "url": "https://www.stheadline.com/edu-insights/3648374/",
+          "name": "星島頭條",
+          "title": "eClass死機｜伺服商證實50間學校遭竊取資料　報案列不誠實取用電腦跟進"
         }
       ]
     },
