@@ -1,8 +1,38 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-16 08:20",
+  "updated_at": "2026-12-17 04:38",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-16",
+      "precision": "day",
+      "first_reported": "2026-12-16 17:44",
+      "organization": "廠商會 CMA檢定中心（工業發展基金）",
+      "aliases": [
+        "CMA檢定中心",
+        "CMA Testing",
+        "廠商會",
+        "香港中華廠商聯合會"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "部分客戶資料（香港中華廠商聯合會工業發展基金有限公司旗下CMA檢定中心電腦系統遭未經授權存取；已遏止入侵、通報監管機構，委託三家網絡安全公司檢驗系統，並通知可能受影響客戶）",
+      "sources": [
+        {
+          "url": "https://www.stheadline.com/society/3648706/",
+          "name": "星島頭條",
+          "title": "廠商會CMA檢定中心電腦系統遭入侵  部份客戶資料恐外洩",
+          "first": true
+        },
+        {
+          "url": "https://www.dotdotnews.com/a/202612/16/AP6b227f34e4b076e7d573198e.html",
+          "name": "點新聞",
+          "title": "CMA檢定中心遭遇網絡安全事故 部分客戶資料疑被存取"
+        }
+      ]
+    },
     {
       "date": "2026-12-15",
       "precision": "day",
@@ -48,11 +78,11 @@
         "作曲家及作詞家協會",
         "香港作曲家及作詞家協會"
       ],
-      "affected_text": "待公布",
-      "affected_count": null,
-      "count_type": "unknown",
-      "confirmed": false,
-      "data_types": "會員姓名、會員編號、聯絡資料（2024年3月前會員網站數據庫，由前外聘IT供應商託管；12月10日接身份不明人士電郵聲稱持有數據庫並要求付款；協會稱暫無跡象涉銀行帳戶、版權費紀錄或身份證號碼；已報警及通知私隱公署）",
+      "affected_text": "約4,926人（私隱公署初步資料）",
+      "affected_count": 4926,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "會員姓名、會員編號、聯絡資料及舊會員網站登入帳戶資料（2024年3月前會員網站數據庫，由前外聘IT供應商託管；12月10日接身份不明人士電郵聲稱持有數據庫並要求付款；協會稱暫無跡象涉銀行帳戶、版權費紀錄或身份證號碼；已報警，私隱公署已展開循規審查）",
       "sources": [
         {
           "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60422253/",
@@ -69,6 +99,11 @@
           "url": "https://unwire.hk/2026/12/15/cash-former-member-site-data-security-incident/tech-secure/",
           "name": "unwire",
           "title": "CASH 舊會員網站疑涉資料保安事故 籲會員慎防可疑來電"
+        },
+        {
+          "url": "https://www.wenweipo.com/a/202612/16/AP6b21f8f7e4b028ec019845cf.html",
+          "name": "文匯報",
+          "title": "香港作曲家及作詞家協會遭黑客勒索　私隱公署指涉逾4900人會員資料"
         }
       ]
     },
@@ -153,7 +188,7 @@
       "affected_count": null,
       "count_type": "unknown",
       "confirmed": false,
-      "data_types": "私隱公署指受影響資料可能包括姓名、出生日期、地址、電郵及電話號碼（12月14日中午數據庫遭黑客攻擊，系統存在保安漏洞；12月15日雲端服務全日暫停，並強烈建議使用校本伺服器的學校暫時將系統下線；eClass已報警，警方列作「有犯罪或不誠實意圖取用電腦」；教育局已敦促供應商徹底排查保安漏洞；eClass暫定12月18日恢復服務，稱暫未收到勒索；私隱公署已接獲通報並展開調查）",
+      "data_types": "私隱公署指受影響資料可能包括姓名、出生日期、地址、電郵及電話號碼（12月14日中午數據庫遭黑客攻擊，系統存在保安漏洞；12月15日雲端服務全日暫停，並強烈建議使用校本伺服器的學校暫時將系統下線；eClass已報警，警方列作「有犯罪或不誠實意圖取用電腦」；教育局已敦促供應商徹底排查保安漏洞；eClass暫定12月18日恢復服務，稱暫未收到勒索；私隱公署已接獲通報並展開調查；聖保羅男女中學證實為受影響學校之一並通報私隱公署）",
       "sources": [
         {
           "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60421858/eclass%E8%AD%89%E5%AF%A6%E9%81%AD%E6%83%A1%E6%84%8F%E6%94%BB%E6%93%8A%E9%9B%B2%E7%AB%AF%E4%BB%8A%E5%85%A8%E6%97%A5%E6%9A%AB%E5%81%9C-%E5%BC%B7%E7%83%88%E5%BB%BA%E8%AD%B0%E5%AD%B8%E6%A0%A1%E6%9A%AB%E5%B0%87%E7%B3%BB%E7%B5%B1%E4%B8%8B%E7%B7%9A",
@@ -205,6 +240,11 @@
           "url": "https://www.stheadline.com/edu-insights/3648374/",
           "name": "星島頭條",
           "title": "eClass死機｜伺服商證實50間學校遭竊取資料　報案列不誠實取用電腦跟進"
+        },
+        {
+          "url": "https://www.stheadline.com/edu-insights/3648669/",
+          "name": "星島頭條",
+          "title": "eClass死機｜聖保羅男女中學證為被竊取資料50校之一 已向私隱公署通報 籲家長提高警覺"
         }
       ]
     },
