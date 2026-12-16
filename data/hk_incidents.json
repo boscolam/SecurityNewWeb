@@ -1,8 +1,43 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-15 22:17",
+  "updated_at": "2026-12-16 08:20",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-15",
+      "precision": "day",
+      "first_reported": "2026-12-15 22:44",
+      "organization": "宜家家居 IKEA 香港（客戶訂單資料疑外洩）",
+      "aliases": [
+        "IKEA",
+        "宜家",
+        "宜家家居",
+        "IKEA香港"
+      ],
+      "affected_text": "未確定（IKEA未有提及資料外洩）",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "疑似姓名、訂單時間、地點及貨品細節（多名顧客報稱購物後接假客服詐騙來電，騙徒能講出訂單資料；有YouTuber報稱被騙7位數；IKEA香港官網呼籲慎防詐騙，並以系統更新為由暫停訂單追蹤及管理功能）",
+      "sources": [
+        {
+          "url": "https://www.stheadline.com/breaking-news/3648392/",
+          "name": "星島頭條",
+          "title": "精準詐騙｜宜家IKEA籲慎防假客服 官網部分功能暫停 有YouTuber報稱被呃7位數",
+          "first": true
+        },
+        {
+          "url": "https://unwire.hk/2026/12/15/chan22-ikea-unionpay-refund-scam/tech-secure/",
+          "name": "unwire",
+          "title": "騙徒講得出 IKEA 訂單細節 陳兩儀自述 10 年積蓄被騙光"
+        },
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261216/bkn-20261216000004469-1216_00822_001.html",
+          "name": "東網",
+          "title": "遊戲直播主自爆墮假客服陷阱 被騙徒呃走7位數「畢生積蓄」"
+        }
+      ]
+    },
     {
       "date": "2026-12-15",
       "precision": "day",
