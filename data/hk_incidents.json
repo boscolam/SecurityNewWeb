@@ -1,8 +1,36 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-17 14:17",
+  "updated_at": "2026-12-17 23:17",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-17",
+      "precision": "day",
+      "first_reported": "2026-12-17 15:04",
+      "organization": "藍十字（亞太）保險（電腦系統遭網絡攻擊）",
+      "aliases": [
+        "藍十字",
+        "Blue Cross",
+        "藍十字保險"
+      ],
+      "affected_text": "未確定（公司稱暫未發現客戶資料遭未經授權存取）",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "暫未發現客戶資料外洩（友邦旗下藍十字12月16日電腦系統遭網絡攻擊，所有電子平台及應用程式暫停服務，待確認安全後恢復）",
+      "sources": [
+        {
+          "url": "https://unwire.hk/2026/12/17/blue-cross-insurance-cyberattack-online-services-suspended/tech-secure/",
+          "name": "unwire",
+          "title": "藍十字保險遭網絡攻擊 電子平台及 App 全停"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60423156/",
+          "name": "香港01",
+          "title": "藍十字保險系統周三遭網絡攻擊　暫無資料外泄　停服務至確認安全"
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "precision": "day",
