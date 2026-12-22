@@ -1,8 +1,274 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-17 23:17",
+  "updated_at": "2026-12-22 23:06",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-22",
+      "precision": "day",
+      "first_reported": "2026-12-22 22:38",
+      "organization": "富豪酒店國際（酒店營運預訂系統）",
+      "aliases": [
+        "富豪酒店",
+        "富豪國際",
+        "Regal Hotels",
+        "Regal"
+      ],
+      "affected_text": "待公布（富豪稱若干客戶資料可能已被存取，性質及程度有待鑑證核實）",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "姓名、電話號碼、電郵地址；少量記錄或含護照號碼及身份證號碼；不涉密碼、銀行賬戶或支付卡資料（12月12日發現預訂系統出現異常活動，身份不明第三方未經授權存取；已隔離系統、重設登入憑證並以備份復原；已聘外部專家鑑證調查並通報私隱公署；暫無證據顯示資料被不當使用）",
+      "sources": [
+        {
+          "url": "https://inews.hket.com/article/4245245/%E3%80%90%E7%B6%B2%E7%B5%A1%E5%AE%89%E5%85%A8%E3%80%91%E5%AF%8C%E8%B1%AA%E9%85%92%E5%BA%97%E9%85%92%E5%BA%97%E9%A0%90%E8%A8%82%E7%B3%BB%E7%B5%B1%E9%81%AD%E6%9C%AA%E7%B6%93%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96%E3%80%80%E4%B8%8D%E6%B6%89%E9%8A%80%E8%A1%8C%E3%80%81%E6%94%AF%E4%BB%98%E5%8D%A1%E8%B3%87%E6%96%99",
+          "name": "香港經濟日報HKET",
+          "title": "【網絡安全】富豪酒店酒店預訂系統遭未經授權存取 不涉銀行、支付卡資料",
+          "first": true
+        },
+        {
+          "url": "https://finance.now.com/news/post.php?id=998212",
+          "name": "Now財經（信報）",
+          "title": "富豪國際:酒店營運預訂系統早前曾出現異常活動"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "precision": "day",
+      "first_reported": "2026-12-22 22:51",
+      "organization": "民政事務總署（招聘覆函電郵誤顯示收件人）",
+      "aliases": [
+        "民政事務總署",
+        "民政總署",
+        "Home Affairs Department"
+      ],
+      "affected_text": "待公布（部分合約行政助理職位申請人）",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "申請人電郵地址（12月22日上午11時35分發出的招聘確認電郵不當地顯示其他收件人電郵地址；署方稱電郵不含其他個人資料；已即日通知收件人並通報私隱公署，會按紀律程序跟進涉事人員）",
+      "sources": [
+        {
+          "url": "https://www.stheadline.com/society/3650920/%E6%B0%91%E6%94%BF%E7%B8%BD%E7%BD%B2%E5%9B%9E%E8%A6%86%E6%8B%9B%E8%81%98%E7%94%B3%E8%AB%8B-%E8%AA%A4%E6%B4%A9%E7%94%B3%E8%AB%8B%E4%BA%BA%E9%9B%BB%E9%83%B5-%E7%BD%B2%E6%96%B9%E5%B7%B2%E9%80%9A%E5%A0%B1%E7%A7%81%E9%9A%B1%E5%85%AC%E7%BD%B2%E6%8C%89%E7%B4%80%E5%BE%8B%E7%A8%8B%E5%BA%8F%E8%B7%9F%E9%80%B2",
+          "name": "星島頭條",
+          "title": "民政總署回覆招聘申請 誤洩申請人電郵 署方：已通報私隱公署、按紀律程序跟進",
+          "first": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "precision": "day",
+      "first_reported": "2026-12-22 20:26",
+      "organization": "美亞保險香港 AIG（網上保險申請平台）",
+      "aliases": [
+        "美亞保險",
+        "美亞香港",
+        "AIG",
+        "AIG Insurance Hong Kong"
+      ],
+      "affected_text": "待公布（私隱公署指受影響人數仍在確認）",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "姓名、身份證號碼、護照號碼、出生日期、地址、電郵地址、電話號碼、保單號碼及保險證書號碼（私隱公署；每名客戶受影響項目或不同；不涉財務資料）（網上保險申請平台受自動化活動攻擊；11月30日發現並暫停平台，私隱公署12月4日接獲通報；平台已修復並恢復服務，正通知受影響客戶）",
+      "sources": [
+        {
+          "url": "https://www.stheadline.com/society/3650894/%E7%BE%8E%E4%BA%9E%E4%BF%9D%E9%9A%AA%E5%AE%A2%E6%88%B6%E8%B3%87%E6%96%99%E5%A4%96%E6%B4%A9-%E6%96%B9%E4%BF%9D%E5%83%91%E6%96%99%E8%81%96%E8%AA%95%E8%BF%8E%E7%B6%B2%E6%94%BB%E9%AB%98%E5%B3%B0",
+          "name": "星島頭條",
+          "title": "美亞保險客戶資料外洩 方保僑料聖誕迎網攻高峰",
+          "first": true
+        },
+        {
+          "url": "https://www.i-cable.com/%e6%96%b0%e8%81%9e%e8%b3%87%e8%a8%8a/538117/",
+          "name": "i-CABLE",
+          "title": "資料外洩｜美亞保險：部分客戶資料受影響　已完成修復"
+        },
+        {
+          "url": "https://unwire.hk/2026/12/22/aig-hong-kong-insurance-customer-data-breach/tech-secure/",
+          "name": "unwire",
+          "title": "AIG 美亞保險香港客戶資料外洩 身份證及護照號碼或受影響"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "precision": "day",
+      "first_reported": "2026-12-21 12:20",
+      "organization": "勞力士香港 Rolex HK（系統遭未經授權存取）",
+      "aliases": [
+        "勞力士",
+        "Rolex",
+        "ROLEX HK"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "可能涉及客戶個人資料；瑞士總部指或包括姓名、電話號碼及電郵，不涉帳號密碼或銀行戶口資料（勞力士12月上旬得悉系統遭未經授權存取，總部早前證實遭網絡攻擊並向監管機構報案；勞力士香港12月22日通知香港客戶，稱暫無跡象顯示資料遭不當使用）",
+      "sources": [
+        {
+          "url": "https://news.now.com/home/international/player?newsId=674021",
+          "name": "Now新聞",
+          "title": "勞力士證實系統遭入侵　部分客戶個人資料外洩",
+          "first": true
+        },
+        {
+          "url": "https://www.dotdotnews.com/a/202612/22/AP6b2a893fe4b03172c0a80894.html",
+          "name": "點新聞",
+          "title": "勞力士香港：公司系統遭未授權存取　或涉客戶個資"
+        },
+        {
+          "url": "https://www.stheadline.com/society/3650903/%E5%8B%9E%E5%8A%9B%E5%A3%AB%E9%A6%99%E6%B8%AF%E7%A8%B1%E7%B3%BB%E7%B5%B1%E9%81%AD%E6%9C%AA%E6%8E%88%E6%AC%8A%E5%AD%98%E5%8F%96-%E6%81%90%E6%B6%89%E5%80%8B%E4%BA%BA%E8%B3%87%E6%96%99-%E6%9A%AB%E7%84%A1%E8%B7%A1%E8%B1%A1%E9%81%AD%E4%B8%8D%E7%95%B6%E4%BD%BF%E7%94%A8",
+          "name": "星島頭條",
+          "title": "勞力士香港稱系統遭未授權存取 恐涉個人資料 暫無跡象遭不當使用"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "precision": "day",
+      "first_reported": "2026-12-20 19:15",
+      "organization": "龍堡國際賓館（貝登堡國際有限公司）",
+      "aliases": [
+        "龍堡國際",
+        "龍堡國際賓館",
+        "BP International",
+        "Baden-Powell International",
+        "貝登堡國際"
+      ],
+      "affected_text": "待公布（賓館稱暫未確認資料外洩；黑客組織BLACKNEVAS暗網聲稱，未經證實）",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "檔案伺服器遭勒索軟件攻擊、檔案被加密（私隱公署11月22日接獲通報，人數及資料種類待確認；賓館11月24日發通告）；黑客組織12月19日聲稱竊取房客姓名、護照、電話及訂房紀錄並勒索（暗網聲稱，未經證實）；賓館已報警",
+      "sources": [
+        {
+          "url": "https://www.stheadline.com/society/3650103/",
+          "name": "星島頭條",
+          "title": "遭黑客勒索將房客資料公開 龍堡國際賓館：已報警及通報私隱署",
+          "first": true
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60424018/",
+          "name": "香港01",
+          "title": "尖沙咀龍堡國際疑遭黑客勒索公開房客資料　已報警及通報私隱署"
+        },
+        {
+          "url": "https://www.am730.com.hk/article/1070279",
+          "name": "am730",
+          "title": "黑客威脅公開龍堡國際賓館房客資料　酒店報警及通報私隱公署"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "precision": "day",
+      "first_reported": "2026-12-18 18:09",
+      "organization": "鴻昇證券（交易系統遭入侵、未經授權交易）",
+      "aliases": [
+        "鴻昇證券",
+        "鴻昇"
+      ],
+      "affected_text": "44個客戶帳戶遭未經授權存取及交易（鴻昇入稟高院資料）",
+      "affected_count": 44,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "客戶帳戶遭不明人士繞過驗證碼登入，12月17日未經授權買入2,399萬股環球戰略（8007），涉款約1,660.5萬元，聯交所取消部分交易後鴻昇仍須支付約1,236萬元並入稟高院追討；證監會指13間券商共沽出約3,582萬元相關股份，已凍結約2,815萬元可疑款項；初步評估攻擊者或利用微軟IIS漏洞入侵持牌法團交易系統並盜取客戶資料；鴻昇12月18日起暫停營業及網上交易，已報警及通報監管機構",
+      "sources": [
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882066-20261218.htm",
+          "name": "香港電台新聞網",
+          "title": "鴻昇證券交易系統遭入侵　暫停網上交易平台操作",
+          "first": true
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60424560/",
+          "name": "香港01",
+          "title": "客戶未經授權大手買入股票　鴻昇證券向黑客和券商追討1236萬元"
+        },
+        {
+          "url": "https://www.stheadline.com/realtime-finance/3650663/",
+          "name": "星島頭條",
+          "title": "黑客入侵鴻昇證券 證監稱13券商涉未授權交易 專家促全行排查系統"
+        },
+        {
+          "url": "https://www2.am730.com.hk/article/1070332",
+          "name": "am730",
+          "title": "鴻昇證券遭網絡入侵　出現未授權交易　稱正更換伺服器清除病毒"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "precision": "day",
+      "first_reported": "2026-12-18 18:20",
+      "organization": "第一上海證券（電腦證券交易系統）",
+      "aliases": [
+        "第一上海",
+        "第一上海證券",
+        "First Shanghai"
+      ],
+      "affected_text": "待公布",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "姓名、電話號碼、電郵地址及通訊地址（12月12日發現未經授權人士可能透過電腦證券交易系統存取客戶帳戶；已封鎖惡意流量、暫停受影響功能、更新系統憑證並通報監管機構；交易服務維持正常，籲客戶更改登入密碼）",
+      "sources": [
+        {
+          "url": "https://www.hk01.com/%E8%B2%A1%E7%B6%93%E5%BF%AB%E8%A8%8A/60423497/",
+          "name": "香港01",
+          "title": "港券商接連遭黑客入侵　第一上海客戶資料恐外洩　鴻昇停線上交易",
+          "first": true
+        },
+        {
+          "url": "https://www.aastocks.com/tc/stocks/news/aafn-con/NOW.1560437/top-news/AAFN",
+          "name": "AASTOCKS",
+          "title": "兩券商交易系統遭駭　第一上海：客戶資料或受影響　鴻昇證券：暫停所有客戶線上操作"
+        },
+        {
+          "url": "https://unwire.hk/2026/12/18/first-shanghai-hong-shing-securities-cyber-incidents/tech-secure/",
+          "name": "unwire",
+          "title": "第一上海及鴻昇證券接連公布保安事故 鴻昇暫只可電話落單"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "precision": "day",
+      "first_reported": "2026-12-18 20:52",
+      "organization": "醫務衞生局研究基金秘書處（研究項目管理系統）",
+      "aliases": [
+        "醫衞局研究基金",
+        "醫務衞生局",
+        "醫衞局",
+        "研究基金秘書處"
+      ],
+      "affected_text": "約5,000個帳戶；另約2,600名非本地評審員收款資料（其中約1,000項含銀行帳戶號碼）（醫衞局公布）",
+      "affected_count": 7600,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、辦公室地址、辦公室電郵及電話、部分手提電話號碼（不涉身份證號碼）；非本地評審員收款資料，部分含銀行帳戶號碼（外判承辦商維護的系統；12月2日偵測到未經授權登入並斷網，翌日通報私隱公署；初期5個帳戶遭登入，包括管理員帳戶；系統12月14日重開；另會通知其餘約27,000名用戶）",
+      "sources": [
+        {
+          "url": "https://www.stheadline.com/society/3649606/",
+          "name": "星島頭條",
+          "title": "醫衞局研究基金系統遭入侵 5000帳戶資料及2600評審員收款紀錄外洩",
+          "first": true
+        },
+        {
+          "url": "https://www.info.gov.hk/gia/general/202612/18/P2026121800763.htm",
+          "name": "政府新聞公報",
+          "title": "醫務衞生局通報及跟進轄下研究基金秘書處系統保安事件"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60423566/",
+          "name": "香港01",
+          "title": "醫衞局研究基金秘書處系統約5000帳戶疑資料外泄　涉銀行帳戶號碼"
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "precision": "day",
@@ -251,7 +517,7 @@
         "eClass Parent",
         "博文"
       ],
-      "affected_text": "約50所學校資料遭未經授權存取（eClass公布）；其中聖保羅男女中學約2,800名學生、家長及教職員（私隱公署）；總受影響人數有待確認；據報系統有約1,100所學校使用",
+      "affected_text": "約50所學校資料遭未經授權存取（eClass公布）；其中聖保羅男女中學約2,800名學生、家長及教職員（私隱公署）；總受影響人數有待確認；據報系統有約1,100所學校使用；私隱公署截至12月17日接獲24間學校通報",
       "affected_count": null,
       "count_type": "unknown",
       "confirmed": false,
@@ -317,6 +583,11 @@
           "url": "https://www.i-cable.com/%e6%96%b0%e8%81%9e%e8%b3%87%e8%a8%8a/536137/",
           "name": "i-CABLE",
           "title": "eClass被入侵│私隱公署：聖保羅男女中學約2800學生、家長及教職員受影響　洩姓名、電話、電郵及學生照片"
+        },
+        {
+          "url": "https://orientaldaily.on.cc/content/%E8%A6%81%E8%81%9E%E6%B8%AF%E8%81%9E/odn-20261220-1220_00174_002/",
+          "name": "東方日報",
+          "title": "eClass未完全復常服務  24校作外洩通報"
         }
       ]
     },
