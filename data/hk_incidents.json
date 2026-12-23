@@ -1,6 +1,6 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-22 23:06",
+  "updated_at": "2026-12-23 09:19",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
     {
@@ -1530,7 +1530,7 @@
       "affected_count": null,
       "count_type": "unknown",
       "confirmed": false,
-      "data_types": "系統遭未經授權查閱／入侵（暫無證據顯示資料被不當使用）",
+      "data_types": "系統遭未經授權查閱／入侵，包括支援會員賬戶管理及會員服務的系統（11月18日發現面向客戶系統異常；AEON信貸截至11月底9個月業績報告指已通知客戶、調整信用卡交易限額、更換可能受影響的信用卡並加強交易授權及欺詐偵測；事件未產生財務損失；暫無證據顯示資料被不當使用）",
       "sources": [
         {
           "url": "https://www.am730.com.hk/article/1066136",
@@ -1546,6 +1546,11 @@
           "url": "https://www.stheadline.com/loadnext/0/3639687",
           "name": "星島頭條",
           "title": "AEON信用卡網上平台及應用程式暫停服務逾兩日 方保僑：屬於標準緊急隔離措施"
+        },
+        {
+          "url": "https://www.bastillepost.com/hongkong/article/17444250",
+          "name": "巴士的報",
+          "title": "AEON信貸截至11月底止9個月純利按年升8.3% 早前資料安全事件未產生財務損失"
         }
       ]
     },
