@@ -1,8 +1,148 @@
 {
   "title": "2026年香港主要資料外洩及相關事件一覽",
-  "updated_at": "2026-12-23 09:19",
+  "updated_at": "2026-12-24 15:50",
   "notes": "Curated list of Hong Kong data breach / hacking incidents, newest first. Edit this file and push to GitHub; the website syncs it on start-up and every 3 hours. Fields: date (YYYY-MM-DD, announcement date), precision (day|month), first_reported (earliest news publication time, Hong Kong time 'YYYY-MM-DD HH:MM', or 'YYYY-MM-DD' when only the date is known), organization, aliases (names to match in news headlines), affected_text, affected_count (number or null), count_type (people|records|unknown), confirmed (false = unconfirmed / not published, excluded from totals), data_types, sources [{url, name, title, first}] (first: true marks the outlet that reported first; listed first with a 首報 badge). News links are also found automatically.",
   "incidents": [
+    {
+      "date": "2026-12-24",
+      "precision": "day",
+      "first_reported": "2026-12-24 06:32",
+      "organization": "南戈壁 SouthGobi（01878，勒索軟件攻擊）",
+      "aliases": [
+        "南戈壁",
+        "SouthGobi",
+        "SouthGobi Resources",
+        "01878"
+      ],
+      "affected_text": "待公布（公司稱部分僱員個人資料可能外洩）",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "公司私人及機密數據遭未經授權存取；與生產、財務及企業行政資料有關的若干電子數據被加密；部分僱員個人資料可能外洩（公司12月15日偵測到勒索軟件事件，影響香港及蒙古烏蘭巴托的若干資訊科技系統；已隔離系統並通知香港執法機構；煤礦採礦作業不受影響）",
+      "sources": [
+        {
+          "url": "https://hk.investing.com/news/stock-market-news/article-1817880",
+          "name": "Investing.com 香港（智通財經）",
+          "title": "南戈壁(01878)：發生網絡安全事件，已展開全面調查",
+          "first": true
+        },
+        {
+          "url": "https://www.aastocks.com/tc/stocks/news/aafn-con/NOW.1560972/latest-news/AAFN",
+          "name": "AASTOCKS",
+          "title": "南戈壁(01878.HK)偵測到涉勒索軟件網絡安全事件 已展開全面調查"
+        },
+        {
+          "url": "https://www.finet.hk/newscenter/news_content/6b2c74592308298a879b176c",
+          "name": "財華社",
+          "title": "南戈壁(01878.HK)遭勒索軟件攻擊 部分數據被加密"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "precision": "day",
+      "first_reported": "2026-12-23 16:58",
+      "organization": "香港忠意保險 Generali（BRAVO／GenBRAVO 網上平台）",
+      "aliases": [
+        "忠意保險",
+        "香港忠意保險",
+        "Generali",
+        "Generali Hong Kong",
+        "GenBRAVO"
+      ],
+      "affected_text": "約157名客戶（私隱公署初步資料）",
+      "affected_count": 157,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、電話號碼、電郵地址及地址等（私隱公署；有人以欺詐手段註冊 GenBRAVO 客戶網上平台人壽保險帳戶，從而未經授權存取客戶個人資料；私隱公署11月底接獲通報）（BRAVO 及 GenBRAVO 平台已暫時停用，已通報監管機構及報警；保單服務運作如常）",
+      "sources": [
+        {
+          "url": "https://www.stheadline.com/society/3651200/",
+          "name": "星島頭條",
+          "title": "香港忠意保險遭未經授權存取 部分平台暫時停用",
+          "first": true
+        },
+        {
+          "url": "https://www.aastocks.com/tc/stocks/news/aafn-con/NOW.1561006/latest-news/AAFN",
+          "name": "AASTOCKS",
+          "title": "忠意保險網上平台客戶資訊外洩 157名客戶或受影響"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60425241/",
+          "name": "香港01",
+          "title": "忠意保險部份客戶資料外泄 停用兩個網上平台 保單服務運作如常"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "precision": "day",
+      "first_reported": "2026-12-23 14:37",
+      "organization": "香港保險業聯會（網上培訓登記平台）",
+      "aliases": [
+        "保聯",
+        "香港保險業聯會",
+        "保險業聯會",
+        "HKFI"
+      ],
+      "affected_text": "待公布（培訓參加者；保聯稱被存取範圍仍在調查）",
+      "affected_count": null,
+      "count_type": "unknown",
+      "confirmed": false,
+      "data_types": "培訓參加者姓名、電郵地址、職銜及公司名稱；或涉少量載有香港身份證資料的紀錄（保聯12月中旬偵測到未經授權存取，已暫停平台、委聘網絡安全專家調查，並通報保監局、私隱公署及警方；向所有培訓參加者發出通知；暫未發現資料遭濫用）",
+      "sources": [
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/finance/20261223/bkn-20261223143708901-1223_00842_001.html",
+          "name": "東網",
+          "title": "保聯網上培訓平台遭未經授權存取 籲參加者慎防可疑通訊",
+          "first": true
+        },
+        {
+          "url": "https://www.wenweipo.com/a/202612/23/AP6b2b7734e4b005bed4cb00b3.html",
+          "name": "文匯報",
+          "title": "保聯網上培訓登記平台遭未經授權存取 籲參加者慎防可疑通訊"
+        },
+        {
+          "url": "https://www.aastocks.com/tc/stocks/news/aafn-con/IC5065283/latest-news/INFOCAST",
+          "name": "AASTOCKS",
+          "title": "香港保聯:12月中旬偵測到有未經授權存取保聯的網上培訓登記平台"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "precision": "day",
+      "first_reported": "2026-12-23 12:45",
+      "organization": "維特健靈 Vita Green（第三方供應商 Triple Whale）",
+      "aliases": [
+        "維特健靈",
+        "Vita Green",
+        "Triple Whale"
+      ],
+      "affected_text": "約145,472名客戶（另5名員工電郵地址；私隱公署初步資料）",
+      "affected_count": 145472,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "網店客戶姓名、電郵地址、電話號碼、地址、累計消費金額及訂單詳情；不涉信用卡、付款資料或登入密碼（機構10月31日發現第三方數據分析服務供應商 Triple Whale 系統遭未經授權存取，12月初接獲供應商確認；已通報警方及私隱公署，公署已展開調查；供應商已撤銷及更換憑證並委聘獨立網絡安全公司）",
+      "sources": [
+        {
+          "url": "https://www.aastocks.com/tc/stocks/news/aafn-con/IC5065185/latest-news/INFOCAST",
+          "name": "AASTOCKS",
+          "title": "維特健靈指指月初曾遭未經授權人士存取資料",
+          "first": true
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60425242/",
+          "name": "香港01",
+          "title": "維特健靈資料外泄 私隱公署︰涉14.5萬客戶姓名、電話及消費額等"
+        },
+        {
+          "url": "https://www.stheadline.com/society/3651305/",
+          "name": "星島頭條",
+          "title": "維特健靈遭未授權人士存取資料 涉14.5萬客戶個人資料外洩 包括姓名、電話"
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "precision": "day",
@@ -43,17 +183,27 @@
         "民政總署",
         "Home Affairs Department"
       ],
-      "affected_text": "待公布（部分合約行政助理職位申請人）",
-      "affected_count": null,
-      "count_type": "unknown",
-      "confirmed": false,
-      "data_types": "申請人電郵地址（12月22日上午11時35分發出的招聘確認電郵不當地顯示其他收件人電郵地址；署方稱電郵不含其他個人資料；已即日通知收件人並通報私隱公署，會按紀律程序跟進涉事人員）",
+      "affected_text": "約1,800人（私隱公署初步資料）",
+      "affected_count": 1800,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "申請人電郵地址（12月22日上午11時35分發出的非公務員合約制行政助理招聘確認電郵不當地顯示其他收件人電郵地址；私隱公署指事故起因為人為錯誤並展開循規審查；署方稱電郵不含其他個人資料，已通知所有受影響人士，採取減少群發收件人數目及雙人覆核等措施，並按紀律程序跟進涉事人員）",
       "sources": [
         {
           "url": "https://www.stheadline.com/society/3650920/%E6%B0%91%E6%94%BF%E7%B8%BD%E7%BD%B2%E5%9B%9E%E8%A6%86%E6%8B%9B%E8%81%98%E7%94%B3%E8%AB%8B-%E8%AA%A4%E6%B4%A9%E7%94%B3%E8%AB%8B%E4%BA%BA%E9%9B%BB%E9%83%B5-%E7%BD%B2%E6%96%B9%E5%B7%B2%E9%80%9A%E5%A0%B1%E7%A7%81%E9%9A%B1%E5%85%AC%E7%BD%B2%E6%8C%89%E7%B4%80%E5%BE%8B%E7%A8%8B%E5%BA%8F%E8%B7%9F%E9%80%B2",
           "name": "星島頭條",
           "title": "民政總署回覆招聘申請 誤洩申請人電郵 署方：已通報私隱公署、按紀律程序跟進",
           "first": true
+        },
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882608-20261223.htm",
+          "name": "香港電台",
+          "title": "私隱公署：民政事務總署覆函不當顯示電郵地址或涉1800人"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60425148/",
+          "name": "香港01",
+          "title": "民政總署招聘誤泄求職者電郵地址 私隱署：涉人為錯誤影響1800人"
         }
       ]
     },
@@ -102,17 +252,27 @@
         "Rolex",
         "ROLEX HK"
       ],
-      "affected_text": "待公布",
-      "affected_count": null,
-      "count_type": "unknown",
-      "confirmed": false,
-      "data_types": "可能涉及客戶個人資料；瑞士總部指或包括姓名、電話號碼及電郵，不涉帳號密碼或銀行戶口資料（勞力士12月上旬得悉系統遭未經授權存取，總部早前證實遭網絡攻擊並向監管機構報案；勞力士香港12月22日通知香港客戶，稱暫無跡象顯示資料遭不當使用）",
+      "affected_text": "約157,050人（私隱公署初步資料）",
+      "affected_count": 157050,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "姓名、香港身份證號碼、護照號碼、相片、出生日期、地址、電郵地址、電話號碼、財務資料、僱傭資料、社交媒體帳戶資料、性別及國籍等（私隱公署；身份不明人士未經授權存取託管多個應用程式的 Microsoft Azure 雲端環境；私隱公署12月16日接獲通報並展開循規調查；機構已撤銷及更換外洩的系統憑證及金鑰，並進行數碼鑑證分析）（勞力士12月上旬得悉系統遭未經授權存取，勞力士香港12月22日通知客戶，稱暫無跡象顯示資料遭不當使用）",
       "sources": [
         {
           "url": "https://news.now.com/home/international/player?newsId=674021",
           "name": "Now新聞",
           "title": "勞力士證實系統遭入侵　部分客戶個人資料外洩",
           "first": true
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60425143/",
+          "name": "香港01",
+          "title": "勞力士系統遭未授權存取 私隱署：涉15.7萬人身份證、財務資料等"
+        },
+        {
+          "url": "https://hk.on.cc/hk/bkn/cnt/news/20261223/bkn-20261223154539630-1223_00822_001.html",
+          "name": "東網",
+          "title": "勞力士系統遭入侵 涉逾15.7萬人資料"
         },
         {
           "url": "https://www.dotdotnews.com/a/202612/22/AP6b2a893fe4b03172c0a80894.html",
@@ -370,24 +530,34 @@
       "date": "2026-12-15",
       "precision": "day",
       "first_reported": "2026-12-15 22:44",
-      "organization": "宜家家居 IKEA 香港（客戶訂單資料疑外洩）",
+      "organization": "宜家家居 IKEA 香港（第三方物流供應商送貨系統）",
       "aliases": [
         "IKEA",
         "宜家",
         "宜家家居",
         "IKEA香港"
       ],
-      "affected_text": "未確定（IKEA未有提及資料外洩）",
-      "affected_count": null,
-      "count_type": "unknown",
-      "confirmed": false,
-      "data_types": "疑似姓名、訂單時間、地點及貨品細節（多名顧客報稱購物後接假客服詐騙來電，騙徒能講出訂單資料；有YouTuber報稱被騙7位數；IKEA香港官網呼籲慎防詐騙，並以系統更新為由暫停訂單追蹤及管理功能）",
+      "affected_text": "約16,328名顧客（IKEA公布；11月30日至12月15日期間下單並安排送貨的顧客）",
+      "affected_count": 16328,
+      "count_type": "people",
+      "confirmed": true,
+      "data_types": "顧客姓名、電話號碼、送貨地址、訂單編號及所購買的產品資料；不涉銀行帳戶或信用卡資料（IKEA 12月15日確認第三方物流服務供應商的送貨及車隊管理系統曾遭未經授權存取，12月16日起停用該供應商；未發現香港IKEA自身系統遭入侵；此前多名顧客報稱購物後接假客服精準詐騙來電，有YouTuber報稱損失逾150萬元）",
       "sources": [
         {
           "url": "https://www.stheadline.com/breaking-news/3648392/",
           "name": "星島頭條",
           "title": "精準詐騙｜宜家IKEA籲慎防假客服 官網部分功能暫停 有YouTuber報稱被呃7位數",
           "first": true
+        },
+        {
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1882720-20261224.htm",
+          "name": "香港電台",
+          "title": "IKEA：送貨及車隊管理系統遭未經授權存取或涉1.6萬名顧客"
+        },
+        {
+          "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60425436/",
+          "name": "香港01",
+          "title": "陳兩儀受騙｜IKEA：物流供應商系統遭未經授權存取 涉1.6萬顧客"
         },
         {
           "url": "https://unwire.hk/2026/12/15/chan22-ikea-unionpay-refund-scam/tech-secure/",
